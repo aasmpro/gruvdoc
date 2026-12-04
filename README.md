@@ -1,16 +1,16 @@
-## [GruvDoc](https://abolfazlamiri.ir/gruvdoc/)
+## [GruvDoc](https://gh.amiri.cc/gruvdoc/)
 GruvDoc is pre-configured [MkDocs](https://www.mkdocs.org/) project with all the must useful extensions and tweaks needed, just Fork, Change and Push!
 
-check [Demo](https://abolfazlamiri.ir/gruvdoc/demo/abbreviations/) or [Docs](https://abolfazlamiri.ir/gruvdoc/docs/colors/) for more information.
+check [Demo](https://gh.amiri.cc/gruvdoc/demo/abbreviations/) or [Docs](https://gh.amiri.cc/gruvdoc/docs/colors/) for more information.
 
 ### Features
-- GruvDoc is all extra config files, anything can be [changed](https://abolfazlamiri.ir/gruvdoc/#you-dont-want-tweaks) easily.
+- GruvDoc is all extra config files, anything can be [changed](https://gh.amiri.cc/gruvdoc/#you-dont-want-tweaks) easily.
 - Tweaks [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) under the hood!
-- [GruvBox](https://abolfazlamiri.ir/gruvdoc/docs/colors/) color palette with 24 different colors for both primary and accent.
-- [JetBrainsMono](https://abolfazlamiri.ir/gruvdoc/docs/fonts/) font.
+- [GruvBox](https://gh.amiri.cc/gruvdoc/docs/colors/) color palette with 24 different colors for both primary and accent.
+- [JetBrainsMono](https://gh.amiri.cc/gruvdoc/docs/fonts/) font.
 - Simple, pre-configured [mkdocs.yml](https://github.com/aasmpro/gruvdoc/blob/master/mkdocs.yml) file.
 - [Github](https://github.com/aasmpro/gruvdoc/blob/master/.github/workflows/gruvdoc.yml) / [Gitlab](https://github.com/aasmpro/gruvdoc/blob/master/.gitlab-ci.yml) Workflows included for auto Deployment!
-- Including [Styles](https://abolfazlamiri.ir/gruvdoc/docs/styles/) and custom [Utils](https://abolfazlamiri.ir/gruvdoc/docs/utils/).
+- Including [Styles](https://gh.amiri.cc/gruvdoc/docs/styles/) and custom [Utils](https://gh.amiri.cc/gruvdoc/docs/utils/).
 
 ### Usage
 [Fork](https://github.com/aasmpro/gruvdoc/fork) GruvDoc github repo and Clone it or Clone the main repo:

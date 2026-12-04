@@ -1,6 +1,6 @@
 ## Site settings
 site_name: GruvDoc
-site_url: https://abolfazlamiri.ir/gruvdoc
+site_url: https://gh.amiri.cc/gruvdoc
 site_author: Abolfazl Amiri
 site_description: Pre-configured MkDocs project with GruvBox colors and JetBrainsMono font.
 
