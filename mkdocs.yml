@@ -3,6 +3,8 @@ site_name: GruvDoc
 site_url: https://gh.amiri.cc/gruvdoc
 site_author: Abolfazl Amiri
 site_description: Pre-configured MkDocs project with GruvBox colors and JetBrainsMono font.
+exclude_docs: /overrides/
+draft_docs: /drafts/
 
 ## Repo settings
 repo_name: GruvDoc
@@ -13,8 +15,8 @@ edit_uri: ""
 theme:
   name: material
   custom_dir: docs/overrides
-  ### comment these lines,
-  ### if you want to use default material theme
+  font: false
+  ### comment to use default material theme
   palette:
     scheme: gruvbox
     primary: green
@@ -27,39 +29,40 @@ theme:
     logo: assets/images/favicon.svg
   logo: assets/images/favicon.svg
   features:
+    - content.code.copy
     - search.highlight
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.instant
     - navigation.top
+    - navigation.footer
     - toc.integrate
+
+## Copyright
+copyright: GruvDoc
 
 ## Extra data
 extra:
   social:
-    - icon: fontawesome/brands/twitter
-      link: https://twitter.com/aasmpro
-    - icon: fontawesome/brands/linkedin
-      link: https://linkedin.com/in/aasmpro/
-    - icon: octicons/dot-fill-24
+    - icon: amiri/triangle
       link: https://amiri.cc
 
   ## Version
-  ### this extra key generates a version text after copyright
-  ### must have name and link
+  ### generates a version text after copyright
+  ### required: name and link
   version:
-    name: v1.0.4
-    link: https://github.com/aasmpro/gruvdoc/releases/tag/v1.0.4
+    name: v1.1.0
+    link: https://github.com/aasmpro/gruvdoc/releases/tag/v1.1.0
 
   ## License
-  ### this extra key generates a license text after copyright
-  ### must have name and link
+  ### generates a license text after copyright
+  ### required: name and link
   license:
     name: MIT
     link: https://github.com/aasmpro/gruvdoc/blob/master/LICENSE
 
   ## Made with
-  ### this extra key can set `Made with ...` text in footer
+  ### can set `Made with ...` text in footer
   ### set true to get default one
   ### comment for set false to remove
   ### or set your custom text!
@@ -68,13 +71,15 @@ extra:
 ## Navigation
 use_directory_urls: true
 
-### this is for manual nav configs
-### uncomment to config nav manually
+validation:
+  links:
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+### uncomment to config navigation manually
 # nav:
 #   - Home: index.md
-
-## Copyright
-copyright: GruvDoc
 
 ## Extra js files
 extra_javascript:
@@ -100,11 +105,15 @@ markdown_extensions:
   - attr_list
   - def_list
   - footnotes
+  - md_in_html
   - pymdownx.critic
   - pymdownx.details
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
   - pymdownx.inlinehilite
   - pymdownx.keys
   - pymdownx.mark
@@ -129,6 +138,9 @@ markdown_extensions:
 
 ## Plugin settings
 plugins:
+  - redirects:
+      redirect_maps:
+        docs/styles.md: docs/colors.md
   - search
   - macros
   - minify:

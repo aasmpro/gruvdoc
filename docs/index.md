@@ -2,48 +2,46 @@
 hide:
   - navigation
 ---
-GruvDoc is pre-configured [MkDocs](https://www.mkdocs.org/) project with all the must useful extensions and tweaks needed, just Fork, Change and Push!
+GruvDoc is a preconfigured [MkDocs](https://www.mkdocs.org/) project with Gruvbox colors, JetBrains Mono fonts, Markdown extensions, and publishing workflows. Fork, add your content, and push!
 
 ### Features
-- GruvDoc is all extra config files, anything can be [changed](#you-dont-want-tweaks) easily.
-- Tweaks [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) under the hood!
-- [GruvBox](/gruvdoc/docs/colors/) color palette with 24 different colors for both primary and accent.
-- [JetBrainsMono](/gruvdoc/docs/fonts/) font.
-- Simple, pre-configured [mkdocs.yml](https://github.com/aasmpro/gruvdoc/blob/master/mkdocs.yml) file.
-- [Github](https://github.com/aasmpro/gruvdoc/blob/master/.github/workflows/gruvdoc.yml) / [Gitlab](https://github.com/aasmpro/gruvdoc/blob/master/.gitlab-ci.yml) Workflows included for auto Deployment!
-- Including [Styles](/gruvdoc/docs/styles/) and custom [Utils](/gruvdoc/docs/utils/).
+
+- [Gruvbox colors](docs/colors.md) and locally bundled [JetBrains Mono fonts](docs/fonts.md).
+- Markdown extensions with [examples](demo/code-blocks.md) you can preview and copy.
+- [GitHub](https://github.com/aasmpro/gruvdoc/blob/master/.github/workflows/gruvdoc.yml) and [GitLab](https://github.com/aasmpro/gruvdoc/blob/master/.gitlab-ci.yml) workflows for automatic publishing.
+
+See [Features](docs/features.md) for the full overview, or [switch to Material’s default theme](#you-dont-want-tweaks).
 
 ### Usage
-[Fork](https://github.com/aasmpro/gruvdoc/fork) GruvDoc github repo and Clone it or Clone the main repo:
+[Fork](https://github.com/aasmpro/gruvdoc/fork) the repository and clone your fork, or clone the main repository:
 ```
 git clone https://github.com/aasmpro/gruvdoc.git
 ```
-!!! quote "by [Forking](https://github.com/aasmpro/gruvdoc/fork) you don't need to create and set new repo."
 
-create a virtual environment and install packages:
+Create a virtual environment with Python 3.11 or newer and install the dependencies:
 ```
 pip install -r requirements/gruvdoc.txt
 ```
-serve your local version and start editing!
+Start the local preview and edit your content:
 ```
 mkdocs serve
 ```
-when you are done, commit and push changes. workflows will take care of deployments.
+See the [authoring guide](docs/authoring.md) for previewing drafts and checking links before you publish.
 
-check [mkdocs-material/publishing](https://squidfunk.github.io/mkdocs-material/publishing-your-site/) for more information.
+See [Material’s publishing guide](https://squidfunk.github.io/mkdocs-material/publishing-your-site/) for deployment options.
 
 #### In another repo
-if you want to add GruvDoc in another project:
+To add GruvDoc to an existing project, copy these files and folders:
 
-- copy `docs` folder to your project
-- copy `mkdocs.yml` file to your project
-- copy `requirements` folder to your project
-- copy `.github/workflows/gruvdoc.yml` or `.gitlab-ci.yml` for workflows
+- `docs` folder to your project
+- `mkdocs.yml` file to your project
+- `requirements` folder to your project
+- `.github/workflows/gruvdoc.yml` or `.gitlab-ci.yml` for workflows
  
 
-### You don't want tweaks?!
-you rather using GrubDoc without its tweaked theme? no problem!
-just comment extra css section in `mkdocs.yml` file:
+### Use Material’s default theme { #you-dont-want-tweaks }
+
+Comment out the `extra_css` section in `mkdocs.yml`:
 ```yaml hl_lines="4-12"
 ## Extra css files
 ### comment these lines,
@@ -55,10 +53,10 @@ extra_css:
   - assets/stylesheets/primary.css
   - assets/stylesheets/accent.css
   - assets/stylesheets/admonitions.css
-  - assets/stylesheets/utils.css
+  - assets/stylesheets/fixes.css
   - assets/stylesheets/styles.css
 ```
-and then set your palette:
+Then replace the Gruvbox palette with Material’s default scheme:
 ```yaml hl_lines="6-9"
 ## Theme settings
 theme:
@@ -73,4 +71,4 @@ theme:
   # palette:
   #   scheme: default
 ```
-you can change anything by editing only `mkdocs.yml` file.
+Use `mkdocs.yml` to choose the theme, palette, extensions, and plugins.

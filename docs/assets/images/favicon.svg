@@ -1,8 +1,4 @@
-<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
- "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
- width="48pt" height="48pt" viewBox="0 0 48 48"
- preserveAspectRatio="xMidYMid meet">
-  <circle cx="50%" cy="50%" r="8pt" fill="#f9f5d7" opacity="90%" />
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" role="img" aria-labelledby="white-line-title">
+  <title id="white-line-title">White equilateral triangle — line version</title>
+  <path d="M128 32 238.851252 224H17.148748Z M128 67.555556 208.059237 206.222222H47.940763Z" fill="#fff" fill-rule="evenodd" />
 </svg>

@@ -10,7 +10,7 @@ check [Demo](https://gh.amiri.cc/gruvdoc/demo/abbreviations/) or [Docs](https://
 - [JetBrainsMono](https://gh.amiri.cc/gruvdoc/docs/fonts/) font.
 - Simple, pre-configured [mkdocs.yml](https://github.com/aasmpro/gruvdoc/blob/master/mkdocs.yml) file.
 - [Github](https://github.com/aasmpro/gruvdoc/blob/master/.github/workflows/gruvdoc.yml) / [Gitlab](https://github.com/aasmpro/gruvdoc/blob/master/.gitlab-ci.yml) Workflows included for auto Deployment!
-- Including [Styles](https://gh.amiri.cc/gruvdoc/docs/styles/) and custom [Utils](https://gh.amiri.cc/gruvdoc/docs/utils/).
+- [Color classes](https://gh.amiri.cc/gruvdoc/docs/colors/#using-colors-in-content) and [footer customization](https://gh.amiri.cc/gruvdoc/docs/utils/).
 
 ### Usage
 [Fork](https://github.com/aasmpro/gruvdoc/fork) GruvDoc github repo and Clone it or Clone the main repo:
@@ -19,7 +19,7 @@ git clone https://github.com/aasmpro/gruvdoc.git
 ```
 > by [Forking](https://github.com/aasmpro/gruvdoc/fork) you don't need to create and set new repo.
 
-create a virtual environment and install packages:
+Create a virtual environment with Python 3.11 or newer and install the dependencies:
 ```
 pip install -r requirements/gruvdoc.txt
 ```
@@ -27,7 +27,7 @@ serve your local version and start editing!
 ```
 mkdocs serve
 ```
-when you are done, commit and push changes. workflows will take care of deployments.
+Run `mkdocs build --strict` before pushing to check internal links and heading anchors. The GitHub workflow builds pull requests and publishes the default branch. For a GitHub fork, choose **GitHub Actions** under **Settings → Pages → Build and deployment → Source** to enable publishing. The GitLab workflow builds and publishes the default branch.
 
 check [mkdocs-material/publishing](https://squidfunk.github.io/mkdocs-material/publishing-your-site/) for more information.
 
@@ -54,7 +54,7 @@ extra_css:
   - assets/stylesheets/primary.css
   - assets/stylesheets/accent.css
   - assets/stylesheets/admonitions.css
-  - assets/stylesheets/utils.css
+  - assets/stylesheets/fixes.css
   - assets/stylesheets/styles.css
 ```
 and then set your palette:

@@ -1,147 +1,164 @@
-check [mkdocs-material/content-tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/) for more information.
+Use `=== "Label"` to group code blocks or other content into tabs. Indent each tab’s content beneath its label.
+
+See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/) for configuration and syntax.
 
 ### Grouping code blocks
-```
-=== "C"
+=== "Preview"
 
-    ``` c
-    #include <stdio.h>
+    === "C"
 
-    int main(void) {
-      printf("Hello world!\n");
-      return 0;
-    }
-    ```
+        ``` c
+        #include <stdio.h>
 
-=== "C++"
+        int main(void) {
+          printf("Hello world!\n");
+          return 0;
+        }
+        ```
 
-    ``` c++
-    #include <iostream>
+    === "C++"
 
-    int main(void) {
-      std::cout << "Hello world!" << std::endl;
-      return 0;
-    }
-    ```
-```
+        ``` c++
+        #include <iostream>
 
-=== "C"
+        int main(void) {
+          std::cout << "Hello world!" << std::endl;
+          return 0;
+        }
+        ```
 
-    ``` c
-    #include <stdio.h>
+=== "Code"
 
-    int main(void) {
-      printf("Hello world!\n");
-      return 0;
-    }
-    ```
+    ```` markdown
+    === "C"
 
-=== "C++"
+        ``` c
+        #include <stdio.h>
 
-    ``` c++
-    #include <iostream>
+        int main(void) {
+          printf("Hello world!\n");
+          return 0;
+        }
+        ```
 
-    int main(void) {
-      std::cout << "Hello world!" << std::endl;
-      return 0;
-    }
-    ```
+    === "C++"
+
+        ``` c++
+        #include <iostream>
+
+        int main(void) {
+          std::cout << "Hello world!" << std::endl;
+          return 0;
+        }
+        ```
+    ````
+
 
 ### Grouping other content
-```
-=== "Unordered list"
+=== "Preview"
 
-    * Sed sagittis eleifend rutrum
-    * Donec vitae suscipit est
-    * Nulla tempor lobortis orci
+    === "Unordered list"
 
-=== "Ordered list"
+        * Sed sagittis eleifend rutrum
+        * Donec vitae suscipit est
+        * Nulla tempor lobortis orci
 
-    1. Sed sagittis eleifend rutrum
-    2. Donec vitae suscipit est
-    3. Nulla tempor lobortis orci
-```
+    === "Ordered list"
 
-=== "Unordered list"
+        1. Sed sagittis eleifend rutrum
+        2. Donec vitae suscipit est
+        3. Nulla tempor lobortis orci
 
-    * Sed sagittis eleifend rutrum
-    * Donec vitae suscipit est
-    * Nulla tempor lobortis orci
+=== "Code"
 
-=== "Ordered list"
+    ``` markdown
+    === "Unordered list"
 
-    1. Sed sagittis eleifend rutrum
-    2. Donec vitae suscipit est
-    3. Nulla tempor lobortis orci
+        * Sed sagittis eleifend rutrum
+        * Donec vitae suscipit est
+        * Nulla tempor lobortis orci
+
+    === "Ordered list"
+
+        1. Sed sagittis eleifend rutrum
+        2. Donec vitae suscipit est
+        3. Nulla tempor lobortis orci
+    ```
+
 
 
 ### Embedded content
-```
-!!! example
+=== "Preview"
 
-    === "Unordered List"
+    !!! example
 
-        _Example_:
+        === "Unordered List"
 
-        ``` markdown
-        * Sed sagittis eleifend rutrum
-        * Donec vitae suscipit est
-        * Nulla tempor lobortis orci
-        ```
+            _Example_:
 
-        _Result_:
+            ``` markdown
+            * Sed sagittis eleifend rutrum
+            * Donec vitae suscipit est
+            * Nulla tempor lobortis orci
+            ```
 
-        * Sed sagittis eleifend rutrum
-        * Donec vitae suscipit est
-        * Nulla tempor lobortis orci
+            _Result_:
 
-    === "Ordered List"
+            * Sed sagittis eleifend rutrum
+            * Donec vitae suscipit est
+            * Nulla tempor lobortis orci
 
-        _Example_:
+        === "Ordered List"
 
-        ``` markdown
-        1. Sed sagittis eleifend rutrum
-        2. Donec vitae suscipit est
-        3. Nulla tempor lobortis orci
-        ```
+            _Example_:
 
-        _Result_:
+            ``` markdown
+            1. Sed sagittis eleifend rutrum
+            2. Donec vitae suscipit est
+            3. Nulla tempor lobortis orci
+            ```
 
-        1. Sed sagittis eleifend rutrum
-        2. Donec vitae suscipit est
-        3. Nulla tempor lobortis orci
-```
+            _Result_:
 
-!!! example
+            1. Sed sagittis eleifend rutrum
+            2. Donec vitae suscipit est
+            3. Nulla tempor lobortis orci
 
-    === "Unordered List"
+=== "Code"
 
-        _Example_:
+    ```` markdown
+    !!! example
 
-        ``` markdown
-        * Sed sagittis eleifend rutrum
-        * Donec vitae suscipit est
-        * Nulla tempor lobortis orci
-        ```
+        === "Unordered List"
 
-        _Result_:
+            _Example_:
 
-        * Sed sagittis eleifend rutrum
-        * Donec vitae suscipit est
-        * Nulla tempor lobortis orci
+            ``` markdown
+            * Sed sagittis eleifend rutrum
+            * Donec vitae suscipit est
+            * Nulla tempor lobortis orci
+            ```
 
-    === "Ordered List"
+            _Result_:
 
-        _Example_:
+            * Sed sagittis eleifend rutrum
+            * Donec vitae suscipit est
+            * Nulla tempor lobortis orci
 
-        ``` markdown
-        1. Sed sagittis eleifend rutrum
-        2. Donec vitae suscipit est
-        3. Nulla tempor lobortis orci
-        ```
+        === "Ordered List"
 
-        _Result_:
+            _Example_:
 
-        1. Sed sagittis eleifend rutrum
-        2. Donec vitae suscipit est
-        3. Nulla tempor lobortis orci
+            ``` markdown
+            1. Sed sagittis eleifend rutrum
+            2. Donec vitae suscipit est
+            3. Nulla tempor lobortis orci
+            ```
+
+            _Result_:
+
+            1. Sed sagittis eleifend rutrum
+            2. Donec vitae suscipit est
+            3. Nulla tempor lobortis orci
+    ````
+

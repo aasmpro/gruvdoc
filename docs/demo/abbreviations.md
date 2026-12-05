@@ -2,16 +2,23 @@
 hide:
     - toc
 ---
-check [mkdocs-material/abbreviations](https://squidfunk.github.io/mkdocs-material/reference/abbreviations/) for more information.
+Define an abbreviation with `*[NAME]: Definition` to show its meaning on hover.
 
-```md
-The HTML specification is maintained by the W3C.
+See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/abbreviations/) for configuration and syntax.
 
-*[HTML]: Hyper Text Markup Language
-*[W3C]: World Wide Web Consortium
-```
+=== "Preview"
 
-The HTML specification is maintained by the W3C.
+    The HTML specification is maintained by the W3C.
 
-*[HTML]: Hyper Text Markup Language
-*[W3C]: World Wide Web Consortium
+    *[HTML]: Hyper Text Markup Language
+    *[W3C]: World Wide Web Consortium
+
+=== "Code"
+
+    ``` markdown
+    The HTML specification is maintained by the W3C.
+
+    *[HTML]: Hyper Text Markup Language
+    *[W3C]: World Wide Web Consortium
+    ```
+

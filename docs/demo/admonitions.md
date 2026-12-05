@@ -1,151 +1,320 @@
-check [mkdocs-material/admonitions](https://squidfunk.github.io/mkdocs-material/reference/admonitions/) for more information.
+Use admonitions for notes, warnings, and other callouts. Indent the content beneath `!!!`.
+
+See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/admonitions/) for configuration and syntax.
 
 ### Default
-```md
-!!! note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
-```
-!!! note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
+=== "Preview"
+
+    !!! note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+
+=== "Code"
+
+    ``` markdown
+    !!! note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+    ```
+
 
 ### Change title
-```md
-!!! note "Phasellus posuere in sem ut cursus"
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
-```
-!!! note "Phasellus posuere in sem ut cursus"
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
+=== "Preview"
+
+    !!! note "Phasellus posuere in sem ut cursus"
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+
+=== "Code"
+
+    ``` markdown
+    !!! note "Phasellus posuere in sem ut cursus"
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+    ```
+
 
 ### Remove title
-```md
-!!! note ""
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
-```
-!!! note ""
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
+=== "Preview"
+
+    !!! note ""
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+
+=== "Code"
+
+    ``` markdown
+    !!! note ""
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+    ```
+
 
 ### Embedded content
-```md
-!!! note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
+=== "Preview"
 
-    ``` python
-    def bubble_sort(items):
-        for i in range(len(items)):
-            for j in range(len(items) - 1 - i):
-                if items[j] > items[j + 1]:
-                    items[j], items[j + 1] = items[j + 1], items[j]
-    ```
+    !!! note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
 
-    Nunc eu odio eleifend, blandit leo a, volutpat sapien. Phasellus posuere in
-    sem ut cursus. Nullam sit amet tincidunt ipsum, sit amet elementum turpis.
-    Etiam ipsum quam, mattis in purus vitae, lacinia fermentum enim.
-```
-!!! note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
+        ``` python
+        def bubble_sort(items):
+            for i in range(len(items)):
+                for j in range(len(items) - 1 - i):
+                    if items[j] > items[j + 1]:
+                        items[j], items[j + 1] = items[j + 1], items[j]
+        ```
 
-    ``` python
-    def bubble_sort(items):
-        for i in range(len(items)):
-            for j in range(len(items) - 1 - i):
-                if items[j] > items[j + 1]:
-                    items[j], items[j + 1] = items[j + 1], items[j]
-    ```
+        Nunc eu odio eleifend, blandit leo a, volutpat sapien. Phasellus posuere in
+        sem ut cursus. Nullam sit amet tincidunt ipsum, sit amet elementum turpis.
+        Etiam ipsum quam, mattis in purus vitae, lacinia fermentum enim.
 
-    Nunc eu odio eleifend, blandit leo a, volutpat sapien. Phasellus posuere in
-    sem ut cursus. Nullam sit amet tincidunt ipsum, sit amet elementum turpis.
-    Etiam ipsum quam, mattis in purus vitae, lacinia fermentum enim.
+=== "Code"
+
+    ```` markdown
+    !!! note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+
+        ``` python
+        def bubble_sort(items):
+            for i in range(len(items)):
+                for j in range(len(items) - 1 - i):
+                    if items[j] > items[j + 1]:
+                        items[j], items[j + 1] = items[j + 1], items[j]
+        ```
+
+        Nunc eu odio eleifend, blandit leo a, volutpat sapien. Phasellus posuere in
+        sem ut cursus. Nullam sit amet tincidunt ipsum, sit amet elementum turpis.
+        Etiam ipsum quam, mattis in purus vitae, lacinia fermentum enim.
+    ````
+
 
 
 ### Collapsible blocks
-```md
-??? note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
-```
-??? note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa.
+=== "Preview"
+
+    ??? note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+
+=== "Code"
+
+    ``` markdown
+    ??? note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa.
+    ```
 
 
-Adding a + after ??? will render the block as open on page load:
 
-```md
-???+ note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa
-```
-???+ note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
-    nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
-    massa, nec semper lorem quam in massa
+Use `???+` to open the collapsible block on page load:
+
+=== "Preview"
+
+    ???+ note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa
+
+=== "Code"
+
+    ``` markdown
+    ???+ note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod
+        nulla. Curabitur feugiat, tortor non consequat finibus, justo purus auctor
+        massa, nec semper lorem quam in massa
+    ```
+
 
 
 ### Supported types
 
-`note`, `seelaso`
-!!! note
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+`note`, `seealso`
+
+=== "Preview"
+
+    !!! note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! note
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `abstract`, `summary`, `tldr`
-!!! abstract 
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! abstract 
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! abstract 
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `info`, `todo`
-!!! info
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! info
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! info
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `tip`, `hint`, `important`
-!!! tip
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! tip
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! tip
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `success`, `check`, `done`
-!!! success
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! success
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! success
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `question`, `help`, `faq`
-!!! question
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! question
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! question
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `warning`, `caution`, `attention`
-!!! warning
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! warning
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! warning
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `failure`, `fail`, `missing`
-!!! failure
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! failure
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! failure
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `danger`, `error`
-!!! danger
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! danger
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! danger
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `bug`
-!!! bug
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! bug
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! bug
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `example`
-!!! example
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! example
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! example
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```
+
 
 `quote`, `cite`
-!!! quote
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Preview"
+
+    !!! quote
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+=== "Code"
+
+    ``` markdown
+    !!! quote
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    ```

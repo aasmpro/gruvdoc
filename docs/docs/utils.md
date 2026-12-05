@@ -1,8 +1,9 @@
-### Made with
-an extra `made_with` key can change `Made with ...` content in footer.
-- set `true` to show default
-- set `false` or comment to remove
-- or set your custom text!
+# Footer customization
+
+Configure the footer through `extra` in `mkdocs.yml`.
+
+## Made with
+Set `extra.made_with` to `true` for the default footer credits, `false` to hide them, or a string for your own text. Omitting the key also hides the credits.
 
 ```yaml
 extra:
@@ -11,8 +12,8 @@ extra:
     made_with: Made with Love!
 ```
 
-### Version
-an extra `version` key can version content in footer.
+## Version
+Set `extra.version` to show a linked version label in the footer.
 ```yaml
 extra:
     version:
@@ -20,8 +21,8 @@ extra:
         link: https://github.com/aasmpro/gruvdoc/releases/tag/v1.0.4
 ```
 
-### License
-an extra `license` key can version content in footer.
+## License
+Set `extra.license` to show a linked license label in the footer.
 ```yaml
 extra:
     license:
@@ -29,5 +30,13 @@ extra:
         link: https://github.com/aasmpro/gruvdoc/blob/master/LICENSE
 ```
 
-### Sortable tables
-`tablesort.js` file in extra javascript files contains the code which make table headers clickable for sorting.
+## Social links
+
+Use Material's `extra.social` setting to add icon links. GruvDoc places them before the copyright area.
+
+```yaml
+extra:
+    social:
+        - icon: fontawesome-brands-github
+          link: https://github.com/aasmpro/gruvdoc
+```

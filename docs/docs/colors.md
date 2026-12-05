@@ -1,6 +1,8 @@
-GruvDoc supports all [GruvBox](https://github.com/morhetz/gruvbox) colors for both `primary` and `accent` color.
+# Colors
 
-you must set theme to `material` and palette scheme to `gruvbox`:
+GruvDoc provides 24 [Gruvbox](https://github.com/morhetz/gruvbox) color choices for both `primary` and `accent`.
+
+Set the theme to `material` and the palette scheme to `gruvbox`:
 ```yaml hl_lines="2 4"
 theme:
   name: material
@@ -10,7 +12,7 @@ theme:
     accent: green
 ```
 
-color names for primary and accent colors:
+Choose a primary and accent color from this table:
 
 | Default                      | *1                            | *2                            |
 | ---------------------------- | ----------------------------- | ----------------------------- |
@@ -24,14 +26,14 @@ color names for primary and accent colors:
 | orange { .bg-color-orange0 } | orange1 { .bg-color-orange1 } | orange2 { .bg-color-orange2 } |
 
 !!! quote "Black theme"
-    there is also a `black` theme for primary which is configured with `blue` accent.
+    You can also use the `black` primary preset with a `blue` accent.
 
 !!! note
-    scheme, primary and accent css files exist in `/docs/assets/stylesheets/`
+    The scheme, primary, and accent CSS files are in `docs/assets/stylesheets/`.
 
 
 ## Palette
-color palette variables are in `/docs/assets/stylesheets/vars.css`. there are 11 variables per color, starting with `--color-` prefix then color name and for shades `--color-[color-name]-rgba[opacity]`. an example for red color:
+The palette variables are in `docs/assets/stylesheets/vars.css`. Each color has a base variable, `--color-[name]`, and ten RGBA variants, `--color-[name]-rgba[opacity]`. For example:
 ```css
 :root {
     /* Red0 */
@@ -49,7 +51,7 @@ color palette variables are in `/docs/assets/stylesheets/vars.css`. there are 11
 }
 ```
 
-| color names                                    |
+| Color names                                    |
 | ---------------------------------------------- |
 | black, white                                   |
 | dark0, dark1, dark2, dark3, dark4, dark5       |
@@ -64,5 +66,27 @@ color palette variables are in `/docs/assets/stylesheets/vars.css`. there are 11
 | orange0, orange1, orange2                      |
 
 
+## Using colors in content
+
+Apply `color-[color-name]` to text or `bg-color-[color-name]` to backgrounds with the enabled Attribute List extension:
+
+```markdown
+This is red text.{ .color-red0 }
+
+This has an aqua background.{ .bg-color-aqua0 }
+```
+
+These classes are defined in `docs/assets/stylesheets/styles.css`. For example:
+
+```css
+.color-red0 {
+  color: var(--color-red0);
+}
+.bg-color-red0 {
+  background-color: var(--color-red0);
+}
+```
+
+
 ## Admonitions
-[admonitions](/gruvdoc/demo/admonitions/) colors are configured in `/docs/assets/stylesheets/admonitions.css`.
+To change [admonition](../demo/admonitions.md) colors, edit `docs/assets/stylesheets/admonitions.css`.

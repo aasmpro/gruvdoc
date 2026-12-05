@@ -1,11 +1,11 @@
-image: python:latest
+image: python:3.14
 pages:
   stage: deploy
-  only:
-    - master
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
   script:
-    - pip install mkdocs-material
-    - mkdocs build --site-dir public
+    - pip install -r requirements/gruvdoc.txt
+    - mkdocs build --strict --site-dir public
   artifacts:
     paths:
       - public

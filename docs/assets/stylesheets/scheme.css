@@ -67,6 +67,17 @@
   --md-admonition-fg-color: var(--md-default-fg-color);
   --md-admonition-bg-color: var(--color-dark0-rgba02);
 
+  /* Diagram colors */
+  --md-mermaid-edge-color: var(--md-default-fg-color--light);
+  --md-mermaid-node-bg-color: var(--color-dark1);
+  --md-mermaid-node-fg-color: var(--color-gray1);
+  --md-mermaid-sequence-actor-bg-color: var(--md-mermaid-node-bg-color);
+  --md-mermaid-sequence-actor-line-color: var(--md-mermaid-edge-color);
+  --md-mermaid-sequence-label-fg-color: var(--md-mermaid-edge-color);
+  --md-mermaid-sequence-loop-border-color: var(--md-mermaid-edge-color);
+  --md-mermaid-sequence-note-bg-color: var(--color-dark3);
+  --md-mermaid-sequence-note-border-color: var(--md-mermaid-node-fg-color);
+
   /* Footer color shades */
   --md-footer-fg-color: var(--color-light0);
   --md-footer-fg-color--light: var(--color-light1);

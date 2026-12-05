@@ -1,19 +1,39 @@
-check [mkdocs-material/buttons](https://squidfunk.github.io/mkdocs-material/reference/buttons/) for more information.
+Add `.md-button` to a link to display it as a button. Add `.md-button--primary` for a filled background.
+
+See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/buttons/) for configuration and syntax.
 
 ### Default
-```md
-[Subscribe to our mailing list](#){ .md-button }
-```
-[Subscribe to our mailing list](#){ .md-button }
+=== "Preview"
+
+    [Subscribe to our mailing list](#){ .md-button }
+
+=== "Code"
+
+    ``` markdown
+    [Subscribe to our mailing list](#){ .md-button }
+    ```
+
 
 ### Primary buttons
-```md
-[Subscribe to our mailing list](#){ .md-button .md-button--primary }
-```
-[Subscribe to our mailing list](#){ .md-button .md-button--primary }
+=== "Preview"
+
+    [Subscribe to our mailing list](#){ .md-button .md-button--primary }
+
+=== "Code"
+
+    ``` markdown
+    [Subscribe to our mailing list](#){ .md-button .md-button--primary }
+    ```
+
 
 ### With icon
-```md
-[Submit :fontawesome-solid-paper-plane:](#){ .md-button .md-button--primary }
-```
-[Submit :fontawesome-solid-paper-plane:](#){ .md-button .md-button--primary }
+=== "Preview"
+
+    [Submit :fontawesome-solid-paper-plane:](#){ .md-button .md-button--primary }
+
+=== "Code"
+
+    ``` markdown
+    [Submit :fontawesome-solid-paper-plane:](#){ .md-button .md-button--primary }
+    ```
+

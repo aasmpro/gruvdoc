@@ -1,0 +1,182 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: http://127.0.0.1:8765/demo/buttons/#default
+  - banner [ref=e3]:
+    - navigation "Header" [ref=e4]:
+      - link "GruvDoc" [ref=e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8765/
+        - img "logo" [ref=e6]
+      - generic [ref=e8]:
+        - generic [ref=e9]: GruvDoc
+        - generic: Buttons
+      - dialog [ref=e11]:
+        - search [ref=e12]:
+          - generic [ref=e13]:
+            - textbox "Search" [ref=e14]
+            - navigation "Search":
+              - button "Clear"
+          - generic: Type to start searching
+      - link "GruvDoc" [ref=e18] [cursor=pointer]:
+        - /url: https://github.com/aasmpro/gruvdoc
+    - navigation "Tabs" [ref=e23]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "Home" [ref=e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8765/
+        - listitem [ref=e28]:
+          - link "Demo" [ref=e29] [cursor=pointer]:
+            - /url: http://127.0.0.1:8765/demo/abbreviations/
+        - listitem [ref=e30]:
+          - link "Docs" [ref=e31] [cursor=pointer]:
+            - /url: http://127.0.0.1:8765/docs/authoring/
+  - generic [ref=e32]:
+    - main [ref=e33]:
+      - generic [ref=e34]:
+        - navigation "Navigation" [ref=e38]:
+          - list [ref=e39]:
+            - listitem [ref=e40]:
+              - generic: Demo
+              - navigation "Demo" [ref=e41]:
+                - list [ref=e42]:
+                  - listitem [ref=e43]:
+                    - link "Abbreviations" [ref=e44] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/abbreviations/
+                  - listitem [ref=e46]:
+                    - link "Admonitions" [ref=e47] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/admonitions/
+                  - listitem [ref=e49]:
+                    - link "Buttons" [ref=e50] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/buttons/
+                    - navigation "Table of contents" [ref=e52]:
+                      - list [ref=e53]:
+                        - listitem [ref=e54]:
+                          - link "Default" [ref=e55] [cursor=pointer]:
+                            - /url: http://127.0.0.1:8765/demo/buttons/#default
+                        - listitem [ref=e57]:
+                          - link "Primary buttons" [ref=e58] [cursor=pointer]:
+                            - /url: http://127.0.0.1:8765/demo/buttons/#primary-buttons
+                        - listitem [ref=e60]:
+                          - link "With icon" [ref=e61] [cursor=pointer]:
+                            - /url: http://127.0.0.1:8765/demo/buttons/#with-icon
+                  - listitem [ref=e63]:
+                    - link "Code blocks" [ref=e64] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/code-blocks/
+                  - listitem [ref=e66]:
+                    - link "Content tabs" [ref=e67] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/content-tabs/
+                  - listitem [ref=e69]:
+                    - link "Data tables" [ref=e70] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/data-tables/
+                  - listitem [ref=e72]:
+                    - link "Diagrams" [ref=e73] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/diagrams/
+                  - listitem [ref=e75]:
+                    - link "Footnotes" [ref=e76] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/footnotes/
+                  - listitem [ref=e78]:
+                    - link "Formatting" [ref=e79] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/formatting/
+                  - listitem [ref=e81]:
+                    - link "Grids" [ref=e82] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/grids/
+                  - listitem [ref=e84]:
+                    - link "Icons & Emojis" [ref=e85] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/icons-emojis/
+                  - listitem [ref=e87]:
+                    - link "Images" [ref=e88] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/images/
+                  - listitem [ref=e90]:
+                    - link "Lists" [ref=e91] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8765/demo/lists/
+        - article [ref=e94]:
+          - heading "Buttons" [level=1] [ref=e95]
+          - paragraph [ref=e96]:
+            - text: check
+            - link "mkdocs-material/buttons" [ref=e97] [cursor=pointer]:
+              - /url: https://squidfunk.github.io/mkdocs-material/reference/buttons/
+            - text: for more information.
+          - heading [level=3] [ref=e98]:
+            - text: Default
+            - link "#" [ref=e99] [cursor=pointer]:
+              - /url: http://127.0.0.1:8765/demo/buttons/#default
+          - generic [ref=e100]:
+            - radio "Preview" [checked]
+            - radio "Code"
+            - generic [ref=e101]:
+              - link "Preview" [ref=e103] [cursor=pointer]:
+                - /url: "#__tabbed_1_1"
+              - link "Code" [ref=e105] [cursor=pointer]:
+                - /url: "#__tabbed_1_2"
+            - paragraph [ref=e108]:
+              - link "Subscribe to our mailing list" [ref=e109] [cursor=pointer]:
+                - /url: http://127.0.0.1:8765/demo/buttons/#
+            - button [aria-hidden] [ref=e110] [cursor=pointer]
+            - button [aria-hidden] [ref=e111] [cursor=pointer]
+          - heading [level=3] [ref=e112]:
+            - text: Primary buttons
+            - link "#" [ref=e113] [cursor=pointer]:
+              - /url: http://127.0.0.1:8765/demo/buttons/#primary-buttons
+          - generic [ref=e114]:
+            - radio "Preview" [checked]
+            - radio "Code"
+            - generic [ref=e115]:
+              - link "Preview" [ref=e117] [cursor=pointer]:
+                - /url: "#__tabbed_2_1"
+              - link "Code" [ref=e119] [cursor=pointer]:
+                - /url: "#__tabbed_2_2"
+            - paragraph [ref=e122]:
+              - link "Subscribe to our mailing list" [ref=e123] [cursor=pointer]:
+                - /url: http://127.0.0.1:8765/demo/buttons/#
+            - button [aria-hidden] [ref=e124] [cursor=pointer]
+            - button [aria-hidden] [ref=e125] [cursor=pointer]
+          - heading [level=3] [ref=e126]:
+            - text: With icon
+            - link "#" [ref=e127] [cursor=pointer]:
+              - /url: http://127.0.0.1:8765/demo/buttons/#with-icon
+          - generic [ref=e128]:
+            - radio "Preview" [checked]
+            - radio "Code"
+            - generic [ref=e129]:
+              - link "Preview" [ref=e131] [cursor=pointer]:
+                - /url: "#__tabbed_3_1"
+              - link "Code" [ref=e133] [cursor=pointer]:
+                - /url: "#__tabbed_3_2"
+            - paragraph [ref=e136]:
+              - link "Submit" [ref=e137] [cursor=pointer]:
+                - /url: http://127.0.0.1:8765/demo/buttons/#
+            - button [aria-hidden] [ref=e141] [cursor=pointer]
+            - button [aria-hidden] [ref=e142] [cursor=pointer]
+      - button "Back to top"
+    - contentinfo [ref=e143]:
+      - navigation "Footer" [ref=e144]:
+        - 'link "Previous: Admonitions" [ref=e145] [cursor=pointer]':
+          - /url: http://127.0.0.1:8765/demo/admonitions/
+          - generic [ref=e149]:
+            - text: Previous
+            - generic [ref=e150]: Admonitions
+        - 'link "Next: Code blocks" [ref=e151] [cursor=pointer]':
+          - /url: http://127.0.0.1:8765/demo/code-blocks/
+          - generic [ref=e152]:
+            - text: Next
+            - generic [ref=e153]: Code blocks
+      - generic [ref=e158]:
+        - generic [ref=e159]:
+          - generic [ref=e160]:
+            - text: GruvDoc |
+            - strong [ref=e161]:
+              - link "v1.0.4" [ref=e162] [cursor=pointer]:
+                - /url: https://github.com/aasmpro/gruvdoc/releases/tag/v1.0.4
+            - text: "|"
+            - strong [ref=e163]:
+              - link "MIT" [ref=e164] [cursor=pointer]:
+                - /url: https://github.com/aasmpro/gruvdoc/blob/master/LICENSE
+          - text: Made with
+          - strong [ref=e165]:
+            - link "GruvDoc" [ref=e166] [cursor=pointer]:
+              - /url: https://gh.amiri.cc/gruvdoc/
+          - text: "&"
+          - strong [ref=e167]:
+            - link "Material for MkDocs" [ref=e168] [cursor=pointer]:
+              - /url: https://squidfunk.github.io/mkdocs-material/
+        - link "amiri.cc" [ref=e170] [cursor=pointer]:
+          - /url: https://amiri.cc
