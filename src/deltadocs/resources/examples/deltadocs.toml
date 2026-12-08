@@ -52,7 +52,7 @@ border = { size = "0", color = "foreground", radius = "0.2rem" }
 
 [footer]
 social = [
-    { icon = "amiri/triangle", url = "https://amiri.cc" },
+    { icon = "delta", url = "https://amiri.cc" },
 ]
 note = [
     { text = "DeltaDocs" },
@@ -95,5 +95,4 @@ llmstxt = { sections = { Pages = ["*.md", "**/*.md"] } }
 privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], links = false }
 search = {}
 macros = {}
-redirects = { redirect_maps = { "docs/styles.md" = "docs/colors.md" } }
 minify = { minify_html = true, minify_js = true }
