@@ -26,6 +26,8 @@ class SetupImportTests(unittest.TestCase):
     def run_setup(self, edits=None):
         prompts = {}
         def prompt(message, **options):
+            if message == 'AI coding agents':
+                options['default'] = [choice.value for choice in options['choices'] if choice.checked]
             prompts[message] = options
             return SimpleNamespace(message=message, **options)
         def answer(question):
@@ -33,7 +35,7 @@ class SetupImportTests(unittest.TestCase):
                 for value in question.default if isinstance(question.default, list) else [question.default]:
                     self.assertIn(value, [getattr(choice, "value", choice) for choice in question.choices])
             return (edits or {}).get(question.message, question.default)
-        with patch('sys.stdin.isatty', return_value=True), patch('questionary.text', side_effect=prompt), patch('questionary.select', side_effect=prompt), patch('questionary.confirm', side_effect=prompt), patch('deltadocs.cli.ColorQuestion', side_effect=prompt), patch('deltadocs.cli.ask', side_effect=answer), patch('deltadocs.cli.confirm', return_value=True), contextlib.redirect_stdout(io.StringIO()):
+        with patch('sys.stdin.isatty', return_value=True), patch('questionary.text', side_effect=prompt), patch('questionary.select', side_effect=prompt), patch('deltadocs.cli.SchemeQuestion', side_effect=prompt), patch('questionary.confirm', side_effect=prompt), patch('questionary.checkbox', side_effect=prompt), patch('deltadocs.cli.ColorQuestion', side_effect=prompt), patch('deltadocs.cli.ask', side_effect=answer), patch('deltadocs.cli.confirm', return_value=True), contextlib.redirect_stdout(io.StringIO()):
             setup()
         return prompts, normalize(tomllib.loads(Path('deltadocs.toml').read_text()))['project']
 
@@ -173,6 +175,28 @@ extra:
         _, result = self.run_setup({'Icon set': 'remix'})
         self.assertEqual(result['theme']['icon_set'], 'remix')
         self.assertEqual(result['theme']['icon']['search'], 'lucide/search')
+
+    def test_interactive_agent_selection(self):
+        prompts, _ = self.run_setup({'AI coding agents': ['claude-code', 'opencode']})
+        self.assertEqual(prompts['AI coding agents']['default'], ['codex'])
+        self.assertTrue(Path('.claude/skills/deltadocs/SKILL.md').exists())
+        self.assertTrue(Path('.opencode/skills/deltadocs/references/themes.md').exists())
+
+    def test_interactive_skill_opt_out(self):
+        prompts, _ = self.run_setup({'Install the official DeltaDocs skill?': False})
+        self.assertNotIn('AI coding agents', prompts)
+        self.assertFalse(Path('.agents').exists())
+
+    def test_final_cancellation_creates_no_files(self):
+        def prompt(message, **options):
+            if message == 'AI coding agents':
+                options['default'] = [choice.value for choice in options['choices'] if choice.checked]
+            return SimpleNamespace(message=message, **options)
+        def answer(question):
+            return False if question.message == 'Write these files?' else question.default
+        with patch('sys.stdin.isatty', return_value=True), patch('questionary.text', side_effect=prompt), patch('questionary.select', side_effect=prompt), patch('deltadocs.cli.SchemeQuestion', side_effect=prompt), patch('questionary.confirm', side_effect=prompt), patch('questionary.checkbox', side_effect=prompt), patch('deltadocs.cli.ColorQuestion', side_effect=prompt), patch('deltadocs.cli.ask', side_effect=answer), contextlib.redirect_stdout(io.StringIO()):
+            setup()
+        self.assertEqual(list(Path('.').iterdir()), [])
 
     def test_unsafe_yaml_tags_are_not_executed(self):
         Path('mkdocs.yml').write_text('site_name: !!python/object/apply:os.system ["touch executed"]\n')

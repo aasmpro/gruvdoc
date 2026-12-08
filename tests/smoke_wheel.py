@@ -129,8 +129,10 @@ plugins: [search]
         import os
         os.chdir(directory)
         def prompt(message, **options):
+            if message == 'AI coding agents':
+                options['default'] = [choice.value for choice in options['choices'] if choice.checked]
             return SimpleNamespace(message=message, **options)
-        with patch('sys.stdin.isatty', return_value=True), patch('questionary.text', side_effect=prompt), patch('questionary.select', side_effect=prompt), patch('questionary.confirm', side_effect=prompt), patch('deltadocs.cli.ask', side_effect=lambda question: question.default):
+        with patch('sys.stdin.isatty', return_value=True), patch('questionary.text', side_effect=prompt), patch('questionary.select', side_effect=prompt), patch('deltadocs.cli.SchemeQuestion', side_effect=prompt), patch('questionary.confirm', side_effect=prompt), patch('questionary.checkbox', side_effect=prompt), patch('deltadocs.cli.ask', side_effect=lambda question: question.default):
             setup()
     finally:
         os.chdir(previous)
@@ -143,3 +145,41 @@ plugins: [search]
     assert source.read_bytes() == before
     run(directory, 'build', '--strict')
     print('Installed-wheel MkDocs setup discovery/prefilling and strict build passed')
+
+
+# Skill resources/lifecycle must work offline with only the installed wheel.
+from deltadocs import skills
+with tempfile.TemporaryDirectory() as temporary:
+    directory = Path(temporary)
+    with patch('socket.socket', side_effect=AssertionError('Skill installation attempted network access')):
+        report = skills.install(directory, list(skills.AGENTS))
+        assert all(item['state'] in ('current', 'linked') for item in report)
+        for name, content in skills.bundled().items():
+            assert (directory / skills.SHARED / name).read_bytes() == content
+        skills.update(directory)
+        skills.export(directory / 'portable')
+        skills.remove(directory)
+    assert not (directory / skills.SHARED).exists()
+    run(directory, 'setup', '--non-interactive', '--agents', 'codex,claude-code')
+    before = (directory / 'deltadocs.toml').read_bytes()
+    run(directory, 'setup', '--non-interactive')
+    assert (directory / 'deltadocs.toml').read_bytes() == before
+    assert (directory / '.claude/skills/deltadocs/references/setup.md').is_file()
+    print('Installed-wheel offline skill lifecycle, export and non-interactive setup passed')
+
+# Use the existing llmstxt engine integration and exclude production drafts.
+with tempfile.TemporaryDirectory() as temporary:
+    directory = Path(temporary)
+    (directory / 'docs/drafts').mkdir(parents=True)
+    (directory / 'docs/index.md').write_text('# Public guide\n\nPublic content.\n')
+    (directory / 'docs/drafts/private.md').write_text('# Private draft\n\nDRAFT_SENTINEL_NOT_FOR_PUBLICATION\n')
+    (directory / 'deltadocs.toml').write_text('[project]\nname="LLM smoke"\nurl="https://example.com/docs/"\n[theme]\nfont=false\n[plugins.privacy]\nenabled=false\n')
+    run(directory, 'build', '--strict')
+    for name in ('llms.txt', 'llms-full.txt'):
+        content = (directory / 'site' / name).read_text()
+        assert 'Public guide' in content
+        assert 'DRAFT_SENTINEL_NOT_FOR_PUBLICATION' not in content
+        assert 'private' not in content
+        if name == 'llms.txt':
+            assert 'https://example.com/docs/' in content
+    print('Installed-wheel LLM index/full output and production draft exclusion passed')

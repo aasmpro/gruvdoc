@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from .config import FONTS, PALETTES, generate
 from .icons import ICON_SETS
 from .schemes import registry, swatches as scheme_swatches
-from .color_picker import ColorQuestion
+from .color_picker import ColorQuestion, SchemeQuestion
 
 
 def ask(question):
@@ -55,13 +55,68 @@ def mode_prompt():
     ))
 
 
-def setup():
+def finish_setup(content, name, description, existing, *, replace_config=False, copy_workflow=False, agents=None):
+    """Apply the same setup operations after interactive or scripted choices."""
+    from .setup_config import starter_path
+    from .skills import safe_path
+    root = Path.cwd().resolve()
+    config_path = safe_path(root, "deltadocs.toml")
+    index = safe_path(root, starter_path(existing).as_posix())
+    workflow_path = safe_path(root, ".github/workflows/deltadocs.yml")
+    if config_path.is_symlink() or index.is_symlink() or workflow_path.is_symlink():
+        raise ValueError("Setup destinations must not be symbolic links")
+    if not config_path.exists() or replace_config:
+        write(config_path, content)
+    else:
+        print("Preserved deltadocs.toml")
+    if not index.exists():
+        write(index, f"# {name}\n\n{description}\n\nEdit this page to start your documentation.\n")
+    else:
+        print(f"Preserved {index}")
+    if copy_workflow:
+        write(workflow_path, workflow())
+    if agents is not None:
+        from .skills import install
+        try:
+            for item in install(agents=agents):
+                print(f"Skill: {item['path']} ({item['state']})")
+        except (OSError, ValueError) as error:
+            print(f"Documentation setup completed; optional skill installation failed: {error}", file=sys.stderr)
+    print("\nPreview: uv run deltadocs serve\nBuild: uv run deltadocs build --strict")
+    if copy_workflow:
+        print("Commit pyproject.toml and uv.lock; select GitHub Actions as your GitHub Pages source.")
+
+
+def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=None, site_url=None, install_workflow=False):
     import questionary as q
-    if not sys.stdin.isatty():
-        raise ValueError("setup requires an interactive terminal")
+    if not non_interactive and not sys.stdin.isatty():
+        raise ValueError("setup requires an interactive terminal; use --non-interactive for automation")
     from .setup_config import discover, prefill, setup_content, starter_path
     source, existing, ignored = discover()
     current = prefill(existing)
+    from .skills import AGENTS, detect_agents, selected_agents
+    if agents is not None:
+        agents = selected_agents([agent.strip() for agent in agents])
+    if non_interactive:
+        answers = {"project": {}}
+        if name is not None:
+            if not name.strip():
+                raise ValueError("Project name must not be empty")
+            answers["project"]["site_name"] = name.strip()
+        if site_url is not None:
+            parsed = urlsplit(site_url)
+            if site_url and (parsed.scheme not in ("http", "https") or not parsed.hostname):
+                raise ValueError("Site URL must be an absolute HTTP/HTTPS URL")
+            answers["project"]["site_url"] = site_url
+        if source and source.name == "deltadocs.toml" and any(current.get(key) != value for key, value in answers["project"].items()):
+            raise ValueError("Existing deltadocs.toml preserved; edit it directly to change settings")
+        content = setup_content(mode, existing, answers)
+        project = {**current, **answers["project"]}
+        workflow_path = Path(".github/workflows/deltadocs.yml")
+        finish_setup(content, project.get("site_name", "DeltaDocs"), project.get("site_description", ""), existing,
+                     copy_workflow=install_workflow and not workflow_path.exists(),
+                     agents=(agents or detect_agents() or ["codex"]) if skill is not False else None)
+        return
     if source:
         print(f"Using {source}; existing settings will be preserved in either mode.")
         if ignored:
@@ -70,7 +125,7 @@ def setup():
     if isinstance(theme, str):
         theme = {"name": theme}
     def step(number, title, section):
-        print(f"\nStep {number}/6 · {title} [{section}]")
+        print(f"\nStep {number}/7 · {title} [{section}]")
 
     step(1, "Project", "project")
     mode = mode_prompt()
@@ -97,10 +152,10 @@ def setup():
     keep_palettes = "Keep existing palette list"
     keep_mode_palette = isinstance(configured_palette, dict) and any(isinstance(configured_palette.get(key), dict) for key in ("primary", "accent", "diagram"))
     if isinstance(configured_palette, list) or keep_mode_palette:
-        palette = ask(q.select("Palette", choices=[keep_palettes, *PALETTES], default=keep_palettes))
+        palette = ask(SchemeQuestion("Palette", choices=[keep_palettes, *PALETTES], default=keep_palettes))
     else:
         configured_scheme = configured_palette.get("scheme", "gruvbox")
-        palette = ask(q.select("Palette", choices=list(dict.fromkeys([configured_scheme, *PALETTES])), default=configured_scheme))
+        palette = ask(SchemeQuestion("Palette", choices=list(dict.fromkeys([configured_scheme, *PALETTES])), default=configured_scheme))
     if palette == keep_palettes:
         palette_settings = configured_palette
     else:
@@ -160,7 +215,15 @@ def setup():
             if font == "Custom Google Font":
                 font = ask(q.text("Google Font family", default=default_font, validate=lambda value: bool(value.strip()) or "Enter a font family")).strip()
             fonts.append(font)
-    step(6, "Workflow and save", "workflow")
+    step(6, "AI integration", "skill")
+    print("The bundled skill helps coding agents configure, write, and review DeltaDocs projects offline.")
+    enabled = skill if skill is not None else ask(q.confirm("Install the official DeltaDocs skill?", default=True))
+    if enabled and agents is None:
+        detected = detect_agents() or ["codex"]
+        agents = ask(q.checkbox("AI coding agents", choices=[q.Choice(agent, checked=agent in detected) for agent in AGENTS]))
+        if not agents:
+            enabled = False
+    step(7, "Workflow and save", "workflow")
     copy_workflow = ask(q.confirm("Install GitHub Pages workflow?", default=True))
     settings = {"project": {
         "site_name": name.strip(), "site_url": url, "site_author": author, "site_description": description,
@@ -175,24 +238,18 @@ def setup():
     print(f"{index}: {'preserve' if index.exists() else 'create'}")
     if copy_workflow:
         print(f"Workflow → {workflow_path}")
+    if enabled:
+        from .skills import SHARED
+        print("Skill → " + ", ".join(dict.fromkeys([SHARED, *(AGENTS[agent] for agent in agents)])))
     if config_path.exists() and not confirm("Replace existing deltadocs.toml?"):
         print("Preserved deltadocs.toml; setup cancelled.")
         return
     workflow_allowed = copy_workflow and (not workflow_path.exists() or confirm(f"Replace {workflow_path}?"))
     if not ask(q.confirm("Write these files?", default=True)):
         return
-    write(config_path, content)
-    if not index.exists():
-        write(index, f"# {name}\n\n{description}\n\nEdit this page to start your documentation.\n")
-    else:
-        print(f"Preserved {index}")
-    if workflow_allowed:
-        write(workflow_path, workflow())
-    elif copy_workflow:
-        print(f"Preserved {workflow_path}")
-    print("\nPreview: uv run deltadocs serve\nBuild: uv run deltadocs build --strict")
-    if workflow_allowed:
-        print("Commit pyproject.toml and uv.lock; select GitHub Actions as your GitHub Pages source.")
+    finish_setup(content, name, description, existing, replace_config=True,
+                 copy_workflow=workflow_allowed, agents=agents if enabled else None)
+
 
 
 def main():
@@ -203,7 +260,32 @@ def main():
         return
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("setup", help="Configure a documentation site interactively")
+    from importlib.metadata import version
+    parser.add_argument("--version", action="version", version=f"DeltaDocs {version('deltadocs')}")
+    wizard = commands.add_parser("setup", help="Configure a documentation site")
+    wizard.add_argument("--non-interactive", action="store_true", help="Use defaults; preserve existing config and pages; never prompt")
+    integration = wizard.add_mutually_exclusive_group()
+    integration.add_argument("--skill", action="store_true", dest="skill", default=None, help="Install the bundled skill (default)")
+    integration.add_argument("--no-skill", action="store_false", dest="skill", help="Skip optional skill installation")
+    wizard.add_argument("--agents", help="Comma-separated agents; defaults to detected project agents or codex")
+    wizard.add_argument("--mode", choices=("basic", "full"), default="basic", help="Non-interactive config mode")
+    wizard.add_argument("--name", help="Non-interactive project name for a new config")
+    wizard.add_argument("--site-url", help="Non-interactive published URL for a new config")
+    wizard.add_argument("--workflow", action="store_true", help="Create a missing Pages workflow in non-interactive setup")
+    from .skills import AGENTS
+    skills = commands.add_parser("skill", help="Manage the bundled project-local Agent Skill").add_subparsers(dest="action", required=True)
+    for action in ("install", "update", "status", "remove"):
+        command = skills.add_parser(action)
+        selection = command.add_mutually_exclusive_group()
+        selection.add_argument("--agent", action="append", choices=list(AGENTS), help="Select agent; repeat for multiple agents")
+        selection.add_argument("--all", action="store_true", help="Select every supported agent")
+        command.add_argument("--directory", type=Path, default=Path("."), help="Project root (default: current directory)")
+        command.add_argument("--json", action="store_true", help="Print structured status or planned changes")
+        if action != "status":
+            command.add_argument("--dry-run", action="store_true", help="Inspect without filesystem changes")
+            command.add_argument("--force", action="store_true", help="Replace/remove modified managed files; preserve unmanaged files")
+        if action in ("install", "update"):
+            command.add_argument("--copy", action="store_true", help="Copy agent aliases instead of relative links")
     commands.add_parser("build", help="Build with DeltaDocs defaults")
     commands.add_parser("serve", help="Preview with DeltaDocs defaults")
     migration = commands.add_parser("migrate", help="Migrate Zensical TOML to DeltaDocs format")
@@ -212,11 +294,31 @@ def main():
     exports = commands.add_parser("export", help="Export packaged resources").add_subparsers(dest="resource", required=True)
     exports.add_parser("theme").add_argument("directory", type=Path)
     exports.add_parser("workflow")
+    exports.add_parser("skill", help="Export the complete skill to a new directory").add_argument("directory", type=Path)
     exports.add_parser("config").add_argument("mode", nargs="?", choices=("basic", "full"))
     args = parser.parse_args(arguments)
     try:
         if args.command == "setup":
-            setup()
+            if not args.non_interactive and (args.name is not None or args.site_url is not None or args.workflow or args.mode != "basic"):
+                raise ValueError("--name, --site-url, --workflow and --mode require --non-interactive")
+            if args.skill is False and args.agents:
+                raise ValueError("--agents cannot be combined with --no-skill")
+            setup(args.non_interactive, skill=args.skill,
+                  agents=args.agents.split(",") if args.agents else None, mode=args.mode,
+                  name=args.name, site_url=args.site_url, install_workflow=args.workflow)
+        elif args.command == "skill":
+            import json
+            from . import skills
+            selected = list(skills.AGENTS) if args.all else args.agent
+            options = {} if args.action == "status" else {"force": args.force, "dry_run": args.dry_run}
+            if args.action in ("install", "update"):
+                options["copy"] = args.copy
+            result = getattr(skills, args.action)(args.directory, selected, **options)
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                for item in result:
+                    print(f"{item['path']}: {item['state']}")
         elif args.command == "migrate":
             from .converter import convert_file
             destination = args.output or args.source.with_name("deltadocs.toml")
@@ -226,6 +328,9 @@ def main():
             write(destination, content)
             print(f"Source preserved. Build with: uv run deltadocs build --config-file {shlex.quote(str(destination))}")
             print("Conversion preserves the source theme and disables DeltaDocs defaults. Set defaults = true under [project] to opt in.")
+        elif args.resource == "skill":
+            from .skills import export
+            print(f"Exported skill to {export(args.directory)}")
         elif args.resource == "theme":
             args.directory.mkdir()
             try:

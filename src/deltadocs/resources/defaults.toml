@@ -99,7 +99,7 @@ toc = { permalink = "#" }
 "pymdownx.striphtml" = { strip_comments = true, strip_js_on_attributes = false }
 
 [plugins]
-llmstxt = { sections = { Pages = ["*.md", "**/*.md"] } }
+llmstxt = { full_output = "llms-full.txt", sections = { Pages = ["*.md", "**/*.md"] } }
 privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], links = false }
 search = {}
 macros = {}

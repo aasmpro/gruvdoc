@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "deltadocs"
-version = "2.0.0"
+version = "2.1.0"
 description = "One system, to document them all!"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,4 +21,4 @@ deltadocs = "deltadocs:main"
 packages = ["src/deltadocs"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/README.md", "/LICENSE", "/pyproject.toml", "/scripts/bundle_icons.py"]
+include = ["/src", "/README.md", "/LICENSE", "/pyproject.toml", "/scripts/bundle_icons.py", "/skills.sh.json"]

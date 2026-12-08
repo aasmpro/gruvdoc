@@ -1,7 +1,5 @@
 # Doom One
 
-Select a palette directly with `theme.palette.scheme`.
-
 ## Configuration
 
 ```toml
@@ -10,12 +8,6 @@ name = "deltadocs"
 
 [theme.palette]
 scheme = "doom-one"
-# Optional overrides use DeltaDocs names or hex values:
-# primary = "blue"
-# accent = { dark = "light-purple", light = "purple" }
-# background = "bg0"
-# text = "fg0"
-# diagram = ["blue", "green", "orange"]
 ```
 
 ## Schemes
@@ -24,28 +16,12 @@ scheme = "doom-one"
 | --- | --- |
 | `doom-one` | dark, light |
 
-There is no palette `variant` setting. Choose a scheme identifier from the table.
-Dark and light neutral colors come from the selected palette’s own sources and
-are kept unchanged in both display modes. The light/dark toggle selects the UI
-appearance; it does not select another palette. Missing intermediate neutral
-levels are generated and marked individually in the tables.
-
-Explicit primary, accent, background, and text overrides take precedence over
-scheme defaults. Black and white are global colors available with every scheme.
-Hue shades use `dark-red`, `red`, and `light-red` (likewise for other hues and
-gray). Neutral scales use `dark-0`–`dark-6` and `light-0`–`light-6`;
-`bg0`–`bg6` and `fg0`–`fg6` follow the active display mode.
+See [theme configuration](index.md#configuration) for overrides and color names.
 
 <!-- generated-palette:start -->
 ## Complete palette
 
-Each scheme appears once. Hue tables use its native display modes;
-both dark and light neutral scales use the scheme’s own source colors.
-Native anchors are kept exact. Only missing intermediate levels are
-interpolated and marked **generated**. These are colors before user overrides.
-
-`black` (`#000000`) and `white` (`#ffffff`) are global colors, available
-with every palette. They are omitted from these palette-specific tables.
+Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### doom-one
 
@@ -91,15 +67,11 @@ Neutral scales:
 </tbody>
 </table>
 
-Use `bg0`–`bg6` and `fg0`–`fg6` for display-relative colors. They follow
-the active mode; see [color settings](../docs/colors.md) for usage.
-
 <!-- generated-palette:end -->
 
 ## Sources
 
-These mappings were checked against pinned source files. See the
-[palette source audit](../reference/palette-audit.md) for all 55 checks.
+[Palette source audit](../contributing/palette-audit.md).
 
 - [doom-one source](https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-theme.el); bundled license: `doomemacs-license.txt`.
 - [doom-one source](https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-light-theme.el); bundled license: `doomemacs-license.txt`.

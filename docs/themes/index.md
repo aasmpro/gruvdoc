@@ -1,8 +1,6 @@
 # Themes
 
-Set `theme.name = "deltadocs"` and choose a palette directly with
-`theme.palette.scheme`. Named palettes are standalone schemes; no separate
-palette `variant` setting is used. Gruvbox is a single `gruvbox` scheme.
+Choose a color scheme with `theme.palette.scheme`. Gruvbox is the default.
 
 ## Configuration
 
@@ -14,12 +12,21 @@ accent = { dark = "light-purple", light = "purple" }
 diagram = ["blue", "green", "orange"]
 ```
 
-Only `scheme` is required. Omit primary and accent to use the scheme defaults.
+Set `theme.name = "deltadocs"` when using these palettes. Overrides are optional
+and accept color names or hex values; omit them to use scheme defaults.
 All schemes use our color naming patterns: `dark-blue`, `blue`, `light-blue`,
 numbered neutral scales (`dark-0`–`dark-6`, `light-0`–`light-6`), and display-relative
-`bg*` and `fg*` names. Black and white are defined globally. Native neutral
-anchors are preserved, with only missing levels generated. Hue shades are derived.
-Transparency uses `color-mix()`.
+`bg0`–`bg6` and `fg0`–`fg6` names that follow the display mode.
+`black` (`#000000`) and `white` (`#ffffff`) are available with every scheme
+and omitted from the family tables. See [color settings](../guides/customization/colors.md)
+for background, text, and transparency options.
+
+Use **Apply** beside a scheme below or on its family page to preview it across these
+docs. Your browser remembers the preview; **Reset** in the activation toast restores the
+configured site palette. The light/dark toggle still works. This does not
+change your `deltadocs.toml`.
+
+Try the [theme playground](playground.md) to preview colors, typography, and icons.
 
 ## Available schemes
 
@@ -83,15 +90,14 @@ Transparency uses `color-mix()`.
 
 ## Display modes
 
-The light/dark control keeps the selected scheme. A native dark UI theme can
-still provide native light neutral colors for text and highlights. Those colors
-are used for its light scale; absence of a light UI theme does not mean absence
-of light colors. Dark and light neutral scales remain the same when switching
-UI mode. Only missing intermediate levels are generated.
+The light/dark control changes the display mode while keeping the selected
+scheme. Each scheme provides both dark and light neutral scales. Source colors
+stay exact; missing neutral levels are interpolated and marked **generated**
+in the palette tables.
 
-The native-display-mode column describes the source theme’s UI styles, not which
-neutral colors it contains. See the [source audit](../reference/palette-audit.md)
-for the checked mappings and generated-level counts.
+“Native display modes” lists the source theme’s UI styles. A dark-only source
+can still supply light neutral colors. See the [source audit](../contributing/palette-audit.md)
+for mappings and generated levels.
 
 ## Palette arrays
 
@@ -121,7 +127,6 @@ Replace `scheme = "catppuccin"` plus `variant = "mocha"` with
 `scheme = "gruvbox"` without a contrast-variant setting. Old palette `variant`
 fields produce a config error rather than being ignored.
 
-Family pages list exact identifiers and show each scheme's native colors once.
 Pinned source and license metadata ship under `resources/palettes`; builds do not
-download color data. See [customization](../customization/index.md) and
-[color settings](../docs/colors.md) for surface modes and overrides.
+download color data. See [customization](../guides/customization/index.md) and
+[color settings](../guides/customization/colors.md) for surface modes and overrides.

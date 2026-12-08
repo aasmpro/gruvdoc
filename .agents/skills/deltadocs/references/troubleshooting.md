@@ -1,0 +1,24 @@
+# Diagnose failures
+
+| Symptom | Check and remedy |
+| --- | --- |
+| Setup requires a terminal | Use interactive terminal or setup --non-interactive. |
+| Config unexpectedly preserved | Existing files are protected; edit directly or confirm interactive replacement. |
+| TOML parse error | Duplicate tables, unquoted dotted keys, incompatible value types; inspect exact error location. |
+| Unknown scheme / variant error | Use a full name in theme.palette.scheme; remove obsolete palette.variant. |
+| Unknown repo/nav/footer key | Read installed config resolvers; use supported short sections. |
+| Plugin accepted but no behavior | Pass-through is not execution; inspect pinned Zensical compatibility. |
+| Missing Markdown link/anchor | Fix relative source path or heading; rebuild strictly. |
+| Font download failure | Check Google Fonts connectivity/cache or disable loading/use local assets. |
+| Extra content icon failure | Check icon name, Iconify access and .cache/deltadocs/icon-theme; preserve cache offline. |
+| Blank Mermaid | Inspect browser console, unpkg reachability, syntax and instant-navigation initialization. |
+| Draft missing in production | Expected under project.draft_docs; preview with serve or publish intentionally. |
+| No LLM output | Set project.url; inherited llmstxt is disabled without URL unless explicitly enabled. |
+| Skill conflict / modified state | Run skill status --json and inspect local edits. Back up or merge; --force affects managed edits only. |
+| Broken skill link | Restore shared installation with skill install/update; unexpected links/parents are rejected. |
+| Skill installed but invisible | Check current project root, discovery directory, client permissions and reload/restart requirements. |
+
+Reproduce the smallest failure before changing dependencies. Preserve config,
+customizations and unrelated files. Review source behavior rather than guessing
+new flags. Record limits and partial results when a dependency or environment
+prevents validation.

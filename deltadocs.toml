@@ -1,19 +1,23 @@
 [project]
+draft_docs = "/drafts/"
+use_directory_urls = true
+extra_css = [
+    "assets/stylesheets/landing.css",
+    "assets/stylesheets/theme-preview.css",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;700&family=Fira+Code:wght@400;700&family=Source+Code+Pro:wght@400;700&display=swap",
+]
+extra_javascript = ["assets/javascripts/theme-preview.js", "assets/javascripts/playground-icons.js", "assets/javascripts/playground.js"]
 name = "DeltaDocs"
 url = "https://gh.amiri.cc/deltadocs"
 author = "Ross Amiri"
 description = "One system, to document them all!"
-draft_docs = "/drafts/"
-use_directory_urls = true
-extra_css = ["assets/stylesheets/landing.css"]
 
 [repo]
+position = "header"
 name = "DeltaDocs"
 url = "https://github.com/aasmpro/deltadocs"
-position = "header"
 
 [nav]
-items = [{"Home" = "index.md"}, {"Get started" = [{"Setup" = "docs/setup.md"}, {"Configuration" = "docs/configuration.md"}, {"Features" = "docs/features.md"}]}, {"Usage" = [{"Commands" = "usage/index.md"}, {"Drafts and validation" = "docs/authoring.md"}]}, {"Themes" = [{"Included themes" = "themes/index.md"}, {"Gruvbox" = "themes/gruvbox.md"}, {"Catppuccin" = "themes/catppuccin.md"}, {"Tokyo Night" = "themes/tokyo-night.md"}, {"Dracula" = "themes/dracula.md"}, {"Nord" = "themes/nord.md"}, {"One Dark" = "themes/one-dark.md"}, {"Monokai" = "themes/monokai.md"}, {"Solarized" = "themes/solarized.md"}, {"Rosé Pine" = "themes/rose-pine.md"}, {"Everforest" = "themes/everforest.md"}, {"Ayu" = "themes/ayu.md"}, {"Kanagawa" = "themes/kanagawa.md"}, {"Night Owl" = "themes/night-owl.md"}, {"GitHub" = "themes/github.md"}, {"Material Theme" = "themes/material.md"}, {"SynthWave ’84" = "themes/synthwave-84.md"}, {"Nightfox" = "themes/nightfox.md"}, {"Doom One" = "themes/doom-one.md"}, {"Palenight" = "themes/palenight.md"}, {"Horizon" = "themes/horizon.md"}, {"Tomorrow" = "themes/tomorrow.md"}]}, {"Authoring" = [{"Abbreviations" = "demo/abbreviations.md"}, {"Admonitions" = "demo/admonitions.md"}, {"Buttons" = "demo/buttons.md"}, {"Code blocks" = "demo/code-blocks.md"}, {"Content tabs" = "demo/content-tabs.md"}, {"Data tables" = "demo/data-tables.md"}, {"Diagrams" = "demo/diagrams.md"}, {"Footnotes" = "demo/footnotes.md"}, {"Formatting" = "demo/formatting.md"}, {"Grids" = "demo/grids.md"}, {"Icons and emoji" = "demo/icons-emojis.md"}, {"Images" = "demo/images.md"}, {"Lists" = "demo/lists.md"}]}, {"Customization" = [{"Overview" = "customization/index.md"}, {"Colors" = "docs/colors.md"}, {"Fonts" = "docs/fonts.md"}, {"Footer" = "docs/utils.md"}]}, {"Reference" = [{"Compatibility and maintenance" = "reference/index.md"}, {"Coverage inventory" = "reference/coverage.md"}, {"Palette source audit" = "reference/palette-audit.md"}]}]
 features = [
     "tabs",
     "instant",
@@ -21,34 +25,137 @@ features = [
     "footer",
 ]
 
+[[nav.items]]
+Home = "index.md"
+
+[[nav.items]]
+"Get started" = [
+    { "Build your first site" = "get-started/index.md" },
+    { Features = "get-started/features.md" },
+]
+
+[[nav.items]]
+Guides = [
+    { Overview = "guides/index.md" },
+    { "Writing pages" = "guides/writing-pages.md" },
+    { "Preview drafts" = "guides/drafts.md" },
+    { "Validate links" = "guides/validation.md" },
+    { Publishing = "guides/publishing.md" },
+    { Migration = "guides/migration.md" },
+    { Customization = [
+        { Overview = "guides/customization/index.md" },
+        { Colors = "guides/customization/colors.md" },
+        { Footer = "guides/customization/footer.md" },
+    ] },
+]
+
+[[nav.items]]
+Themes = [
+    { "Included themes" = "themes/index.md" },
+    { Playground = "themes/playground.md" },
+    { Gruvbox = "themes/gruvbox.md" },
+    { Catppuccin = "themes/catppuccin.md" },
+    { "Tokyo Night" = "themes/tokyo-night.md" },
+    { Dracula = "themes/dracula.md" },
+    { Nord = "themes/nord.md" },
+    { "One Dark" = "themes/one-dark.md" },
+    { Monokai = "themes/monokai.md" },
+    { Solarized = "themes/solarized.md" },
+    { "Rosé Pine" = "themes/rose-pine.md" },
+    { Everforest = "themes/everforest.md" },
+    { Ayu = "themes/ayu.md" },
+    { Kanagawa = "themes/kanagawa.md" },
+    { "Night Owl" = "themes/night-owl.md" },
+    { GitHub = "themes/github.md" },
+    { "Material Theme" = "themes/material.md" },
+    { "SynthWave ’84" = "themes/synthwave-84.md" },
+    { Nightfox = "themes/nightfox.md" },
+    { "Doom One" = "themes/doom-one.md" },
+    { Palenight = "themes/palenight.md" },
+    { Horizon = "themes/horizon.md" },
+    { Tomorrow = "themes/tomorrow.md" },
+]
+
+[[nav.items]]
+Components = [
+    { Overview = "components/index.md" },
+    { Abbreviations = "components/abbreviations.md" },
+    { Admonitions = "components/admonitions.md" },
+    { Buttons = "components/buttons.md" },
+    { "Code blocks" = "components/code-blocks.md" },
+    { "Content tabs" = "components/content-tabs.md" },
+    { "Data tables" = "components/data-tables.md" },
+    { Diagrams = "components/diagrams.md" },
+    { Footnotes = "components/footnotes.md" },
+    { Formatting = "components/formatting.md" },
+    { Grids = "components/grids.md" },
+    { "Icons and emoji" = "components/icons-emojis.md" },
+    { Images = "components/images.md" },
+    { Lists = "components/lists.md" },
+]
+
+[[nav.items]]
+"AI integration" = [
+    { Overview = "ai/index.md" },
+    { Installation = "ai/installation.md" },
+    { "Supported agents" = "ai/agents.md" },
+    { Usage = "ai/usage.md" },
+    { Capabilities = "ai/capabilities.md" },
+    { "CLI reference" = "ai/cli.md" },
+    { "Updating and removal" = "ai/updating.md" },
+    { Troubleshooting = "ai/troubleshooting.md" },
+]
+
+[[nav.items]]
+Reference = [
+    { Overview = "reference/index.md" },
+    { "CLI commands" = "reference/cli.md" },
+    { Configuration = "reference/configuration.md" },
+    { "Setup wizard" = "reference/setup.md" },
+    { Fonts = "reference/fonts.md" },
+    { Compatibility = "reference/compatibility.md" },
+    { Troubleshooting = "reference/troubleshooting.md" },
+    { Changelog = "reference/changelog.md" },
+]
+
+[[nav.items]]
+Contributing = [
+    { Overview = "contributing/index.md" },
+    { "Development and releases" = "contributing/development.md" },
+    { "Adding themes" = "contributing/themes.md" },
+    { "Maintaining the skill" = "contributing/agent-skill.md" },
+    { "Coverage inventory" = "contributing/coverage.md" },
+    { "Palette source audit" = "contributing/palette-audit.md" },
+    { "Skill evaluations" = "contributing/skill-evaluations.md" },
+    { "AI integration report" = "contributing/ai-integration-report.md" },
+]
+
 [theme]
+custom_dir = "docs/overrides"
 name = "deltadocs"
+mode = "translucent"
+icon_set = "lucide"
 features = [
     "content.action.copy",
     "content.action.edit",
     "content.code.copy",
     "search.highlight",
 ]
-mode = "translucent"
-icon_set = "lucide"
 
 [theme.palette]
 scheme = "gruvbox"
-primary = "dark-blue"
-accent = "blue"
 diagram = [
     "dark-blue",
     "blue",
 ]
 diagram_mode = "palette"
+primary = "dark-blue"
+accent = "blue"
 
 [theme.font]
 text = "JetBrains Mono"
 code = "JetBrains Mono"
 diagram = "JetBrains Mono"
-
-[theme.diagrams]
-border = { size = "0", color = "foreground", radius = "0.2rem" }
 
 [footer]
 social = [
@@ -57,12 +164,15 @@ social = [
 note = [
     { text = "DeltaDocs" },
     { text = "MIT", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE" },
-    { text = "Made with DeltaDocs", url = "https://github.com/aasmpro/deltadocs" },
+    { text = "Made with care"},
 ]
 
 [validation]
 invalid_links = true
 invalid_link_anchors = true
+
+[theme.diagrams]
+border = { size = "0", color = "foreground", radius = "0.2rem" }
 
 [markdown_extensions]
 abbr = {}
@@ -91,9 +201,67 @@ toc = { permalink = "#" }
 "pymdownx.striphtml" = { strip_comments = true, strip_js_on_attributes = false }
 
 [plugins]
-llmstxt = { sections = { Pages = ["*.md", "**/*.md"] } }
 privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], links = false }
 search = {}
 macros = {}
-redirects = { redirect_maps = { "docs/styles.md" = "docs/colors.md" } }
+
 minify = { minify_html = true, minify_js = true }
+
+[plugins.redirects.redirect_maps]
+"docs/features.md" = "get-started/features.md"
+"docs/setup.md" = "reference/setup.md"
+"docs/configuration.md" = "reference/configuration.md"
+"docs/fonts.md" = "reference/fonts.md"
+"docs/authoring.md" = "guides/writing-pages.md"
+"docs/colors.md" = "guides/customization/colors.md"
+"docs/utils.md" = "guides/customization/footer.md"
+"customization/index.md" = "guides/customization/index.md"
+"usage/index.md" = "reference/cli.md"
+"playground.md" = "themes/playground.md"
+"changelog.md" = "reference/changelog.md"
+"demo/images.md" = "components/images.md"
+"demo/buttons.md" = "components/buttons.md"
+"demo/diagrams.md" = "components/diagrams.md"
+"demo/code-blocks.md" = "components/code-blocks.md"
+"demo/admonitions.md" = "components/admonitions.md"
+"demo/footnotes.md" = "components/footnotes.md"
+"demo/grids.md" = "components/grids.md"
+"demo/lists.md" = "components/lists.md"
+"demo/content-tabs.md" = "components/content-tabs.md"
+"demo/data-tables.md" = "components/data-tables.md"
+"demo/formatting.md" = "components/formatting.md"
+"demo/icons-emojis.md" = "components/icons-emojis.md"
+"demo/abbreviations.md" = "components/abbreviations.md"
+"reference/palette-audit.md" = "contributing/palette-audit.md"
+"reference/skill-evaluations.md" = "contributing/skill-evaluations.md"
+"reference/coverage.md" = "contributing/coverage.md"
+"reference/ai-integration-report.md" = "contributing/ai-integration-report.md"
+"docs/styles.md" = "guides/customization/colors.md"
+
+# Index published sections only; drafts stay available in local preview.
+[plugins.llmstxt.sections]
+Pages = [
+    "index.md",
+]
+"Get started" = [
+    "get-started/*.md",
+]
+Guides = [
+    "guides/*.md",
+    "guides/customization/*.md",
+]
+Themes = [
+    "themes/*.md",
+]
+Components = [
+    "components/*.md",
+]
+"AI integration" = [
+    "ai/*.md",
+]
+Reference = [
+    "reference/*.md",
+]
+Contributing = [
+    "contributing/*.md",
+]

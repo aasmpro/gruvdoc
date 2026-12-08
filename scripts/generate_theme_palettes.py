@@ -31,12 +31,7 @@ def table(headers, rows, colors, generated=()):
 
 def section(scheme, family):
     result = [START, '## Complete palette', '',
-              'Each scheme appears once. Hue tables use its native display modes;',
-              'both dark and light neutral scales use the scheme’s own source colors.',
-              'Native anchors are kept exact. Only missing intermediate levels are',
-              'interpolated and marked **generated**. These are colors before user overrides.', '',
-              '`black` (`#000000`) and `white` (`#ffffff`) are global colors, available',
-              'with every palette. They are omitted from these palette-specific tables.', '']
+              'Colors before overrides; interpolated neutral levels are marked **generated**.', '']
     for identifier, entry in family.items():
         supported = entry['modes']
         modes = resolve(identifier)
@@ -62,8 +57,7 @@ def section(scheme, family):
                          [(mode.title(),
                            tuple(f'{mode}-{i}' for i in range(7))) for mode in ('dark', 'light')],
                          modes[first]['variables'], modes[first]['generated_neutrals']), '']
-    result += ['Use `bg0`–`bg6` and `fg0`–`fg6` for display-relative colors. They follow',
-               'the active mode; see [color settings](../docs/colors.md) for usage.', '', END]
+    result += [END]
     return '\n'.join(result)
 
 

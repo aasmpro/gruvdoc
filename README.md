@@ -33,8 +33,8 @@ uv run deltadocs serve
 uv run deltadocs build --strict
 ```
 
-Setup follows six steps: project, repository, theme, palette (including diagram
-colors), fonts, and workflow/save. It detects existing DeltaDocs or other supported
+Setup follows seven steps: project, repository, theme, palette (including diagram
+colors), fonts, optional AI integration, and workflow/save. It detects existing DeltaDocs or other supported
 MkDocs configs and prefills their values. Navigation and footer settings stay
 in the config. Workflow installation defaults to Yes; overwrites require
 confirmation.
@@ -43,8 +43,8 @@ Choose Basic for common settings plus your choices, or Full for explicit
 defaults and commented optional examples. Imported settings are preserved in
 both modes. Use DeltaDocs build/serve to apply the customized layout and defaults.
 
-Read the [setup guide](docs/docs/setup.md) for the full wizard, color-grid
-controls, and existing-config behavior. The [configuration guide](docs/docs/configuration.md)
+Read the [setup guide](docs/reference/setup.md) for the full wizard, color-grid
+controls, and existing-config behavior. The [configuration guide](docs/reference/configuration.md)
 covers sections, inheritance, exports, and migration. New project names default
 to DeltaDocs; text, code, and diagram fonts default to JetBrains Mono.
 
@@ -115,7 +115,7 @@ Content uses explicit shortcodes such as `:tabler-star:`. Bundled icons work
 offline; additional icons from the four added sets download on first use and
 stay in `.cache/deltadocs/icon-theme/`. Preserve that cache for offline builds
 and CI. Generated pages include the SVGs and need no icon API access in readers'
-browsers. See [Icons and emoji](docs/demo/icons-emojis.md) for all sets, examples,
+browsers. See [Icons and emoji](docs/components/icons-emojis.md) for all sets, examples,
 overrides, and download troubleshooting.
 
 ## Migrate an existing configuration
@@ -134,5 +134,30 @@ silently enabling DeltaDocs features. Opt into shared DeltaDocs settings with
 
 All supported engine settings can pass through our loader. Full config export
 includes build paths, asset settings, locale, validation, and commented optional
-integration examples. See the [configuration and migration guide](docs/docs/configuration.md)
+integration examples. See the [configuration reference](docs/reference/configuration.md) and [migration guide](docs/guides/migration.md)
 for the complete field mapping and compatibility details.
+
+
+## AI integration
+
+The optional official `deltadocs` Agent Skill ships with the Python package.
+Install it during setup or add it to an existing project:
+
+```sh
+uv run deltadocs skill install --agent codex --agent claude-code
+uv run deltadocs skill status --json
+uv run deltadocs skill update
+```
+
+Installation is project-local, works offline and needs no Node.js or AI service.
+Managed file hashes protect local edits. Codex, Claude Code, Cursor, Gemini CLI
+and OpenCode have verified discovery paths; model task performance is not implied.
+For automation, use `deltadocs setup --non-interactive --agents codex,claude-code`
+or skip integration with `--no-skill`. Existing config and Markdown are preserved.
+
+The repository also supports optional skills CLI distribution via
+`npx skills add aasmpro/deltadocs --skill deltadocs` after publication. Local
+skills CLI discovery/installation is verified; the public listing must be checked
+separately. See [AI integration](docs/ai/index.md),
+[implementation and validation](docs/contributing/ai-integration-report.md), and
+[changelog](docs/reference/changelog.md).

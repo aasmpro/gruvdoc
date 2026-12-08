@@ -214,7 +214,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(list(Path('.').glob('.deltadocs.toml.*')), [])
 
     def test_setup_and_cancellation(self):
-        answers = ['basic', 'Project', 'https://example.com', 'Author', 'Description', '', '', 'header', 'opaque', 'lucide', 'gruvbox', 'dark-blue', 'dark-green', 'inherit', 'palette', 'Inter', 'Fira Code', 'Roboto', True, True]
+        answers = ['basic', 'Project', 'https://example.com', 'Author', 'Description', '', '', 'header', 'opaque', 'lucide', 'gruvbox', 'dark-blue', 'dark-green', 'inherit', 'palette', 'Inter', 'Fira Code', 'Roboto', False, True, True]
         previous = Path.cwd()
         os.chdir(self.directory)
         self.addCleanup(os.chdir, previous)

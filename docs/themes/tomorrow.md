@@ -1,7 +1,5 @@
 # Tomorrow
 
-Select a palette directly with `theme.palette.scheme`.
-
 ## Configuration
 
 ```toml
@@ -10,12 +8,6 @@ name = "deltadocs"
 
 [theme.palette]
 scheme = "tomorrow-night"
-# Optional overrides use DeltaDocs names or hex values:
-# primary = "blue"
-# accent = { dark = "light-purple", light = "purple" }
-# background = "bg0"
-# text = "fg0"
-# diagram = ["blue", "green", "orange"]
 ```
 
 ## Schemes
@@ -28,28 +20,12 @@ scheme = "tomorrow-night"
 | `tomorrow-night-blue` | dark |
 | `tomorrow-night-bright` | dark |
 
-There is no palette `variant` setting. Choose a scheme identifier from the table.
-Dark and light neutral colors come from the selected palette’s own sources and
-are kept unchanged in both display modes. The light/dark toggle selects the UI
-appearance; it does not select another palette. Missing intermediate neutral
-levels are generated and marked individually in the tables.
-
-Explicit primary, accent, background, and text overrides take precedence over
-scheme defaults. Black and white are global colors available with every scheme.
-Hue shades use `dark-red`, `red`, and `light-red` (likewise for other hues and
-gray). Neutral scales use `dark-0`–`dark-6` and `light-0`–`light-6`;
-`bg0`–`bg6` and `fg0`–`fg6` follow the active display mode.
+See [theme configuration](index.md#configuration) for overrides and color names.
 
 <!-- generated-palette:start -->
 ## Complete palette
 
-Each scheme appears once. Hue tables use its native display modes;
-both dark and light neutral scales use the scheme’s own source colors.
-Native anchors are kept exact. Only missing intermediate levels are
-interpolated and marked **generated**. These are colors before user overrides.
-
-`black` (`#000000`) and `white` (`#ffffff`) are global colors, available
-with every palette. They are omitted from these palette-specific tables.
+Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### tomorrow-night
 
@@ -191,15 +167,11 @@ Neutral scales:
 </tbody>
 </table>
 
-Use `bg0`–`bg6` and `fg0`–`fg6` for display-relative colors. They follow
-the active mode; see [color settings](../docs/colors.md) for usage.
-
 <!-- generated-palette:end -->
 
 ## Sources
 
-These mappings were checked against pinned source files. See the
-[palette source audit](../reference/palette-audit.md) for all 55 checks.
+[Palette source audit](../contributing/palette-audit.md).
 
 - [tomorrow-night source](https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night.vim); bundled license: `chriskempson-license.txt`.
 - [tomorrow-night-eighties source](https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Eighties.vim); bundled license: `chriskempson-license.txt`.

@@ -4,7 +4,7 @@
 .dd-landing { --dd-line: color-mix(in srgb, var(--md-default-fg-color) 18%, transparent); }
 .md-typeset .dd-landing h1,
 .md-typeset .dd-landing h2 { color: var(--md-default-fg-color); font-weight: 700; letter-spacing: -.055em; }
-.dd-hero { padding: clamp(2rem, 6vw, 5rem) 0 3.5rem; max-width: 58rem; }
+.dd-hero { padding: clamp(2rem, 6vw, 5rem) 0 3.5rem; max-width: 58rem; margin-bottom: 4rem; }
 .md-typeset .dd-eyebrow { color: var(--md-primary-fg-color); font-size: .75rem; margin: 0 0 1.5rem; }
 .md-typeset .dd-hero h1 { font-size: clamp(2rem, 4.7vw, 3.65rem); line-height: 1.16; margin: 0 0 1.5rem; }
 .dd-intro { max-width: 43rem; font-size: 1rem; line-height: 1.8; }
@@ -26,15 +26,6 @@
 .dd-feature { border-top: 1px solid var(--dd-line); padding-top: 1.25rem; }
 .dd-feature-icon { color: var(--md-primary-fg-color); font-size: 1.3rem; }
 .md-typeset .dd-feature h3 { font-size: 1rem; margin-top: .75rem; letter-spacing: -.035em; }
-.dd-swatches { display: flex; gap: .3rem; margin-top: 1.3rem; }
-.dd-swatches span { width: 1.3rem; height: .45rem; border-radius: .1rem; background: var(--color-red); }
-.dd-swatches span:nth-child(2) { background: var(--color-orange); }
-.dd-swatches span:nth-child(3) { background: var(--color-yellow); }
-.dd-swatches span:nth-child(4) { background: var(--color-green); }
-.dd-swatches span:nth-child(5) { background: var(--color-aqua); }
-.dd-swatches span:nth-child(6) { background: var(--color-blue); }
-.dd-swatches span:nth-child(7) { background: var(--color-purple); }
-.dd-swatches span:nth-child(8) { background: var(--color-light-1); }
 .dd-next { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem; background: var(--md-primary-fg-color--transparent); border-radius: .3rem; }
 .dd-next > div { max-width: 35rem; }
 .dd-next .md-button { flex-shrink: 0; }
@@ -65,3 +56,16 @@
   .dd-authoring-grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .dd-authoring, .dd-customize { padding: 2rem 0; }
 }
+
+/* Two setup paths share the existing terminal composition. */
+.dd-get-started { border-top: 1px solid var(--dd-line); padding-top: 2.5rem; }
+.md-typeset .dd-get-started > p { max-width: 46rem; font-size: .8rem; line-height: 1.85; }
+.dd-get-started .dd-start:first-of-type { border-top: 0; }
+.md-typeset .dd-start-copy h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.035em; margin-top: 0; }
+.dd-assistant pre > code { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 2.75rem; }
+@media (max-width: 760px) {
+  .dd-get-started { padding-top: 2rem; }
+}
+
+.dd-feature-ai { grid-column: 1 / -1; }
+.dd-feature-ai p { max-width: 55rem; }

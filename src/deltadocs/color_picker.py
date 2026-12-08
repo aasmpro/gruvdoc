@@ -111,3 +111,39 @@ class ColorQuestion:
         result = app.run()
         print(f"{self.message}: {', '.join(result) if isinstance(result, list) else result}")
         return result
+
+
+def scheme_rows(choices, columns):
+    """Keep variants together using registry families, including non-prefix names."""
+    from .schemes import registry
+    schemes = registry()
+    families = {}
+    for name in dict.fromkeys(choices):
+        family = schemes.get(name, {}).get('family', name)
+        families.setdefault(family, []).append(name)
+    return [names[start:start + columns]
+            for names in families.values() for start in range(0, len(names), columns)]
+
+
+class SchemeQuestion(ColorQuestion):
+    """Select a scheme from family rows with terminal-width-aware columns."""
+    def __init__(self, message, choices, default, columns=None):
+        from shutil import get_terminal_size
+        super().__init__(message, choices, default, colors={})
+        self.cell_width = max(map(len, choices)) + 3
+        columns = max(1, get_terminal_size().columns // self.cell_width) if columns is None else max(1, columns)
+        self.rows = scheme_rows(choices, columns)
+        self.row, self.column = next((r, row.index(default)) for r, row in enumerate(self.rows) if default in row)
+
+    def formatted_text(self):
+        fragments = [('bold', self.message + '\n')]
+        for r, row in enumerate(self.rows):
+            for c, name in enumerate(row):
+                selected = (r, c) == (self.row, self.column)
+                if selected:
+                    fragments.append(('[SetCursorPosition]', ''))
+                label = ('> ' if selected else '  ') + name
+                fragments.append(('reverse bold' if selected else '', label.ljust(self.cell_width) if c < len(row) - 1 else label))
+            fragments.append(('', '\n'))
+        fragments.append(('italic', 'Arrow keys: move · Enter: choose · Ctrl-C/Esc: cancel'))
+        return FormattedText(fragments)
