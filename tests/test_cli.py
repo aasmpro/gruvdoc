@@ -214,13 +214,14 @@ class CliTests(unittest.TestCase):
         self.assertEqual(list(Path('.').glob('.deltadocs.toml.*')), [])
 
     def test_setup_and_cancellation(self):
-        answers = ['basic', 'Project', 'https://example.com', 'Author', 'Description', '', '', 'header', 'opaque', 'gruvbox', 'dark-blue', 'dark-green', 'inherit', 'palette', 'Inter', 'Fira Code', 'Roboto', True, True]
+        answers = ['basic', 'Project', 'https://example.com', 'Author', 'Description', '', '', 'header', 'opaque', 'lucide', 'gruvbox', 'dark-blue', 'dark-green', 'inherit', 'palette', 'Inter', 'Fira Code', 'Roboto', True, True]
         previous = Path.cwd()
         os.chdir(self.directory)
         self.addCleanup(os.chdir, previous)
         with patch('sys.stdin.isatty', return_value=True), patch('deltadocs.cli.ask', side_effect=answers), contextlib.redirect_stdout(io.StringIO()):
             setup()
         config = load_config(Path('deltadocs.toml').read_text())['project']
+        self.assertEqual(config['theme']['icon_set'], 'lucide')
         self.assertEqual(config['theme']['font']['code'], 'Fira Code')
         self.assertEqual(config['theme']['font']['diagram'], 'Roboto')
         self.assertTrue(Path('docs/index.md').exists())
