@@ -1,0 +1,66 @@
+{% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}
+{% set palette_names = deltadocs_theme.palette_names | default([], true) %}
+{% macro color_value(color) -%}
+  {%- if color in ["primary", "accent"] -%}
+    var(--md-{{ color }}-fg-color)
+  {%- elif color in palette_names -%}
+    var(--color-{{ color }})
+  {%- else -%}
+    {{ color }}
+  {%- endif -%}
+{%- endmacro %}
+{% if config.theme.admonitions %}
+<style>
+{% if config.theme.admonitions.color %}
+  .md-typeset .admonition[class],
+  .md-typeset details[class] {
+    border-color: {{ color_value(config.theme.admonitions.color) }} !important;
+    background-color: color-mix(in srgb, {{ color_value(config.theme.admonitions.color) }} 10%, transparent) !important;
+  }
+  .md-typeset .admonition[class] > .admonition-title,
+  .md-typeset details[class] > summary {
+    background-color: transparent !important;
+  }
+  .md-typeset .admonition[class] > .admonition-title::before,
+  .md-typeset details[class] > summary::before {
+    background-color: {{ color_value(config.theme.admonitions.color) }} !important;
+  }
+  .md-typeset details[class] > summary::after {
+    color: {{ color_value(config.theme.admonitions.color) }} !important;
+    background-color: {{ color_value(config.theme.admonitions.color) }} !important;
+  }
+{% endif %}
+{% for name in config.theme.admonitions %}
+  {% if name != "color" %}
+  {% set options = config.theme.admonitions[name] %}
+  {% if options.color %}
+  .md-typeset .admonition.{{ name }},
+  .md-typeset details.{{ name }} {
+    border-color: {{ color_value(options.color) }} !important;
+    background-color: color-mix(in srgb, {{ color_value(options.color) }} 10%, transparent) !important;
+  }
+  .md-typeset .admonition.{{ name }} > .admonition-title,
+  .md-typeset details.{{ name }} > summary {
+    background-color: transparent !important;
+  }
+  .md-typeset .admonition.{{ name }} > .admonition-title::before,
+  .md-typeset details.{{ name }} > summary::before {
+    background-color: {{ color_value(options.color) }} !important;
+  }
+  .md-typeset details.{{ name }} > summary::after {
+    color: {{ color_value(options.color) }} !important;
+    background-color: {{ color_value(options.color) }} !important;
+  }
+  {% endif %}
+  {% if options.icon %}
+    {% set svg %}{% include ".icons/" ~ options.icon ~ ".svg" %}{% endset %}
+  .md-typeset .admonition.{{ name }} > .admonition-title::before,
+  .md-typeset details.{{ name }} > summary::before {
+    -webkit-mask-image: url("data:image/svg+xml,{{ svg | trim | urlencode }}");
+    mask-image: url("data:image/svg+xml,{{ svg | trim | urlencode }}");
+  }
+  {% endif %}
+  {% endif %}
+{% endfor %}
+</style>
+{% endif %}

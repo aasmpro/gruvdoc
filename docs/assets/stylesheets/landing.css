@@ -1,0 +1,67 @@
+/* Homepage composition; documentation pages retain their regular layout. */
+.md-content:has(.dd-landing) { min-width: 0; }
+.md-typeset:has(.dd-landing) > :is(h1, .md-content__button) { display: none; }
+.dd-landing { --dd-line: color-mix(in srgb, var(--md-default-fg-color) 18%, transparent); }
+.md-typeset .dd-landing h1,
+.md-typeset .dd-landing h2 { color: var(--md-default-fg-color); font-weight: 700; letter-spacing: -.055em; }
+.dd-hero { padding: clamp(2rem, 6vw, 5rem) 0 3.5rem; max-width: 58rem; }
+.md-typeset .dd-eyebrow { color: var(--md-primary-fg-color); font-size: .75rem; margin: 0 0 1.5rem; }
+.md-typeset .dd-hero h1 { font-size: clamp(2rem, 4.7vw, 3.65rem); line-height: 1.16; margin: 0 0 1.5rem; }
+.dd-intro { max-width: 43rem; font-size: 1rem; line-height: 1.8; }
+.dd-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.dd-actions .twemoji, .dd-next .twemoji { margin-left: .5em; }
+.md-typeset .dd-hero-note { margin-top: 1.25rem; font-size: .65rem; opacity: .7; }
+.dd-start { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--dd-line); align-items: center; }
+.md-typeset .dd-landing h2 { font-size: 1.55rem; line-height: 1.35; margin: 0 0 1rem; }
+.dd-start-copy p, .dd-feature p, .dd-next p { font-size: .8rem; line-height: 1.85; }
+.dd-start-copy > p:last-child, .dd-feature > p:has(a) { font-size: .7rem; }
+.dd-terminal { min-width: 0; background: var(--md-code-bg-color); border: 1px solid var(--dd-line); border-radius: .3rem; }
+.dd-terminal-title { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--dd-line); padding: .7rem 1rem; font-size: .65rem; }
+.dd-terminal-title span { color: var(--md-primary-fg-color); letter-spacing: .15em; font-size: .5rem; }
+.dd-terminal .highlight { margin: 1rem .5rem 0; }
+.dd-terminal pre { margin: 0; }
+.md-typeset .dd-terminal-note { padding: 0 1rem .75rem; font-size: .6rem; opacity: .7; }
+.dd-features { padding: 1.5rem 0 3rem; }
+.dd-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+.dd-feature { border-top: 1px solid var(--dd-line); padding-top: 1.25rem; }
+.dd-feature-icon { color: var(--md-primary-fg-color); font-size: 1.3rem; }
+.md-typeset .dd-feature h3 { font-size: 1rem; margin-top: .75rem; letter-spacing: -.035em; }
+.dd-swatches { display: flex; gap: .3rem; margin-top: 1.3rem; }
+.dd-swatches span { width: 1.3rem; height: .45rem; border-radius: .1rem; background: var(--color-red); }
+.dd-swatches span:nth-child(2) { background: var(--color-orange); }
+.dd-swatches span:nth-child(3) { background: var(--color-yellow); }
+.dd-swatches span:nth-child(4) { background: var(--color-green); }
+.dd-swatches span:nth-child(5) { background: var(--color-aqua); }
+.dd-swatches span:nth-child(6) { background: var(--color-blue); }
+.dd-swatches span:nth-child(7) { background: var(--color-purple); }
+.dd-swatches span:nth-child(8) { background: var(--color-light-1); }
+.dd-next { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem; background: var(--md-primary-fg-color--transparent); border-radius: .3rem; }
+.dd-next > div { max-width: 35rem; }
+.dd-next .md-button { flex-shrink: 0; }
+.md-typeset .dd-next p { margin-bottom: 0; }
+.dd-resource-links { padding: 1.5rem 0 .5rem; font-size: .65rem; line-height: 2; }
+.dd-landing a:focus-visible { outline: 2px solid var(--md-primary-fg-color); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .dd-hero { padding-top: 2rem; padding-bottom: 2rem; }
+  .dd-start { grid-template-columns: 1fr; gap: 1.25rem; padding: 2rem 0; }
+  .dd-feature-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .dd-feature p { max-width: 35rem; }
+  .dd-next { align-items: flex-start; flex-direction: column; padding: 1.25rem; gap: 1rem; }
+  .dd-intro { font-size: .85rem; }
+}
+/* Markdown wraps the action links in a paragraph; keep the flex spacing. */
+.dd-actions > p { display: contents; }
+@media (max-width: 760px) {
+  .dd-hero h1 br { display: none; }
+}
+
+/* Detailed feature groups stay lighter than the main feature grid. */
+.dd-authoring, .dd-customize { border-top: 1px solid var(--dd-line); padding: 2.5rem 0; }
+.dd-authoring-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 1.5rem; }
+.md-typeset :is(.dd-authoring, .dd-customize) p,
+.md-typeset .dd-authoring-grid li { font-size: .8rem; line-height: 1.85; }
+.md-typeset .dd-authoring-grid h3 { font-size: 1rem; letter-spacing: -.035em; margin-top: 0; }
+@media (max-width: 760px) {
+  .dd-authoring-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .dd-authoring, .dd-customize { padding: 2rem 0; }
+}

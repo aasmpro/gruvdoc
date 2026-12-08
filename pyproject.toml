@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deltadocs"
+version = "2.0.0"
+description = "One system, to document them all!"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["zensical==0.1.5", "questionary>=2,<3", "tomli-w>=1,<2", "PyYAML>=6,<7", "prompt-toolkit>=3,<4"]
+
+[project.entry-points."mkdocs.themes"]
+deltadocs = "deltadocs.overrides"
+
+[project.scripts]
+deltadocs = "deltadocs:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deltadocs"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE", "/pyproject.toml", "/scripts/bundle_icons.py"]

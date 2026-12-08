@@ -1,0 +1,8 @@
+{% if config.theme.logo == "assets/images/favicon.svg" %}
+  {% include ".icons/delta.svg" %}
+{% elif config.theme.logo %}
+  <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}">
+{% else %}
+  {% set icon = config.theme.icon.logo or "lucide/book-open" %}
+  {% include ".icons/" ~ icon ~ ".svg" %}
+{% endif %}

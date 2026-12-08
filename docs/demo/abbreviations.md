@@ -4,7 +4,6 @@ hide:
 ---
 Define an abbreviation with `*[NAME]: Definition` to show its meaning on hover.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/abbreviations/) for configuration and syntax.
 
 === "Preview"
 

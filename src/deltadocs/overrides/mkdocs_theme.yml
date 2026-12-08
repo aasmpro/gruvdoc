@@ -1,0 +1,11 @@
+extends: material
+variant: modern
+font:
+  text: JetBrains Mono
+  code: JetBrains Mono
+palette:
+  scheme: gruvbox
+  primary: green
+  accent: green
+favicon: assets/images/favicon.png
+logo: assets/images/favicon.svg

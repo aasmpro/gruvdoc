@@ -1,42 +1,52 @@
 # Footer customization
 
-Configure the footer through `extra` in `mkdocs.yml`.
+## Footer text
 
-## Made with
-Set `extra.made_with` to `true` for the default footer credits, `false` to hide them, or a string for your own text. Omitting the key also hides the credits.
+Set `note` under `[footer]` to a list of items, in display order.
+Each item requires `text` and can include an `icon` and a `url`.
+Icons use the same names as social links.
 
-```yaml
-extra:
-    made_with: true # or false
-    # or
-    made_with: Made with Love!
+```toml
+[footer]
+note = [
+  {text = "DeltaDocs"},
+  {text = "MIT", icon = "fontawesome/solid/scale-balanced", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE"},
+  {text = "Made with DeltaDocs", url = "https://github.com/aasmpro/deltadocs"},
+]
 ```
 
-## Version
-Set `extra.version` to show a linked version label in the footer.
-```yaml
-extra:
-    version:
-        name: v1.0.4
-        link: https://github.com/aasmpro/gruvdoc/releases/tag/v1.0.4
+Only listed items appear. Remove an item to hide it; items with empty or
+whitespace-only text are skipped. Dividers (`|`) appear only between visible
+items. Text is escaped, so use `url` and `icon` instead of HTML.
+Set `note = []` under `[footer]` to hide the note row. Native copyright HTML
+and explicit generator visibility can also be supplied as `copyright` and
+`generator` under `[footer]`; the converter preserves those settings.
+
+## Repository link
+
+The repository link appears in the header by default. To move it to the footer,
+set `position` under `[repo]`:
+
+```toml
+[repo]
+position = "footer"
 ```
 
-## License
-Set `extra.license` to show a linked license label in the footer.
-```yaml
-extra:
-    license:
-        name: MIT
-        link: https://github.com/aasmpro/gruvdoc/blob/master/LICENSE
-```
+With `"footer"`, the repository link appears only in the footer and is removed
+from the header and hamburger navigation menu.
+
+Use `"header"` or omit the setting to show it in the header and hamburger menu. The link requires
+`url` under `[repo]`; `name` sets its label. When the repository
+is in the header, footer social links appear on the right. With the repository
+in the footer, social links stay with the footer text on the left.
 
 ## Social links
 
-Use Material's `extra.social` setting to add icon links. GruvDoc places them before the copyright area.
+Add icon links through the `social` list under `[footer]`.
 
-```yaml
-extra:
-    social:
-        - icon: fontawesome-brands-github
-          link: https://github.com/aasmpro/gruvdoc
+```toml
+[footer]
+social = [{ icon = "fontawesome/brands/github", url = "https://github.com/aasmpro/deltadocs" }]
 ```
+
+

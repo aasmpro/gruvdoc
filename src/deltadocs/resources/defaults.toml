@@ -1,0 +1,106 @@
+[project]
+draft_docs = "/drafts/"
+use_directory_urls = true
+docs_dir = "docs"
+site_dir = "site"
+dev_addr = "localhost:8000"
+watch = []
+strict = false
+exclude_docs = ""
+extra_css = []
+extra_javascript = []
+extra_templates = []
+name = "DeltaDocs"
+
+[repo]
+position = "header"
+
+[nav]
+features = [
+    "tabs",
+    "instant",
+    "top",
+    "footer",
+]
+
+[theme]
+name = "deltadocs"
+features = [
+    "content.action.copy",
+    "content.code.copy",
+    "search.highlight",
+]
+mode = "translucent"
+icon_set = "lucide"
+language = "en"
+direction = "ltr"
+logo = "assets/images/favicon.svg"
+favicon = "assets/images/favicon.png"
+
+[theme.palette]
+scheme = "gruvbox"
+diagram = "inherit"
+diagram_mode = "palette"
+
+[theme.font]
+text = "JetBrains Mono"
+code = "JetBrains Mono"
+diagram = "JetBrains Mono"
+
+[footer]
+social = []
+note = [
+    { text = "Made with DeltaDocs", url = "https://github.com/aasmpro/deltadocs" },
+]
+
+[validation]
+invalid_links = true
+invalid_link_anchors = true
+unresolved_references = false
+unresolved_footnotes = false
+unused_definitions = false
+unused_footnotes = false
+shadowed_definitions = false
+shadowed_footnotes = false
+absolute_links_relative_to_docs = false
+
+[theme.diagrams]
+border = { size = "0", color = "foreground", radius = "0.2rem" }
+
+[theme.admonitions]
+color = "dark-green"
+note = { color = "dark-blue" }
+idea = { color = "light-purple" }
+
+[markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+"pymdownx.critic" = {}
+"pymdownx.details" = {}
+"pymdownx.emoji" = { emoji_index = "deltadocs.icons.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }
+"pymdownx.highlight" = { anchor_linenums = true, line_spans = "__span" }
+"pymdownx.inlinehilite" = {}
+"pymdownx.keys" = {}
+"pymdownx.mark" = {}
+"pymdownx.caret" = {}
+"pymdownx.smartsymbols" = {}
+"pymdownx.superfences" = { custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }] }
+"pymdownx.snippets" = {}
+"pymdownx.tabbed" = { alternate_style = true }
+"pymdownx.tilde" = {}
+"pymdownx.betterem" = { smart_enable = "all" }
+"pymdownx.tasklist" = { custom_checkbox = true }
+meta = {}
+toc = { permalink = "#" }
+"pymdownx.striphtml" = { strip_comments = true, strip_js_on_attributes = false }
+
+[plugins]
+llmstxt = { sections = { Pages = ["*.md", "**/*.md"] } }
+privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], links = false }
+search = {}
+macros = {}
+minify = { minify_html = true, minify_js = true }

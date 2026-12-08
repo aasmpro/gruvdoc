@@ -1,0 +1,25 @@
+{% if config.copyright %}
+  <div class="md-copyright">{{ config.copyright | safe }}</div>
+{% endif %}
+{% set credits = namespace(items=[]) %}
+{% for item in config.extra.footer | default([], true) %}
+  {% if item.text | default('', true) | trim %}
+    {% set credits.items = credits.items + [item] %}
+  {% endif %}
+{% endfor %}
+{% if credits.items %}
+  <div class="md-copyright">
+    {%- for item in credits.items -%}
+      <span class="md-copyright__highlight">
+        {%- if item.link %}<a href="{{ item.link | e }}">{% endif -%}
+        {%- if item.icon %}<span class="deltadocs-footer-icon md-icon" aria-hidden="true">{% include ".icons/" ~ item.icon ~ ".svg" %}</span> {% endif -%}
+        {{- item.text | trim | e -}}
+        {%- if item.link %}</a>{% endif -%}
+      </span>
+    {%- endfor -%}
+  </div>
+{% endif %}
+
+{% if config.extra.generator is defined and config.extra.generator == true %}
+  <div class="md-copyright">Made with <a href="https://github.com/aasmpro/deltadocs">DeltaDocs</a></div>
+{% endif %}

@@ -1,72 +1,138 @@
-## [GruvDoc](https://gh.amiri.cc/gruvdoc/)
+# DeltaDocs
 
-GruvDoc is a preconfigured [MkDocs](https://www.mkdocs.org/) project with Gruvbox colors, JetBrains Mono fonts, Markdown extensions, and publishing workflows. Fork, add your content, and push!
+DeltaDocs is a static site generator with JetBrains Mono, keyboard-sortable tables,
+and publishing workflows. Choose from 55 bundled color schemes across 21 families,
+including Gruvbox, Catppuccin, Tokyo Night, Dracula, and Nord.
 
-### Features
+## Preview this site
 
-- [Gruvbox colors](docs/docs/colors.md) and locally bundled [JetBrains Mono fonts](docs/docs/fonts.md).
-- Markdown extensions with [examples](docs/demo/code-blocks.md) you can preview and copy.
-- [GitHub](https://github.com/aasmpro/gruvdoc/blob/master/.github/workflows/gruvdoc.yml) and [GitLab](https://github.com/aasmpro/gruvdoc/blob/master/.gitlab-ci.yml) workflows for automatic publishing.
+Install [uv](https://docs.astral.sh/uv/), then run:
 
-See [Features](docs/docs/features.md) for the full overview, or [switch to Material’s default theme](#use-materials-default-theme).
-
-### Usage
-[Fork](https://github.com/aasmpro/gruvdoc/fork) the repository and clone your fork, or clone the main repository:
-```
-git clone https://github.com/aasmpro/gruvdoc.git
+```sh
+uv sync --locked
+uv run deltadocs serve
+uv run deltadocs build --strict
 ```
 
-Create a virtual environment with Python 3.11 or newer and install the dependencies:
-```
-pip install -r requirements/gruvdoc.txt
-```
-Start the local preview and edit your content:
-```
-mkdocs serve
-```
-See the [authoring guide](docs/docs/authoring.md) for previewing drafts and checking links before you publish.
+The first uncached build downloads JetBrains Mono. DeltaDocs serves the resulting
+fonts from the generated site.
 
-See [Material’s publishing guide](https://squidfunk.github.io/mkdocs-material/publishing-your-site/) for deployment options.
+## Use DeltaDocs in another project
 
-#### In another repo
-To add GruvDoc to an existing project, copy these files and folders:
+Install [DeltaDocs from PyPI](https://pypi.org/project/deltadocs/) in your project:
 
-- `docs` folder to your project
-- `mkdocs.yml` file to your project
-- `requirements` folder to your project
-- `.github/workflows/gruvdoc.yml` or `.gitlab-ci.yml` for workflows
- 
-
-### Use Material’s default theme
-
-Comment out the `extra_css` section in `mkdocs.yml`:
-```yaml
-## Extra css files
-### comment these lines,
-### if you want to use default material theme
-extra_css:
-  - assets/stylesheets/fonts.css
-  - assets/stylesheets/vars.css
-  - assets/stylesheets/scheme.css
-  - assets/stylesheets/primary.css
-  - assets/stylesheets/accent.css
-  - assets/stylesheets/admonitions.css
-  - assets/stylesheets/fixes.css
-  - assets/stylesheets/styles.css
+```sh
+uv add deltadocs
 ```
-Then replace the Gruvbox palette with Material’s default scheme:
-```yaml
-## Theme settings
-theme:
-  name: material
-  ### comment these lines,
-  ### if you want to use default material theme
-  palette:
-    scheme: gruvbox
-    primary: green
-    accent: green
-  ### uncomment to use default material theme
-  # palette:
-  #   scheme: default
+
+Configure a site interactively:
+
+```sh
+uv run deltadocs setup
+uv run deltadocs serve
+uv run deltadocs build --strict
 ```
-Use `mkdocs.yml` to choose the theme, palette, extensions, and plugins.
+
+Setup follows six steps: project, repository, theme, palette (including diagram
+colors), fonts, and workflow/save. It detects existing DeltaDocs or other supported
+MkDocs configs and prefills their values. Navigation and footer settings stay
+in the config. Workflow installation defaults to Yes; overwrites require
+confirmation.
+
+Choose Basic for common settings plus your choices, or Full for explicit
+defaults and commented optional examples. Imported settings are preserved in
+both modes. Use DeltaDocs build/serve to apply the customized layout and defaults.
+
+Read the [setup guide](docs/docs/setup.md) for the full wizard, color-grid
+controls, and existing-config behavior. The [configuration guide](docs/docs/configuration.md)
+covers sections, inheritance, exports, and migration. New project names default
+to DeltaDocs; text, code, and diagram fonts default to JetBrains Mono.
+
+Export individual resources without running setup:
+
+```sh
+uv run deltadocs export config       # choose basic/full interactively
+uv run deltadocs export config basic
+uv run deltadocs export config full
+uv run deltadocs export theme overrides
+uv run deltadocs export workflow
+```
+
+Config export writes `deltadocs.toml` and asks before replacing it. In a script,
+specify basic/full explicitly; an existing config is never replaced without an
+interactive confirmation. Theme export requires a new destination directory.
+Workflow export creates `.github/workflows/deltadocs.yml` and refuses to replace
+an existing file. Neither export creates documentation pages.
+
+The workflow builds with `deltadocs build --strict` and deploys to GitHub Pages.
+Commit `pyproject.toml` and `uv.lock`, and select **GitHub Actions** as the Pages
+source in repository settings. The PyPI publishing workflow is not exported.
+
+Theme styles, scripts, fonts, and templates are loaded from the installed
+package and update with package upgrades. `custom_dir` is only needed for your
+own template overrides. The optional theme export creates a separately maintained
+copy. Fonts are downloaded on the first uncached build and served locally.
+Custom font choices refer to Google Fonts family names.
+
+## Choose a color scheme
+
+Select a named palette directly in `deltadocs.toml`:
+
+```toml
+[theme.palette]
+scheme = "catppuccin-mocha"
+# Optional overrides:
+primary = "blue"
+accent = "light-purple"
+```
+
+Catppuccin offers `catppuccin-mocha`, `catppuccin-macchiato`,
+`catppuccin-frappe`, and `catppuccin-latte`. Gruvbox is a single `gruvbox` scheme
+and remains the default. There is no separate palette `variant` setting.
+See [all schemes and palette tables](docs/themes/index.md) for exact identifiers.
+
+Every scheme uses `dark-red`, `red`, `light-red` and the same pattern for other
+hues and gray. Neutral scales are `dark-0`–`dark-6` and `light-0`–`light-6`;
+`bg0`–`bg6` and `fg0`–`fg6` follow the display mode. Black and white are global
+colors. The light/dark toggle keeps the selected scheme and uses its own native
+dark and light neutrals. Only missing numbered levels are generated.
+
+## Choose an icon set
+
+Set the interface icon family in `deltadocs.toml`:
+
+```toml
+[theme]
+icon_set = "remix"
+```
+
+Supported sets are `lucide` (default), `material`, `fontawesome`, `octicons`,
+`tabler`, `hugeicons`, `phosphor`, and `remix`. Common interface icons are bundled,
+including 202 SVGs across the four added sets, so switching sets needs no icon
+downloads. Explicit per-icon settings still take priority.
+
+Content uses explicit shortcodes such as `:tabler-star:`. Bundled icons work
+offline; additional icons from the four added sets download on first use and
+stay in `.cache/deltadocs/icon-theme/`. Preserve that cache for offline builds
+and CI. Generated pages include the SVGs and need no icon API access in readers'
+browsers. See [Icons and emoji](docs/demo/icons-emojis.md) for all sets, examples,
+overrides, and download troubleshooting.
+
+## Migrate an existing configuration
+
+```sh
+uv run deltadocs migrate existing.toml
+uv run deltadocs build --strict
+```
+
+The migration command writes `deltadocs.toml` beside the source, preserving the original
+file and its theme, paths, plugin options, and custom values. Existing output
+requires confirmation. Converted files use our short sections with
+`defaults = false` under `[project]`, preserving native defaults instead of
+silently enabling DeltaDocs features. Opt into shared DeltaDocs settings with
+`defaults = true`. TOML input is supported; comments are not retained.
+
+All supported engine settings can pass through our loader. Full config export
+includes build paths, asset settings, locale, validation, and commented optional
+integration examples. See the [configuration and migration guide](docs/docs/configuration.md)
+for the complete field mapping and compatibility details.

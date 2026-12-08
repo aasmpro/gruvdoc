@@ -1,0 +1,158 @@
+{
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/carbonfox.lua": {
+    "file": "79092f52e2dd5dd886c1.txt",
+    "sha256": "79092f52e2dd5dd886c1fa82aa2a85a780b291133b2a633a7c1dbe8e4acf8416"
+  },
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/dawnfox.lua": {
+    "file": "0d1cde912fb0efd83d7c.txt",
+    "sha256": "0d1cde912fb0efd83d7c721858261fa420571e7534e1a636e9097229af29e30a"
+  },
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/dayfox.lua": {
+    "file": "9fbf77ca954bcb13b341.txt",
+    "sha256": "9fbf77ca954bcb13b3415f51743954854184fecf9f695486fd3c353d8d3c34e0"
+  },
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/duskfox.lua": {
+    "file": "e02b41c64b297ab1020a.txt",
+    "sha256": "e02b41c64b297ab1020ac98f2fba171e803b0784210de94ddf9188a70206967c"
+  },
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/nightfox.lua": {
+    "file": "78b787bb79226de1b92b.txt",
+    "sha256": "78b787bb79226de1b92b550dcb2942c9f56e3994363b591448bdbf1bc6bcaaf5"
+  },
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/nordfox.lua": {
+    "file": "3aef3d3b078c76946e26.txt",
+    "sha256": "3aef3d3b078c76946e269913204702139e7de4a2c3a107d028f24c47e61734a4"
+  },
+  "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/terafox.lua": {
+    "file": "344b68368bc0d39e2273.txt",
+    "sha256": "344b68368bc0d39e22735c3e4692cbee1430052c4fe1e428a077847dd190fa52"
+  },
+  "https://raw.githubusercontent.com/altercation/solarized/62f656a02f93c5190a8753159e34b385588d5ff3/vim-colors-solarized/colors/solarized.vim": {
+    "file": "8b6360751f48206bf4b0.txt",
+    "sha256": "8b6360751f48206bf4b0a44dd2feb9c48af656f2662e5bf62b47ebb87c277004"
+  },
+  "https://raw.githubusercontent.com/atom/one-dark-syntax/9c96f4454362267ac45322063e193ccf9d2debb1/styles/colors.less": {
+    "file": "3f060ae1d0f2ebb27ccb.txt",
+    "sha256": "3f060ae1d0f2ebb27ccb60cf5088bd68ddaa8f38288569bf4ac47015b4595438"
+  },
+  "https://raw.githubusercontent.com/atom/one-light-syntax/d84579027410c576086dfca14d934c4bd74b0438/styles/colors.less": {
+    "file": "f22d02919b3986ed7348.txt",
+    "sha256": "f22d02919b3986ed73484eb6d6ae706a7d8781244ce71c3a85194d50118b9937"
+  },
+  "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim": {
+    "file": "b7f8e547460aba4ce1fb.txt",
+    "sha256": "b7f8e547460aba4ce1fb494f1dd455de7793c0ff656619a970fe68bc386503ca"
+  },
+  "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json": {
+    "file": "4bc114bb6b3c9a9c9e15.txt",
+    "sha256": "4bc114bb6b3c9a9c9e156564aa84625aef32c5da514d9dd431cf1fcad433a05f"
+  },
+  "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Blue.vim": {
+    "file": "5e92b104c5445b9d583c.txt",
+    "sha256": "5e92b104c5445b9d583ce3b9ae76107657ed08684519e29bbc056cd2f3ee6633"
+  },
+  "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Bright.vim": {
+    "file": "2b48e3920c0e1353daf5.txt",
+    "sha256": "2b48e3920c0e1353daf54f2a8d8d22ad88defa8e817dcfd6323f5fa9ac789378"
+  },
+  "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Eighties.vim": {
+    "file": "55e60a0b8d9262b73788.txt",
+    "sha256": "55e60a0b8d9262b7378866fc7ff61d0ff163b275195a7c178ec417edd549aff7"
+  },
+  "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night.vim": {
+    "file": "36b9ff2280560a9b2823.txt",
+    "sha256": "36b9ff2280560a9b2823f6d50556c9798f36571721ac4a95f21627ddcecb2206"
+  },
+  "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow.vim": {
+    "file": "26820e91f79cb4734b0d.txt",
+    "sha256": "26820e91f79cb4734b0d079b6b64b20330ece445871649d0b859c5460561191e"
+  },
+  "https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-light-theme.el": {
+    "file": "5c7720c63b729140ed88.txt",
+    "sha256": "5c7720c63b729140ed88cf35413f36c728ab7c70f8cd8422d9ee1cedeb618de5"
+  },
+  "https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-theme.el": {
+    "file": "0325a6b5eea7e5febae7.txt",
+    "sha256": "0325a6b5eea7e5febae709dab35ec8648908af12cf2d2b569bedc8da0a3a81c1"
+  },
+  "https://raw.githubusercontent.com/dracula/vim/c689958744a93851b870e17ede7e9cbd28bc7cf8/autoload/dracula.vim": {
+    "file": "8d12dbac461b5433df21.txt",
+    "sha256": "8d12dbac461b5433df212b725ea2281b7c8bec2ce0ae96e98b4926d47f8ed6a9"
+  },
+  "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/extras/vim/colors/tokyonight-day.vim": {
+    "file": "92fcfbb568f4aae9b54d.txt",
+    "sha256": "92fcfbb568f4aae9b54dc5b3b11e388701e702631a848e7e62c7b79b804f9c12"
+  },
+  "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/moon.lua": {
+    "file": "16ea5a874f8833b0204d.txt",
+    "sha256": "16ea5a874f8833b0204da774153988e576a9d76ee1373e827f03d000c96483a5"
+  },
+  "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/night.lua": {
+    "file": "a8d87bf7aeb44617de41.txt",
+    "sha256": "a8d87bf7aeb44617de4168d26fd9c1167bf3e7278acb0e155855caf6267b9c2d"
+  },
+  "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/storm.lua": {
+    "file": "a96775b3b2bae3da7513.txt",
+    "sha256": "a96775b3b2bae3da751322806f7daaf2f8c9242cf4b52493732c62dc45c8894c"
+  },
+  "https://raw.githubusercontent.com/jolaleye/horizon-theme-vscode/5ae91b6d49bf291e0a34c0a1cb277d9738aadd90/src/bright/globals.json": {
+    "file": "ea5de7c487cbdaafc06c.txt",
+    "sha256": "ea5de7c487cbdaafc06cff1876b7ae543ec7ede8e69dd77f94a2be0714ed30d1"
+  },
+  "https://raw.githubusercontent.com/jolaleye/horizon-theme-vscode/5ae91b6d49bf291e0a34c0a1cb277d9738aadd90/src/dark/globals.json": {
+    "file": "bf5195f1f8ac18be2f1e.txt",
+    "sha256": "bf5195f1f8ac18be2f1e52198a519f7fd15cf76f34fdea72c40a3d73fc5864cf"
+  },
+  "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua": {
+    "file": "6985b025c5a3cbe951a6.txt",
+    "sha256": "6985b025c5a3cbe951a6ae11c40341dc45d2f481181d5f2c2192f0438a68ea78"
+  },
+  "https://raw.githubusercontent.com/microsoft/vscode/adcc50d216ccd36156049fa025a1b4ed0b2d0bba/extensions/theme-monokai/themes/monokai-color-theme.json": {
+    "file": "5681bcdc2e8f2994a412.txt",
+    "sha256": "5681bcdc2e8f2994a41233bfdd1b02c2cfd90da5c6a4f5ebd4c8f42ef90d1b5f"
+  },
+  "https://raw.githubusercontent.com/morhetz/gruvbox/ef8864bb42bf244f0295d1c5a403b27e3d139695/colors/gruvbox.vim": {
+    "file": "55116926ba2b625837d9.txt",
+    "sha256": "55116926ba2b625837d9ae89349a5688d60d0b32acdbd8887e1c0d225f079c3d"
+  },
+  "https://raw.githubusercontent.com/nordtheme/nord/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.scss": {
+    "file": "03d9dd98ff983308d10a.txt",
+    "sha256": "03d9dd98ff983308d10a9a4820c870e9eed7183a2d8aa689e3041e6d7cf1511b"
+  },
+  "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/dark.lua": {
+    "file": "a9d1df5a0f4ac2ed2fa7.txt",
+    "sha256": "a9d1df5a0f4ac2ed2fa75ed0d7652fc9acb57927a721a43e74f55a0a188a5e34"
+  },
+  "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/dark_dimmed.lua": {
+    "file": "0790a0bf013f29a09d23.txt",
+    "sha256": "0790a0bf013f29a09d237d9afa6166ae1c7f53672cc9f03fb12f32f8717338d8"
+  },
+  "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/light.lua": {
+    "file": "d55459eca1f1ecb688e3.txt",
+    "sha256": "d55459eca1f1ecb688e33b9d60edcb5c9b8af178871bd5946904899e808c78b1"
+  },
+  "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua": {
+    "file": "bad6ccb01c34f16d3808.txt",
+    "sha256": "bad6ccb01c34f16d38083c4df2ead9f03536de81d6ab5d95b1bdf4b0f8129240"
+  },
+  "https://raw.githubusercontent.com/robb0wen/synthwave-vscode/ecfa2fe1279f7233663fa3f98a96e6756000567b/themes/synthwave-color-theme.json": {
+    "file": "cc2361fa174b34f5c8b1.txt",
+    "sha256": "cc2361fa174b34f5c8b17ecc6b7a3d64040677c50936bff2f955000ae84e999b"
+  },
+  "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua": {
+    "file": "b0b59c541255f25e3558.txt",
+    "sha256": "b0b59c541255f25e3558aa7789dc7ff002ea4fd5b762f0ff341d349a077c914a"
+  },
+  "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim": {
+    "file": "4ddab3c8d96e29310a21.txt",
+    "sha256": "4ddab3c8d96e29310a21441a797e69a2c520ec074db9c20a7eaea866d8b5a8c4"
+  },
+  "https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-Light-color-theme.json": {
+    "file": "366bafde28045d2e6f02.txt",
+    "sha256": "366bafde28045d2e6f0287ac2ff9b35e5d056ae61865af762cc5bd9565476360"
+  },
+  "https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-color-theme.json": {
+    "file": "5f7a6aebcb28e803f30b.txt",
+    "sha256": "5f7a6aebcb28e803f30b54dc4d401a8c5f9ca42d83a31d1fadcb2494fe1dc78b"
+  }
+}

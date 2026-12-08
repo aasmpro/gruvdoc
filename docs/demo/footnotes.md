@@ -1,6 +1,5 @@
 Add a reference such as `[^1]` in the text, then define the note with `[^1]:`.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/footnotes/) for configuration and syntax.
 
 ### Adding footnote references
 === "Preview"

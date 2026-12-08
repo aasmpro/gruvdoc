@@ -1,0 +1,99 @@
+[project]
+name = "DeltaDocs"
+url = "https://gh.amiri.cc/deltadocs"
+author = "Ross Amiri"
+description = "One system, to document them all!"
+draft_docs = "/drafts/"
+use_directory_urls = true
+extra_css = ["assets/stylesheets/landing.css"]
+
+[repo]
+name = "DeltaDocs"
+url = "https://github.com/aasmpro/deltadocs"
+position = "header"
+
+[nav]
+items = [{"Home" = "index.md"}, {"Get started" = [{"Setup" = "docs/setup.md"}, {"Configuration" = "docs/configuration.md"}, {"Features" = "docs/features.md"}]}, {"Usage" = [{"Commands" = "usage/index.md"}, {"Drafts and validation" = "docs/authoring.md"}]}, {"Themes" = [{"Included themes" = "themes/index.md"}, {"Gruvbox" = "themes/gruvbox.md"}, {"Catppuccin" = "themes/catppuccin.md"}, {"Tokyo Night" = "themes/tokyo-night.md"}, {"Dracula" = "themes/dracula.md"}, {"Nord" = "themes/nord.md"}, {"One Dark" = "themes/one-dark.md"}, {"Monokai" = "themes/monokai.md"}, {"Solarized" = "themes/solarized.md"}, {"Rosé Pine" = "themes/rose-pine.md"}, {"Everforest" = "themes/everforest.md"}, {"Ayu" = "themes/ayu.md"}, {"Kanagawa" = "themes/kanagawa.md"}, {"Night Owl" = "themes/night-owl.md"}, {"GitHub" = "themes/github.md"}, {"Material Theme" = "themes/material.md"}, {"SynthWave ’84" = "themes/synthwave-84.md"}, {"Nightfox" = "themes/nightfox.md"}, {"Doom One" = "themes/doom-one.md"}, {"Palenight" = "themes/palenight.md"}, {"Horizon" = "themes/horizon.md"}, {"Tomorrow" = "themes/tomorrow.md"}]}, {"Authoring" = [{"Abbreviations" = "demo/abbreviations.md"}, {"Admonitions" = "demo/admonitions.md"}, {"Buttons" = "demo/buttons.md"}, {"Code blocks" = "demo/code-blocks.md"}, {"Content tabs" = "demo/content-tabs.md"}, {"Data tables" = "demo/data-tables.md"}, {"Diagrams" = "demo/diagrams.md"}, {"Footnotes" = "demo/footnotes.md"}, {"Formatting" = "demo/formatting.md"}, {"Grids" = "demo/grids.md"}, {"Icons and emoji" = "demo/icons-emojis.md"}, {"Images" = "demo/images.md"}, {"Lists" = "demo/lists.md"}]}, {"Customization" = [{"Overview" = "customization/index.md"}, {"Colors" = "docs/colors.md"}, {"Fonts" = "docs/fonts.md"}, {"Footer" = "docs/utils.md"}]}, {"Reference" = [{"Compatibility and maintenance" = "reference/index.md"}, {"Coverage inventory" = "reference/coverage.md"}, {"Palette source audit" = "reference/palette-audit.md"}]}]
+features = [
+    "tabs",
+    "instant",
+    "top",
+    "footer",
+]
+
+[theme]
+name = "deltadocs"
+features = [
+    "content.action.copy",
+    "content.action.edit",
+    "content.code.copy",
+    "search.highlight",
+]
+mode = "translucent"
+icon_set = "lucide"
+
+[theme.palette]
+scheme = "gruvbox"
+primary = "dark-blue"
+accent = "blue"
+diagram = [
+    "dark-blue",
+    "blue",
+]
+diagram_mode = "palette"
+
+[theme.font]
+text = "JetBrains Mono"
+code = "JetBrains Mono"
+diagram = "JetBrains Mono"
+
+[theme.diagrams]
+border = { size = "0", color = "foreground", radius = "0.2rem" }
+
+[footer]
+social = [
+    { icon = "delta", url = "https://amiri.cc" },
+]
+note = [
+    { text = "DeltaDocs" },
+    { text = "MIT", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE" },
+    { text = "Made with DeltaDocs", url = "https://github.com/aasmpro/deltadocs" },
+]
+
+[validation]
+invalid_links = true
+invalid_link_anchors = true
+
+[markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+"pymdownx.critic" = {}
+"pymdownx.details" = {}
+"pymdownx.emoji" = { emoji_index = "deltadocs.icons.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }
+"pymdownx.highlight" = { anchor_linenums = true, line_spans = "__span" }
+"pymdownx.inlinehilite" = {}
+"pymdownx.keys" = {}
+"pymdownx.mark" = {}
+"pymdownx.caret" = {}
+"pymdownx.smartsymbols" = {}
+"pymdownx.superfences" = { custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }] }
+"pymdownx.snippets" = {}
+"pymdownx.tabbed" = { alternate_style = true }
+"pymdownx.tilde" = {}
+"pymdownx.betterem" = { smart_enable = "all" }
+"pymdownx.tasklist" = { custom_checkbox = true }
+meta = {}
+toc = { permalink = "#" }
+"pymdownx.striphtml" = { strip_comments = true, strip_js_on_attributes = false }
+
+[plugins]
+llmstxt = { sections = { Pages = ["*.md", "**/*.md"] } }
+privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], links = false }
+search = {}
+macros = {}
+redirects = { redirect_maps = { "docs/styles.md" = "docs/colors.md" } }
+minify = { minify_html = true, minify_js = true }

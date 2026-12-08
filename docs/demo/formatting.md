@@ -1,6 +1,5 @@
 Use CriticMarkup to show edits and comments, or Markdown markers to highlight text and write subscript or superscript.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/formatting/) for configuration and syntax.
 
 ### Highlighting changes
 === "Preview"

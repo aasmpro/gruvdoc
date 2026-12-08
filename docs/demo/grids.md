@@ -1,6 +1,6 @@
 # Grids
 
-Grid cards group links and short descriptions. Material displays them in columns when space allows and stacks them on narrow screens. The wrapper uses the `md_in_html` extension to render Markdown inside the grid. [Material grid reference](https://squidfunk.github.io/mkdocs-material/reference/grids/)
+Grid cards group links and short descriptions. DeltaDocs displays them in columns when space allows and stacks them on narrow screens. The wrapper uses the `md_in_html` extension to render Markdown inside the grid.
 
 ## Linked cards
 

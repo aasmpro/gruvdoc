@@ -1,0 +1,75 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.13.12"
+          python-version: "3.14"
+          enable-cache: false
+      - name: Check release tag
+        run: |
+          version="$(uv version --short)"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Expected release tag v$version, got $GITHUB_REF_NAME"
+            exit 1
+          fi
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -s tests -v
+      - run: uv run --locked deltadocs build --strict
+      - run: uv build --no-sources
+      - name: Build a site from the installed wheel
+        run: |
+          wheel=("$PWD"/dist/*.whl)
+          smoke="$(mktemp -d)"
+          uv venv --python 3.11 "$smoke/.venv"
+          uv pip install --python "$smoke/.venv/bin/python" "${wheel[0]}"
+          "$smoke/.venv/bin/python" tests/smoke_wheel.py
+          cp src/deltadocs/resources/examples/deltadocs.toml "$smoke/starter.toml"
+          printf '[project]\nsite_name = "DeltaDocs release check"\n[project.theme]\nname = "deltadocs"\n' > "$smoke/deltadocs.toml"
+          mkdir "$smoke/docs"
+          printf '# DeltaDocs release check\n' > "$smoke/docs/index.md"
+          cd "$smoke"
+          .venv/bin/zensical build --strict --config-file deltadocs.toml
+          test -f site/assets/javascripts/mermaid-theme.js
+          test -f site/assets/stylesheets/scheme.css
+          test ! -d overrides
+          grep -q 'data-md-color-scheme="gruvbox"' site/index.html
+          grep -q 'assets/stylesheets/styles.css' site/index.html
+          grep -q 'assets/javascripts/tablesort.js' site/index.html
+          mv starter.toml deltadocs.toml
+          .venv/bin/deltadocs build --strict
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.13.12"
+          enable-cache: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/*

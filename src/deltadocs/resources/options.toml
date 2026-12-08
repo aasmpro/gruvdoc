@@ -1,0 +1,134 @@
+
+# Additional Zensical options (optional; uncomment in the matching section).
+# All engine options are passed through. Only DeltaDocs grouping/aliases change.
+# Full configuration documents supported capabilities, not every combination of
+# mutually exclusive settings or options of third-party extensions.
+#
+# [project]
+# defaults = true              # false preserves native Zensical defaults
+# copyright = "&copy; Author"  # preferably use [footer].copyright
+# hooks = []                   # forwarded; support depends on Zensical
+# google_analytics = ["tracking-id", "auto"]  # legacy engine compatibility
+#
+# [repo]
+# edit_uri_template = "edit/main/docs/{path}"
+# remote_branch = "gh-pages"
+# remote_name = "origin"
+#
+# [nav]
+# items = [{ Home = "index.md" }, { Guide = ["guide/index.md"] }]
+# exclude = "/drafts/"
+# features = ["tabs", "tabs.sticky", "sections", "expand", "path",
+#             "prune", "indexes", "instant", "instant.prefetch",
+#             "instant.progress", "instant.preview", "tracking",
+#             "top", "footer", "toc.follow", "toc.integrate"]
+#
+# [theme]
+# variant = "modern"
+# font = false                # alternative to [theme.font]
+# custom_dir = "overrides"
+# logo = "assets/logo.svg"
+# favicon = "assets/favicon.png"
+# language = "en"
+# direction = "ltr"
+# static_templates = ["custom.html"]
+# features = ["search.suggest", "search.share", "content.code.annotate",
+#             "content.tabs.link", "content.tooltips", "header.autohide"]
+#
+# Multiple palettes are supported instead of [theme.palette]:
+# [[theme.palette]]
+# media = "(prefers-color-scheme: light)"
+# scheme = "catppuccin-latte"
+# primary = "blue"
+# toggle = { icon = "lucide/moon", name = "Switch to dark mode" }
+# [[theme.palette]]
+# media = "(prefers-color-scheme: dark)"
+# scheme = "catppuccin-mocha"
+# primary = "blue"
+# toggle = { icon = "lucide/sun", name = "Switch to light mode" }
+# DeltaDocs includes 55 standalone schemes; see docs/themes/index.md.
+# Select the named palette with scheme; there is no palette variant field.
+#
+# Set icon_set in [theme]: lucide, material, fontawesome, octicons,
+# tabler, hugeicons, phosphor, or remix.
+# Common interface icons are bundled and work offline. Extra content icons
+# from the four added sets download on first use; preserve
+# .cache/deltadocs/icon-theme/ for offline builds and CI.
+# Explicit paths below override the selected set.
+# [theme.icon]
+# logo = "lucide/book-open"
+# repo = "lucide/git-branch"
+# menu = "lucide/menu"
+# search = "lucide/search"
+# top = "lucide/circle-arrow-up"
+# previous = "lucide/arrow-left"
+# next = "lucide/arrow-right"
+# annotation = "lucide/circle-plus"
+#
+# [footer]
+# copyright = "&copy; Author"   # HTML supported, matching native copyright
+# generator = false
+#
+# Arbitrary template/integration settings retain [extra]. Social links and
+# footer notes use [footer]; the other values below are forwarded unchanged.
+# [extra]
+# homepage = "https://example.com"
+# alternate = [{ name = "English", link = "/en/", lang = "en" }]
+# analytics = { provider = "google", property = "G-XXXXXXXXXX" }
+# consent = { title = "Cookie consent", description = "Choose your settings" }
+# version = { provider = "mike" }
+#
+# [plugins]
+# tags = {}
+# blog = {}
+# rss = {}
+# offline = {}
+# optimize = {}
+# social = {}                  # preview-card generation, not footer links
+# mkdocstrings = { handlers = { python = { paths = ["src"] } } }
+# autorefs = {}
+# "git-authors" = {}
+# "git-revision-date-localized" = {}
+# "awesome-nav" = {}
+# "literate-nav" = {}
+# "mkdocs-nav-weight" = {}
+# "api-autonav" = {}
+# "mkdocs-autoapi" = {}
+# "include-markdown" = {}
+# "table-reader" = {}
+# "markdown-exec" = {}
+# markdownextradata = {}
+# "meta-descriptions" = {}
+# glightbox = {}
+# callouts = {}
+# "gh-admonitions" = {}
+# "mkdocs-audio" = {}
+# "mkdocs-video" = {}
+# meta = {}
+# mike = {}
+# Plugin options and extension names are preserved, including list-style
+# configurations and repeated plugin instances. Execution remains limited to
+# the integrations/options implemented by the pinned Zensical version.
+#
+# [markdown_extensions]
+# "pymdownx.arithmatex" = { generic = true }
+# Math additionally needs MathJax/KaTeX initialization in extra_javascript.
+# "pymdownx.magiclink" = {}
+# Any installed Python Markdown extension and its TOML options can be supplied.
+
+# Hue names: dark-red, red, light-red (and likewise for other hues and gray).
+# Neutral scales: dark-0 through dark-6 and light-0 through light-6.
+# Relative scales: bg0 through bg6 and fg0 through fg6.
+# Black and white are global colors.
+# Mode-aware colors under [theme.palette] (both mode keys are required):
+# primary = { dark = "light-blue", light = "dark-blue" }
+# accent = { dark = "light-orange", light = "dark-orange" }
+# Background and text inherit the scheme unless explicitly set:
+# background = "bg0"
+# text = "fg1"
+# diagram = { dark = ["light-blue", "light-green"], light = ["dark-blue", "dark-green"] }
+
+# [theme.palette]
+# scheme = "catppuccin-mocha"
+# primary = "blue"
+# accent = { dark = "light-purple", light = "purple" }
