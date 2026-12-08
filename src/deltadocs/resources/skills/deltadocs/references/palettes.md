@@ -1,6 +1,6 @@
 # Palettes and diagrams
 
-DeltaDocs 2.0.0 bundles 55 named schemes across 21 families. Discover exact names
+DeltaDocs 2.1.0 bundles 55 named schemes across 21 families. Discover exact names
 and metadata from `deltadocs.schemes.registry()` or config.PALETTES; use
 `schemes.resolve(name)` to inspect resolved light/dark colors. Do not invent a
 palette variant: select `scheme = "catppuccin-mocha"` or another complete name.
