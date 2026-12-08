@@ -17,8 +17,23 @@ __pycache__/
 !.env.example
 !.env.*.example
 
-# Browser automation artifacts
+# Generated output and browser automation artifacts
 /.playwright-cli/
+/output/
 
 # macOS metadata
 .DS_Store
+
+# Python distributions
+/build/
+/dist/
+*.egg-info/
+
+# Python tooling caches and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
+/coverage.xml

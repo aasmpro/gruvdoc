@@ -1,0 +1,2713 @@
+{
+  "catppuccin-mocha": {
+    "family": "catppuccin",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f38ba8",
+          "green": "#a6e3a1",
+          "yellow": "#f9e2af",
+          "blue": "#89b4fa",
+          "purple": "#cba6f7",
+          "aqua": "#94e2d5",
+          "orange": "#fab387",
+          "gray": "#6c7086",
+          "bg0": "#1e1e2e",
+          "fg0": "#cdd6f4"
+        },
+        "source": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "author": "catppuccin/palette",
+        "license": "catppuccin-palette-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#11111b",
+        "#181825",
+        "#1e1e2e",
+        "#313244",
+        "#45475a",
+        "#585b70"
+      ],
+      "light": [
+        "#cdd6f4",
+        "#bac2de",
+        "#a6adc8",
+        "#9399b2",
+        "#7f849c",
+        "#6c7086"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "license": "catppuccin-palette-license.txt"
+      }
+    ],
+    "neutral_note": "All twelve official non-accent neutral colors; darkest and lightest halves form the two scales."
+  },
+  "catppuccin-macchiato": {
+    "family": "catppuccin",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ed8796",
+          "green": "#a6da95",
+          "yellow": "#eed49f",
+          "blue": "#8aadf4",
+          "purple": "#c6a0f6",
+          "aqua": "#8bd5ca",
+          "orange": "#f5a97f",
+          "gray": "#6e738d",
+          "bg0": "#24273a",
+          "fg0": "#cad3f5"
+        },
+        "source": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "author": "catppuccin/palette",
+        "license": "catppuccin-palette-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#181926",
+        "#1e2030",
+        "#24273a",
+        "#363a4f",
+        "#494d64",
+        "#5b6078"
+      ],
+      "light": [
+        "#cad3f5",
+        "#b8c0e0",
+        "#a5adcb",
+        "#939ab7",
+        "#8087a2",
+        "#6e738d"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "license": "catppuccin-palette-license.txt"
+      }
+    ],
+    "neutral_note": "All twelve official non-accent neutral colors; darkest and lightest halves form the two scales."
+  },
+  "catppuccin-frappe": {
+    "family": "catppuccin",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e78284",
+          "green": "#a6d189",
+          "yellow": "#e5c890",
+          "blue": "#8caaee",
+          "purple": "#ca9ee6",
+          "aqua": "#81c8be",
+          "orange": "#ef9f76",
+          "gray": "#737994",
+          "bg0": "#303446",
+          "fg0": "#c6d0f5"
+        },
+        "source": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "author": "catppuccin/palette",
+        "license": "catppuccin-palette-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#232634",
+        "#292c3c",
+        "#303446",
+        "#414559",
+        "#51576d",
+        "#626880"
+      ],
+      "light": [
+        "#c6d0f5",
+        "#b5bfe2",
+        "#a5adce",
+        "#949cbb",
+        "#838ba7",
+        "#737994"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "license": "catppuccin-palette-license.txt"
+      }
+    ],
+    "neutral_note": "All twelve official non-accent neutral colors; darkest and lightest halves form the two scales."
+  },
+  "catppuccin-latte": {
+    "family": "catppuccin",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#d20f39",
+          "green": "#40a02b",
+          "yellow": "#df8e1d",
+          "blue": "#1e66f5",
+          "purple": "#8839ef",
+          "aqua": "#179299",
+          "orange": "#fe640b",
+          "gray": "#9ca0b0",
+          "bg0": "#eff1f5",
+          "fg0": "#4c4f69"
+        },
+        "source": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "author": "catppuccin/palette",
+        "license": "catppuccin-palette-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#4c4f69",
+        "#5c5f77",
+        "#6c6f85",
+        "#7c7f93",
+        "#8c8fa1",
+        "#9ca0b0"
+      ],
+      "light": [
+        "#eff1f5",
+        "#e6e9ef",
+        "#dce0e8",
+        "#ccd0da",
+        "#bcc0cc",
+        "#acb0be"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json",
+        "license": "catppuccin-palette-license.txt"
+      }
+    ],
+    "neutral_note": "All twelve official non-accent neutral colors; darkest and lightest halves form the two scales."
+  },
+  "tokyo-night": {
+    "family": "tokyo-night",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f7768e",
+          "green": "#9ece6a",
+          "yellow": "#e0af68",
+          "blue": "#7aa2f7",
+          "purple": "#bb9af7",
+          "aqua": "#7dcfff",
+          "orange": "#ff9e64",
+          "gray": "#565f89",
+          "bg0": "#1a1b26",
+          "fg0": "#c0caf5"
+        },
+        "source": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/night.lua",
+        "author": "folke/tokyonight.nvim",
+        "license": "folke-tokyonight.nvim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#0c0e14",
+        "#16161e",
+        "#1a1b26",
+        "#292e42",
+        "#3b4261",
+        "#414868",
+        "#545c7e"
+      ],
+      "light": [
+        "#c0caf5",
+        "#a9b1d6",
+        "#737aa2"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/night.lua",
+        "license": "folke-tokyonight.nvim-license.txt"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/storm.lua",
+        "license": "folke-tokyonight.nvim-license.txt"
+      }
+    ],
+    "neutral_note": "Explicit upstream background, foreground, gutter and comment roles; accents are excluded from neutral scales."
+  },
+  "tokyo-night-storm": {
+    "family": "tokyo-night",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f7768e",
+          "green": "#9ece6a",
+          "yellow": "#e0af68",
+          "blue": "#7aa2f7",
+          "purple": "#bb9af7",
+          "aqua": "#7dcfff",
+          "orange": "#ff9e64",
+          "gray": "#565f89",
+          "bg0": "#24283b",
+          "fg0": "#c0caf5"
+        },
+        "source": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/storm.lua",
+        "author": "folke/tokyonight.nvim",
+        "license": "folke-tokyonight.nvim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1b1e2d",
+        "#1f2335",
+        "#24283b",
+        "#292e42",
+        "#3b4261",
+        "#414868",
+        "#545c7e"
+      ],
+      "light": [
+        "#c0caf5",
+        "#a9b1d6",
+        "#737aa2"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/storm.lua",
+        "license": "folke-tokyonight.nvim-license.txt"
+      }
+    ],
+    "neutral_note": "Explicit upstream background, foreground, gutter and comment roles; accents are excluded from neutral scales."
+  },
+  "tokyo-night-moon": {
+    "family": "tokyo-night",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ff757f",
+          "green": "#c3e88d",
+          "yellow": "#ffc777",
+          "blue": "#82aaff",
+          "purple": "#c099ff",
+          "aqua": "#86e1fc",
+          "orange": "#ff966c",
+          "gray": "#636da6",
+          "bg0": "#222436",
+          "fg0": "#c8d3f5"
+        },
+        "source": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/moon.lua",
+        "author": "folke/tokyonight.nvim",
+        "license": "folke-tokyonight.nvim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#191b29",
+        "#1e2030",
+        "#222436",
+        "#2f334d",
+        "#3b4261",
+        "#444a73",
+        "#545c7e"
+      ],
+      "light": [
+        "#c8d3f5",
+        "#828bb8",
+        "#737aa2"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/lua/tokyonight/colors/moon.lua",
+        "license": "folke-tokyonight.nvim-license.txt"
+      }
+    ],
+    "neutral_note": "Explicit upstream background, foreground, gutter and comment roles; accents are excluded from neutral scales."
+  },
+  "tokyo-night-day": {
+    "family": "tokyo-night",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#c64343",
+          "green": "#587539",
+          "yellow": "#8c6c3e",
+          "blue": "#2e7de9",
+          "purple": "#9854f1",
+          "aqua": "#188092",
+          "orange": "#b15c00",
+          "gray": "#848cb5",
+          "bg0": "#e1e2e7",
+          "fg0": "#3760bf"
+        },
+        "source": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/extras/vim/colors/tokyonight-day.vim",
+        "author": "folke/tokyonight.nvim",
+        "license": "folke-tokyonight.nvim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#3760bf",
+        "#68709a",
+        "#848cb5"
+      ],
+      "light": [
+        "#e1e2e7",
+        "#d0d5e3",
+        "#c4c8da",
+        "#a8aecb"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/folke/tokyonight.nvim/d8e9ca64c0b8e574051f14bf1486ecd12b81de89/extras/vim/colors/tokyonight-day.vim",
+        "license": "folke-tokyonight.nvim-license.txt"
+      }
+    ],
+    "neutral_note": "Explicit upstream background, foreground, gutter and comment roles; accents are excluded from neutral scales."
+  },
+  "dracula": {
+    "family": "dracula",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ff5555",
+          "green": "#50fa7b",
+          "yellow": "#f1fa8c",
+          "blue": "#bd93f9",
+          "purple": "#ff79c6",
+          "aqua": "#8be9fd",
+          "orange": "#ffb86c",
+          "gray": "#6272a4",
+          "bg0": "#282a36",
+          "fg0": "#f8f8f2"
+        },
+        "source": "https://raw.githubusercontent.com/dracula/vim/c689958744a93851b870e17ede7e9cbd28bc7cf8/autoload/dracula.vim",
+        "author": "dracula/vim",
+        "license": "dracula-vim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#191a21",
+        "#21222c",
+        "#282a36",
+        "#343746",
+        "#424450",
+        "#44475a",
+        "#6272a4"
+      ],
+      "light": [
+        "#ffffff",
+        "#f8f8f2"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/dracula/vim/c689958744a93851b870e17ede7e9cbd28bc7cf8/autoload/dracula.vim",
+        "license": "dracula-vim-license.txt"
+      }
+    ],
+    "neutral_note": "Native background ladder, selection and comment; native foreground and ANSI bright white form light anchors."
+  },
+  "nord-dark": {
+    "family": "nord",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#bf616a",
+          "orange": "#d08770",
+          "yellow": "#ebcb8b",
+          "green": "#a3be8c",
+          "purple": "#b48ead",
+          "aqua": "#88c0d0",
+          "blue": "#81a1c1",
+          "gray": "#4c566a",
+          "bg0": "#2e3440",
+          "fg0": "#d8dee9"
+        },
+        "source": "https://raw.githubusercontent.com/nordtheme/nord/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.scss",
+        "author": "nordtheme/nord",
+        "license": "nordtheme-nord-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#2e3440",
+        "#3b4252",
+        "#434c5e",
+        "#4c566a"
+      ],
+      "light": [
+        "#eceff4",
+        "#e5e9f0",
+        "#d8dee9"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/nordtheme/nord/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.scss",
+        "license": "nordtheme-nord-license.txt"
+      }
+    ],
+    "neutral_note": "Official Polar Night (nord0–3) and Snow Storm (nord4–6); Frost colors are accents, not neutrals."
+  },
+  "nord-light": {
+    "family": "nord",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#bf616a",
+          "orange": "#d08770",
+          "yellow": "#ebcb8b",
+          "green": "#a3be8c",
+          "purple": "#b48ead",
+          "aqua": "#88c0d0",
+          "blue": "#81a1c1",
+          "gray": "#4c566a",
+          "bg0": "#eceff4",
+          "fg0": "#2e3440"
+        },
+        "source": "https://raw.githubusercontent.com/nordtheme/nord/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.scss",
+        "author": "nordtheme/nord",
+        "license": "nordtheme-nord-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#2e3440",
+        "#3b4252",
+        "#434c5e",
+        "#4c566a"
+      ],
+      "light": [
+        "#eceff4",
+        "#e5e9f0",
+        "#d8dee9"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/nordtheme/nord/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.scss",
+        "license": "nordtheme-nord-license.txt"
+      }
+    ],
+    "neutral_note": "Official Polar Night (nord0–3) and Snow Storm (nord4–6); Frost colors are accents, not neutrals."
+  },
+  "one-dark": {
+    "family": "one-dark",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e06c75",
+          "green": "#98c379",
+          "yellow": "#e5c07b",
+          "blue": "#61afef",
+          "purple": "#c678dd",
+          "aqua": "#56b6c2",
+          "orange": "#d19a66",
+          "gray": "#5c6370",
+          "bg0": "#282c34",
+          "fg0": "#abb2bf"
+        },
+        "source": "https://raw.githubusercontent.com/atom/one-dark-syntax/9c96f4454362267ac45322063e193ccf9d2debb1/styles/colors.less",
+        "author": "atom/one-dark-syntax",
+        "license": "atom-one-dark-syntax-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#282c34",
+        "#5c6370"
+      ],
+      "light": [
+        "#abb2bf",
+        "#828997"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/atom/one-dark-syntax/9c96f4454362267ac45322063e193ccf9d2debb1/styles/colors.less",
+        "license": "atom-one-dark-syntax-license.txt"
+      }
+    ],
+    "neutral_note": "Official HSL monochrome constants evaluated to sRGB; source-native values, not DeltaDocs ramps.",
+    "neutral_expressions": {
+      "#282c34": "Native HSL expression from styles/colors.less",
+      "#5c6370": "Native HSL expression from styles/colors.less",
+      "#abb2bf": "Native HSL expression from styles/colors.less",
+      "#828997": "Native HSL expression from styles/colors.less"
+    }
+  },
+  "one-light": {
+    "family": "one-dark",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#e45649",
+          "green": "#50a14f",
+          "yellow": "#c18401",
+          "blue": "#4078f2",
+          "purple": "#a626a4",
+          "aqua": "#0184bc",
+          "orange": "#986801",
+          "gray": "#a0a1a7",
+          "bg0": "#fafafa",
+          "fg0": "#383a42"
+        },
+        "source": "https://raw.githubusercontent.com/atom/one-light-syntax/d84579027410c576086dfca14d934c4bd74b0438/styles/colors.less",
+        "author": "atom/one-light-syntax",
+        "license": "atom-one-light-syntax-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#383a42",
+        "#696c77"
+      ],
+      "light": [
+        "#fafafa",
+        "#a0a1a7"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/atom/one-light-syntax/d84579027410c576086dfca14d934c4bd74b0438/styles/colors.less",
+        "license": "atom-one-light-syntax-license.txt"
+      }
+    ],
+    "neutral_note": "Official HSL monochrome constants evaluated to sRGB; source-native values, not DeltaDocs ramps.",
+    "neutral_expressions": {
+      "#383a42": "Native HSL expression from styles/colors.less",
+      "#696c77": "Native HSL expression from styles/colors.less",
+      "#fafafa": "Native HSL expression from styles/colors.less",
+      "#a0a1a7": "Native HSL expression from styles/colors.less"
+    }
+  },
+  "monokai": {
+    "family": "monokai",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "bg0": "#272822",
+          "gray": "#90908a",
+          "fg0": "#f8f8f2",
+          "red": "#f92672",
+          "orange": "#fd971f",
+          "yellow": "#e6db74",
+          "green": "#a6e22e",
+          "aqua": "#66d9ef",
+          "blue": "#66d9ef",
+          "purple": "#ae81ff"
+        },
+        "source": "https://raw.githubusercontent.com/microsoft/vscode/adcc50d216ccd36156049fa025a1b4ed0b2d0bba/extensions/theme-monokai/themes/monokai-color-theme.json",
+        "author": "microsoft/vscode",
+        "license": "microsoft-vscode-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1e1f1c",
+        "#272822",
+        "#34352f",
+        "#3e3d32",
+        "#414339",
+        "#464741",
+        "#767771"
+      ],
+      "light": [
+        "#f8f8f2",
+        "#f8f8f0",
+        "#ccccc7",
+        "#c2c2bf",
+        "#90908a"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/microsoft/vscode/adcc50d216ccd36156049fa025a1b4ed0b2d0bba/extensions/theme-monokai/themes/monokai-color-theme.json",
+        "license": "microsoft-vscode-license.txt"
+      }
+    ],
+    "neutral_note": "Native Monokai editor/chrome background and foreground roles from the Microsoft port of the original Monokai palette."
+  },
+  "solarized-dark": {
+    "family": "solarized",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "bg0": "#002b36",
+          "bg1": "#073642",
+          "bg2": "#586e75",
+          "gray": "#657b83",
+          "fg2": "#839496",
+          "fg0": "#839496",
+          "fg1": "#eee8d5",
+          "fg3": "#fdf6e3",
+          "red": "#dc322f",
+          "orange": "#cb4b16",
+          "yellow": "#b58900",
+          "green": "#859900",
+          "aqua": "#2aa198",
+          "blue": "#268bd2",
+          "purple": "#6c71c4"
+        },
+        "source": "https://raw.githubusercontent.com/altercation/solarized/62f656a02f93c5190a8753159e34b385588d5ff3/vim-colors-solarized/colors/solarized.vim",
+        "author": "altercation/solarized",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#002b36",
+        "#073642",
+        "#586e75",
+        "#657b83"
+      ],
+      "light": [
+        "#fdf6e3",
+        "#eee8d5",
+        "#93a1a1",
+        "#839496"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/altercation/solarized/62f656a02f93c5190a8753159e34b385588d5ff3/vim-colors-solarized/colors/solarized.vim"
+      }
+    ],
+    "neutral_note": "Original Solarized base03/base02/base01/base00 and base0/base1/base2/base3 neutrals; all eight source colors are preserved."
+  },
+  "solarized-light": {
+    "family": "solarized",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "bg0": "#fdf6e3",
+          "bg1": "#eee8d5",
+          "bg2": "#93a1a1",
+          "gray": "#839496",
+          "fg2": "#657b83",
+          "fg0": "#657b83",
+          "fg1": "#073642",
+          "fg3": "#002b36",
+          "red": "#dc322f",
+          "orange": "#cb4b16",
+          "yellow": "#b58900",
+          "green": "#859900",
+          "aqua": "#2aa198",
+          "blue": "#268bd2",
+          "purple": "#6c71c4"
+        },
+        "source": "https://raw.githubusercontent.com/altercation/solarized/62f656a02f93c5190a8753159e34b385588d5ff3/vim-colors-solarized/colors/solarized.vim",
+        "author": "altercation/solarized",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#002b36",
+        "#073642",
+        "#586e75",
+        "#657b83"
+      ],
+      "light": [
+        "#fdf6e3",
+        "#eee8d5",
+        "#93a1a1",
+        "#839496"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/altercation/solarized/62f656a02f93c5190a8753159e34b385588d5ff3/vim-colors-solarized/colors/solarized.vim"
+      }
+    ],
+    "neutral_note": "Original Solarized base03/base02/base01/base00 and base0/base1/base2/base3 neutrals; all eight source colors are preserved."
+  },
+  "rose-pine-main": {
+    "family": "rose-pine",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#eb6f92",
+          "orange": "#ebbcba",
+          "yellow": "#f6c177",
+          "green": "#95b1ac",
+          "aqua": "#9ccfd8",
+          "blue": "#31748f",
+          "purple": "#c4a7e7",
+          "gray": "#6e6a86",
+          "bg0": "#191724",
+          "fg0": "#e0def4"
+        },
+        "source": "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua",
+        "author": "rose-pine/neovim",
+        "license": "rose-pine-neovim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#16141f",
+        "#191724",
+        "#1f1d2e",
+        "#21202e",
+        "#26233a",
+        "#403d52",
+        "#524f67"
+      ],
+      "light": [
+        "#e0def4",
+        "#908caa",
+        "#6e6a86"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua",
+        "license": "rose-pine-neovim-license.txt"
+      }
+    ],
+    "neutral_note": "Official base, surface, overlay, highlight, text, subtle and muted colors."
+  },
+  "rose-pine-moon": {
+    "family": "rose-pine",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#eb6f92",
+          "orange": "#ea9a97",
+          "yellow": "#f6c177",
+          "green": "#95b1ac",
+          "aqua": "#9ccfd8",
+          "blue": "#3e8fb0",
+          "purple": "#c4a7e7",
+          "gray": "#6e6a86",
+          "bg0": "#232136",
+          "fg0": "#e0def4"
+        },
+        "source": "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua",
+        "author": "rose-pine/neovim",
+        "license": "rose-pine-neovim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1f1d30",
+        "#232136",
+        "#2a273f",
+        "#2a283e",
+        "#393552",
+        "#44415a",
+        "#56526e"
+      ],
+      "light": [
+        "#e0def4",
+        "#908caa",
+        "#6e6a86"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua",
+        "license": "rose-pine-neovim-license.txt"
+      }
+    ],
+    "neutral_note": "Official base, surface, overlay, highlight, text, subtle and muted colors."
+  },
+  "rose-pine-dawn": {
+    "family": "rose-pine",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#b4637a",
+          "orange": "#d7827e",
+          "yellow": "#ea9d34",
+          "green": "#6d8f89",
+          "aqua": "#56949f",
+          "blue": "#286983",
+          "purple": "#907aa9",
+          "gray": "#9893a5",
+          "bg0": "#faf4ed",
+          "fg0": "#464261"
+        },
+        "source": "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua",
+        "author": "rose-pine/neovim",
+        "license": "rose-pine-neovim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#464261",
+        "#797593",
+        "#9893a5"
+      ],
+      "light": [
+        "#fffaf3",
+        "#faf4ed",
+        "#f8f0e7",
+        "#f4ede8",
+        "#f2e9e1",
+        "#dfdad9",
+        "#cecacd"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rose-pine/neovim/ff483051a47e27d84bdef47703538df1ed9f4a47/lua/rose-pine/palette.lua",
+        "license": "rose-pine-neovim-license.txt"
+      }
+    ],
+    "neutral_note": "Official base, surface, overlay, highlight, text, subtle and muted colors."
+  },
+  "everforest-medium": {
+    "family": "everforest",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e67e80",
+          "green": "#a7c080",
+          "yellow": "#dbbc7f",
+          "blue": "#7fbbb3",
+          "purple": "#d699b6",
+          "aqua": "#83c092",
+          "orange": "#e69875",
+          "gray": "#859289",
+          "bg0": "#2d353b",
+          "fg0": "#d3c6aa"
+        },
+        "source": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "author": "sainnhe/everforest",
+        "license": "sainnhe-everforest-license.txt",
+        "adapted": false
+      },
+      "light": {
+        "colors": {
+          "red": "#f85552",
+          "green": "#8da101",
+          "yellow": "#dfa000",
+          "blue": "#3a94c5",
+          "purple": "#df69ba",
+          "aqua": "#35a77c",
+          "orange": "#f57d26",
+          "gray": "#939f91",
+          "bg0": "#fdf6e3",
+          "fg0": "#5c6a72"
+        },
+        "source": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "author": "sainnhe/everforest",
+        "license": "sainnhe-everforest-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#232a2e",
+        "#2d353b",
+        "#343f44",
+        "#3d484d",
+        "#475258",
+        "#4f585e",
+        "#56635f"
+      ],
+      "light": [
+        "#fdf6e3",
+        "#f4f0d9",
+        "#efebd4",
+        "#e6e2cc",
+        "#e0dcc7",
+        "#bdc3af"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "license": "sainnhe-everforest-license.txt"
+      }
+    ],
+    "neutral_note": "Official seven background roles for the selected contrast in dark and light mode; foreground and gray roles retained for text."
+  },
+  "everforest-hard": {
+    "family": "everforest",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e67e80",
+          "green": "#a7c080",
+          "yellow": "#dbbc7f",
+          "blue": "#7fbbb3",
+          "purple": "#d699b6",
+          "aqua": "#83c092",
+          "orange": "#e69875",
+          "gray": "#859289",
+          "bg0": "#272e33",
+          "fg0": "#d3c6aa"
+        },
+        "source": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "author": "sainnhe/everforest",
+        "license": "sainnhe-everforest-license.txt",
+        "adapted": false
+      },
+      "light": {
+        "colors": {
+          "red": "#f85552",
+          "green": "#8da101",
+          "yellow": "#dfa000",
+          "blue": "#3a94c5",
+          "purple": "#df69ba",
+          "aqua": "#35a77c",
+          "orange": "#f57d26",
+          "gray": "#939f91",
+          "bg0": "#fffbef",
+          "fg0": "#5c6a72"
+        },
+        "source": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "author": "sainnhe/everforest",
+        "license": "sainnhe-everforest-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1e2326",
+        "#272e33",
+        "#2e383c",
+        "#374145",
+        "#414b50",
+        "#495156",
+        "#4f5b58"
+      ],
+      "light": [
+        "#fffbef",
+        "#f8f5e4",
+        "#f2efdf",
+        "#edeada",
+        "#e8e5d5",
+        "#bec5b2"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "license": "sainnhe-everforest-license.txt"
+      }
+    ],
+    "neutral_note": "Official seven background roles for the selected contrast in dark and light mode; foreground and gray roles retained for text."
+  },
+  "everforest-soft": {
+    "family": "everforest",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e67e80",
+          "green": "#a7c080",
+          "yellow": "#dbbc7f",
+          "blue": "#7fbbb3",
+          "purple": "#d699b6",
+          "aqua": "#83c092",
+          "orange": "#e69875",
+          "gray": "#859289",
+          "bg0": "#333c43",
+          "fg0": "#d3c6aa"
+        },
+        "source": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "author": "sainnhe/everforest",
+        "license": "sainnhe-everforest-license.txt",
+        "adapted": false
+      },
+      "light": {
+        "colors": {
+          "red": "#f85552",
+          "green": "#8da101",
+          "yellow": "#dfa000",
+          "blue": "#3a94c5",
+          "purple": "#df69ba",
+          "aqua": "#35a77c",
+          "orange": "#f57d26",
+          "gray": "#939f91",
+          "bg0": "#f3ead3",
+          "fg0": "#5c6a72"
+        },
+        "source": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "author": "sainnhe/everforest",
+        "license": "sainnhe-everforest-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#293136",
+        "#333c43",
+        "#3a464c",
+        "#434f55",
+        "#4d5960",
+        "#555f66",
+        "#5d6b66"
+      ],
+      "light": [
+        "#f3ead3",
+        "#eae4ca",
+        "#e5dfc5",
+        "#ddd8be",
+        "#d8d3ba",
+        "#b9c0ab"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/sainnhe/everforest/85a86eb62409e3ec88713bff3d1b9d7374e112e4/autoload/everforest.vim",
+        "license": "sainnhe-everforest-license.txt"
+      }
+    ],
+    "neutral_note": "Official seven background roles for the selected contrast in dark and light mode; foreground and gray roles retained for text."
+  },
+  "ayu-dark": {
+    "family": "ayu",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#b8cc52",
+          "yellow": "#ffb454",
+          "blue": "#36a3d9",
+          "purple": "#ffee99",
+          "aqua": "#95e6cb",
+          "orange": "#ff7733",
+          "gray": "#5c6773",
+          "bg0": "#0f1419",
+          "fg0": "#e6e1cf"
+        },
+        "source": "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim",
+        "author": "ayu-theme/ayu-vim",
+        "license": "ayu-theme-ayu-vim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#0f1419",
+        "#14191f",
+        "#151a1e",
+        "#253340",
+        "#2d3640"
+      ],
+      "light": [
+        "#e6e1cf",
+        "#5c6773",
+        "#3e4b59"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim",
+        "license": "ayu-theme-ayu-vim-license.txt"
+      }
+    ],
+    "neutral_note": "Native Ayu Vim per-style background, panel, guide, line, selection, text, idle text and comment colors; no cross-style substitution."
+  },
+  "ayu-mirage": {
+    "family": "ayu",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#bbe67e",
+          "yellow": "#ffd57f",
+          "blue": "#5ccfe6",
+          "purple": "#d4bfff",
+          "aqua": "#95e6cb",
+          "orange": "#ffae57",
+          "gray": "#5c6773",
+          "bg0": "#212733",
+          "fg0": "#d9d7ce"
+        },
+        "source": "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim",
+        "author": "ayu-theme/ayu-vim",
+        "license": "ayu-theme-ayu-vim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#212733",
+        "#242b38",
+        "#272d38",
+        "#343f4c",
+        "#3d4751"
+      ],
+      "light": [
+        "#d9d7ce",
+        "#607080",
+        "#5c6773"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim",
+        "license": "ayu-theme-ayu-vim-license.txt"
+      }
+    ],
+    "neutral_note": "Native Ayu Vim per-style background, panel, guide, line, selection, text, idle text and comment colors; no cross-style substitution."
+  },
+  "ayu-light": {
+    "family": "ayu",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#86b300",
+          "yellow": "#f29718",
+          "blue": "#36a3d9",
+          "purple": "#a37acc",
+          "aqua": "#4cbf99",
+          "orange": "#ff7733",
+          "gray": "#abb0b6",
+          "bg0": "#fafafa",
+          "fg0": "#5c6773"
+        },
+        "source": "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim",
+        "author": "ayu-theme/ayu-vim",
+        "license": "ayu-theme-ayu-vim-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#5c6773",
+        "#828c99",
+        "#abb0b6"
+      ],
+      "light": [
+        "#ffffff",
+        "#fafafa",
+        "#f3f3f3",
+        "#f0eee4",
+        "#d9d8d7"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/ayu-theme/ayu-vim/01faacb4cb76e8cf72ad9858c581d80876260ab3/colors/ayu.vim",
+        "license": "ayu-theme-ayu-vim-license.txt"
+      }
+    ],
+    "neutral_note": "Native Ayu Vim per-style background, panel, guide, line, selection, text, idle text and comment colors; no cross-style substitution."
+  },
+  "kanagawa-wave": {
+    "family": "kanagawa",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "bg0": "#1f1f28",
+          "bg1": "#16161d",
+          "bg2": "#223249",
+          "gray": "#54546d",
+          "fg2": "#727169",
+          "fg0": "#dcd7ba",
+          "fg1": "#c8c093",
+          "fg3": "#717c7c",
+          "red": "#c34043",
+          "orange": "#ffa066",
+          "yellow": "#c0a36e",
+          "green": "#76946a",
+          "aqua": "#6a9589",
+          "blue": "#7e9cd8",
+          "purple": "#957fb8"
+        },
+        "source": "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua",
+        "author": "rebelot/kanagawa.nvim",
+        "license": "rebelot-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#16161d",
+        "#181820",
+        "#1a1a22",
+        "#1f1f28",
+        "#2a2a37",
+        "#363646",
+        "#54546d"
+      ],
+      "light": [
+        "#dcd7ba",
+        "#c8c093",
+        "#727169"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua",
+        "license": "rebelot-license.txt"
+      }
+    ],
+    "neutral_note": "Native Sumi Ink/Fuji, Dragon Black/White/Gray, or Lotus Ink/White neutral roles, without colored accent slots."
+  },
+  "kanagawa-dragon": {
+    "family": "kanagawa",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "bg0": "#181616",
+          "bg1": "#282727",
+          "bg2": "#393836",
+          "gray": "#625e5a",
+          "fg2": "#737c73",
+          "fg0": "#c5c9c5",
+          "fg1": "#c8c093",
+          "fg3": "#c5c9c5",
+          "red": "#c4746e",
+          "orange": "#b6927b",
+          "yellow": "#c4b28a",
+          "green": "#8a9a7b",
+          "aqua": "#8ea4a2",
+          "blue": "#8ba4b0",
+          "purple": "#a292a3"
+        },
+        "source": "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua",
+        "author": "rebelot/kanagawa.nvim",
+        "license": "rebelot-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#0d0c0c",
+        "#12120f",
+        "#181616",
+        "#1d1c19",
+        "#282727",
+        "#393836",
+        "#625e5a"
+      ],
+      "light": [
+        "#c5c9c5",
+        "#a6a69c",
+        "#9e9b93",
+        "#7a8382"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua",
+        "license": "rebelot-license.txt"
+      }
+    ],
+    "neutral_note": "Native Sumi Ink/Fuji, Dragon Black/White/Gray, or Lotus Ink/White neutral roles, without colored accent slots."
+  },
+  "kanagawa-lotus": {
+    "family": "kanagawa",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "bg0": "#f2ecbc",
+          "bg1": "#d5cea3",
+          "bg2": "#dcd5ac",
+          "fg0": "#545464",
+          "fg1": "#43436c",
+          "fg2": "#716e61",
+          "gray": "#8a8980",
+          "red": "#c84053",
+          "orange": "#cc6d00",
+          "yellow": "#77713f",
+          "green": "#6f894e",
+          "aqua": "#597b75",
+          "blue": "#4d699b",
+          "purple": "#624c83"
+        },
+        "source": "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua",
+        "author": "rebelot/kanagawa.nvim",
+        "license": "rebelot-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#43436c",
+        "#545464",
+        "#716e61",
+        "#8a8980"
+      ],
+      "light": [
+        "#f2ecbc",
+        "#e5ddb0",
+        "#e7dba0",
+        "#dcd7ba",
+        "#e4d794",
+        "#dcd5ac",
+        "#d5cea3"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/rebelot/kanagawa.nvim/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3/lua/kanagawa/colors.lua",
+        "license": "rebelot-license.txt"
+      }
+    ],
+    "neutral_note": "Native Sumi Ink/Fuji, Dragon Black/White/Gray, or Lotus Ink/White neutral roles, without colored accent slots."
+  },
+  "github-dark": {
+    "family": "github",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ff7b72",
+          "orange": "#f0883e",
+          "yellow": "#d29922",
+          "green": "#3fb950",
+          "blue": "#58a6ff",
+          "purple": "#bc8cff",
+          "aqua": "#39c5cf",
+          "gray": "#6e7681",
+          "bg0": "#0d1117",
+          "fg0": "#e6edf3"
+        },
+        "source": "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/dark.lua",
+        "author": "projekt0n/github-nvim-theme",
+        "license": "projekt0n-github-nvim-theme-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#0d1117",
+        "#161b22",
+        "#21262d",
+        "#30363d",
+        "#484f58"
+      ],
+      "light": [
+        "#f0f6fc",
+        "#c9d1d9",
+        "#b1bac4",
+        "#8b949e",
+        "#6e7681"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/dark.lua",
+        "license": "projekt0n-github-nvim-theme-license.txt"
+      }
+    ],
+    "neutral_note": "All ten official GitHub gray primitives, split into darkest and lightest halves. Dimmed uses its own primitive set."
+  },
+  "github-light": {
+    "family": "github",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#cf222e",
+          "orange": "#bc4c00",
+          "yellow": "#9a6700",
+          "green": "#1a7f37",
+          "blue": "#0969da",
+          "purple": "#8250df",
+          "aqua": "#1b7c83",
+          "gray": "#8c959f",
+          "bg0": "#ffffff",
+          "fg0": "#1f2328"
+        },
+        "source": "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/light.lua",
+        "author": "projekt0n/github-nvim-theme",
+        "license": "projekt0n-github-nvim-theme-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#24292f",
+        "#32383f",
+        "#424a53",
+        "#57606a",
+        "#6e7781"
+      ],
+      "light": [
+        "#f6f8fa",
+        "#eaeef2",
+        "#d0d7de",
+        "#afb8c1",
+        "#8c959f"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/light.lua",
+        "license": "projekt0n-github-nvim-theme-license.txt"
+      }
+    ],
+    "neutral_note": "All ten official GitHub gray primitives, split into darkest and lightest halves. Dimmed uses its own primitive set."
+  },
+  "github-dimmed": {
+    "family": "github",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f47067",
+          "orange": "#e0823d",
+          "yellow": "#c69026",
+          "green": "#57ab5a",
+          "blue": "#539bf5",
+          "purple": "#b083f0",
+          "aqua": "#39c5cf",
+          "gray": "#636e7b",
+          "bg0": "#22272e",
+          "fg0": "#adbac7"
+        },
+        "source": "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/dark_dimmed.lua",
+        "author": "projekt0n/github-nvim-theme",
+        "license": "projekt0n-github-nvim-theme-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#22272e",
+        "#2d333b",
+        "#373e47",
+        "#444c56",
+        "#545d68"
+      ],
+      "light": [
+        "#cdd9e5",
+        "#adbac7",
+        "#909dab",
+        "#768390",
+        "#636e7b"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/projekt0n/github-nvim-theme/c106c9472154d6b2c74b74565616b877ae8ed31d/lua/github-theme/palette/primitives/dark_dimmed.lua",
+        "license": "projekt0n-github-nvim-theme-license.txt"
+      }
+    ],
+    "neutral_note": "All ten official GitHub gray primitives, split into darkest and lightest halves. Dimmed uses its own primitive set."
+  },
+  "material": {
+    "family": "material",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#c3e88d",
+          "yellow": "#ffcb6b",
+          "blue": "#82aaff",
+          "purple": "#c792ea",
+          "aqua": "#89ddff",
+          "orange": "#f78c6c",
+          "bg0": "#25363b",
+          "fg0": "#b0bec5",
+          "gray": "#546e7a"
+        },
+        "source": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "author": "marko-cerovac/material.nvim",
+        "license": "marko-cerovac-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1e272c",
+        "#1c2c30",
+        "#25363b",
+        "#354a51",
+        "#355058",
+        "#3e5f64",
+        "#426367"
+      ],
+      "light": [
+        "#eeffff",
+        "#b0bec5",
+        "#4b504f"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "license": "marko-cerovac-license.txt"
+      }
+    ],
+    "neutral_note": "Native Material oceanic editor roles and shared neutral endpoints. No neutral values are borrowed from other styles."
+  },
+  "material-darker": {
+    "family": "material",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#c3e88d",
+          "yellow": "#ffcb6b",
+          "blue": "#82aaff",
+          "purple": "#c792ea",
+          "aqua": "#89ddff",
+          "orange": "#f78c6c",
+          "bg0": "#212121",
+          "fg0": "#b0bec5",
+          "gray": "#515151"
+        },
+        "source": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "author": "marko-cerovac/material.nvim",
+        "license": "marko-cerovac-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1a1a1a",
+        "#212121",
+        "#323232",
+        "#343434",
+        "#3f3f3f",
+        "#424242",
+        "#474747"
+      ],
+      "light": [
+        "#eeffff",
+        "#b0bec5",
+        "#8c8b8b"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "license": "marko-cerovac-license.txt"
+      }
+    ],
+    "neutral_note": "Native Material darker editor roles and shared neutral endpoints. No neutral values are borrowed from other styles."
+  },
+  "material-palenight": {
+    "family": "material",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#c3e88d",
+          "yellow": "#ffcb6b",
+          "blue": "#82aaff",
+          "purple": "#c792ea",
+          "aqua": "#89ddff",
+          "orange": "#f78c6c",
+          "bg0": "#292d3e",
+          "fg0": "#a6accd",
+          "gray": "#676e95"
+        },
+        "source": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "author": "marko-cerovac/material.nvim",
+        "license": "marko-cerovac-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1b1e2b",
+        "#202331",
+        "#292d3e",
+        "#364367",
+        "#444267",
+        "#414863",
+        "#515772"
+      ],
+      "light": [
+        "#eeffff",
+        "#a6accd",
+        "#717cb4"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "license": "marko-cerovac-license.txt"
+      }
+    ],
+    "neutral_note": "Native Material palenight editor roles and shared neutral endpoints. No neutral values are borrowed from other styles."
+  },
+  "material-lighter": {
+    "family": "material",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#e53935",
+          "green": "#91b859",
+          "yellow": "#f6a434",
+          "blue": "#6182b8",
+          "purple": "#7c4dff",
+          "aqua": "#39adb5",
+          "orange": "#f76d47",
+          "bg0": "#fafafa",
+          "fg0": "#546e7a",
+          "gray": "#aabfc9"
+        },
+        "source": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "author": "marko-cerovac/material.nvim",
+        "license": "marko-cerovac-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#000000",
+        "#546e7a",
+        "#94a7b0"
+      ],
+      "light": [
+        "#ffffff",
+        "#fafafa",
+        "#eeeeee",
+        "#e7e7e8",
+        "#d3e1e8",
+        "#cfd8dc",
+        "#d2d4d5"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "license": "marko-cerovac-license.txt"
+      }
+    ],
+    "neutral_note": "Native Material lighter editor roles and shared neutral endpoints. No neutral values are borrowed from other styles."
+  },
+  "material-ocean": {
+    "family": "material",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#c3e88d",
+          "yellow": "#ffcb6b",
+          "blue": "#82aaff",
+          "purple": "#c792ea",
+          "aqua": "#89ddff",
+          "orange": "#f78c6c",
+          "bg0": "#0f111a",
+          "fg0": "#a6accd",
+          "gray": "#464b5d"
+        },
+        "source": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "author": "marko-cerovac/material.nvim",
+        "license": "marko-cerovac-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#090b10",
+        "#0f111a",
+        "#1a1c25",
+        "#1f2233",
+        "#232637",
+        "#3b3f51",
+        "#464b5d"
+      ],
+      "light": [
+        "#eeffff",
+        "#a6accd",
+        "#717cb4"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "license": "marko-cerovac-license.txt"
+      }
+    ],
+    "neutral_note": "Native Material deep ocean editor roles and shared neutral endpoints. No neutral values are borrowed from other styles."
+  },
+  "palenight": {
+    "family": "palenight",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f07178",
+          "green": "#c3e88d",
+          "yellow": "#ffcb6b",
+          "blue": "#82aaff",
+          "purple": "#c792ea",
+          "aqua": "#89ddff",
+          "orange": "#f78c6c",
+          "bg0": "#292d3e",
+          "fg0": "#a6accd",
+          "gray": "#676e95"
+        },
+        "source": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "author": "marko-cerovac/material.nvim",
+        "license": "marko-cerovac-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1b1e2b",
+        "#202331",
+        "#292d3e",
+        "#364367",
+        "#444267",
+        "#414863",
+        "#515772"
+      ],
+      "light": [
+        "#eeffff",
+        "#a6accd",
+        "#717cb4"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua",
+        "license": "marko-cerovac-license.txt"
+      }
+    ],
+    "neutral_note": "Native Material palenight editor roles and shared neutral endpoints. No neutral values are borrowed from other styles."
+  },
+  "horizon-dark": {
+    "family": "horizon",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e95678",
+          "green": "#29d398",
+          "yellow": "#fab795",
+          "blue": "#26bbd9",
+          "purple": "#b877db",
+          "aqua": "#59e1e3",
+          "orange": "#f09483",
+          "gray": "#bbbbbb",
+          "bg0": "#1c1e26",
+          "fg0": "#d5d8da"
+        },
+        "source": "https://raw.githubusercontent.com/jolaleye/horizon-theme-vscode/5ae91b6d49bf291e0a34c0a1cb277d9738aadd90/src/dark/globals.json",
+        "author": "jolaleye/horizon-theme-vscode",
+        "license": "jolaleye-horizon-theme-vscode-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#06060c",
+        "#16161c",
+        "#1a1c23",
+        "#1c1e26",
+        "#232530",
+        "#2e303e",
+        "#6c6f93"
+      ],
+      "light": [
+        "#d5d8da",
+        "#bbbbbb"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/jolaleye/horizon-theme-vscode/5ae91b6d49bf291e0a34c0a1cb277d9738aadd90/src/dark/globals.json",
+        "license": "jolaleye-horizon-theme-vscode-license.txt"
+      }
+    ],
+    "neutral_note": "Native Horizon UI shadow, border, surface, accent-neutral, darkText and lightText roles, plus syntax gray/black, from the selected style’s own globals."
+  },
+  "horizon-light": {
+    "family": "horizon",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#da103f",
+          "green": "#29d398",
+          "yellow": "#fab795",
+          "blue": "#26bbd9",
+          "purple": "#8a31b9",
+          "aqua": "#59e1e3",
+          "orange": "#f6661e",
+          "gray": "#333333",
+          "bg0": "#fdf0ed",
+          "fg0": "#06060c"
+        },
+        "source": "https://raw.githubusercontent.com/jolaleye/horizon-theme-vscode/5ae91b6d49bf291e0a34c0a1cb277d9738aadd90/src/bright/globals.json",
+        "author": "jolaleye/horizon-theme-vscode",
+        "license": "jolaleye-horizon-theme-vscode-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#06060c",
+        "#16161c",
+        "#1a1c23",
+        "#333333"
+      ],
+      "light": [
+        "#fdf0ed",
+        "#fadad1",
+        "#d5d8da",
+        "#f9cec3",
+        "#f9cbbe"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/jolaleye/horizon-theme-vscode/5ae91b6d49bf291e0a34c0a1cb277d9738aadd90/src/bright/globals.json",
+        "license": "jolaleye-horizon-theme-vscode-license.txt"
+      }
+    ],
+    "neutral_note": "Native Horizon UI shadow, border, surface, accent-neutral, darkText and lightText roles, plus syntax gray/black, from the selected style’s own globals."
+  },
+  "tomorrow-night": {
+    "family": "tomorrow",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#cc6666",
+          "green": "#b5bd68",
+          "yellow": "#f0c674",
+          "blue": "#81a2be",
+          "purple": "#b294bb",
+          "aqua": "#8abeb7",
+          "orange": "#de935f",
+          "gray": "#969896",
+          "bg0": "#303030",
+          "fg0": "#c5c8c6"
+        },
+        "source": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night.vim",
+        "author": "chriskempson/tomorrow-theme",
+        "license": "chriskempson-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#303030",
+        "#3a3a3a",
+        "#585858"
+      ],
+      "light": [
+        "#c5c8c6",
+        "#969896"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night.vim",
+        "license": "chriskempson-license.txt"
+      }
+    ],
+    "neutral_note": "Native Tomorrow background, current line, selection, comment and foreground from the exact selected style."
+  },
+  "tomorrow-night-eighties": {
+    "family": "tomorrow",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#f2777a",
+          "green": "#99cc99",
+          "yellow": "#ffcc66",
+          "blue": "#6699cc",
+          "purple": "#cc99cc",
+          "aqua": "#66cccc",
+          "orange": "#f99157",
+          "gray": "#999999",
+          "bg0": "#2d2d2d",
+          "fg0": "#cccccc"
+        },
+        "source": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Eighties.vim",
+        "author": "chriskempson/tomorrow-theme",
+        "license": "chriskempson-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#2d2d2d",
+        "#393939",
+        "#515151"
+      ],
+      "light": [
+        "#cccccc",
+        "#999999"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Eighties.vim",
+        "license": "chriskempson-license.txt"
+      }
+    ],
+    "neutral_note": "Native Tomorrow background, current line, selection, comment and foreground from the exact selected style."
+  },
+  "tomorrow-light": {
+    "family": "tomorrow",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#c82829",
+          "green": "#718c00",
+          "yellow": "#eab700",
+          "blue": "#4271ae",
+          "purple": "#8959a8",
+          "aqua": "#3e999f",
+          "orange": "#f5871f",
+          "gray": "#8e908c",
+          "bg0": "#ffffff",
+          "fg0": "#4d4d4c"
+        },
+        "source": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow.vim",
+        "author": "chriskempson/tomorrow-theme",
+        "license": "chriskempson-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#4d4d4c",
+        "#8e908c",
+        "#d6d6d6"
+      ],
+      "light": [
+        "#ffffff",
+        "#efefef"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow.vim",
+        "license": "chriskempson-license.txt"
+      }
+    ],
+    "neutral_note": "Native Tomorrow background, current line, selection, comment and foreground from the exact selected style."
+  },
+  "tomorrow-night-blue": {
+    "family": "tomorrow",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ff9da4",
+          "green": "#d1f1a9",
+          "yellow": "#ffeead",
+          "blue": "#bbdaff",
+          "purple": "#ebbbff",
+          "aqua": "#99ffff",
+          "orange": "#ffc58f",
+          "gray": "#7285b7",
+          "bg0": "#002451",
+          "fg0": "#ffffff"
+        },
+        "source": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Blue.vim",
+        "author": "chriskempson/tomorrow-theme",
+        "license": "chriskempson-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#002451",
+        "#00346e",
+        "#003f8e"
+      ],
+      "light": [
+        "#ffffff",
+        "#7285b7"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Blue.vim",
+        "license": "chriskempson-license.txt"
+      }
+    ],
+    "neutral_note": "Native Tomorrow background, current line, selection, comment and foreground from the exact selected style."
+  },
+  "tomorrow-night-bright": {
+    "family": "tomorrow",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#d54e53",
+          "green": "#b9ca4a",
+          "yellow": "#e7c547",
+          "blue": "#7aa6da",
+          "purple": "#c397d8",
+          "aqua": "#70c0b1",
+          "orange": "#e78c45",
+          "gray": "#969896",
+          "bg0": "#000000",
+          "fg0": "#eaeaea"
+        },
+        "source": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Bright.vim",
+        "author": "chriskempson/tomorrow-theme",
+        "license": "chriskempson-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#000000",
+        "#2a2a2a",
+        "#424242"
+      ],
+      "light": [
+        "#eaeaea",
+        "#969896"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/chriskempson/tomorrow-theme/ccf6666d888198d341b26b3a99d0bc96500ad503/vim/colors/Tomorrow-Night-Bright.vim",
+        "license": "chriskempson-license.txt"
+      }
+    ],
+    "neutral_note": "Native Tomorrow background, current line, selection, comment and foreground from the exact selected style."
+  },
+  "nightfox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#c94f6d",
+          "green": "#81b29a",
+          "yellow": "#dbc074",
+          "blue": "#719cd6",
+          "purple": "#9d79d6",
+          "aqua": "#63cdcf",
+          "orange": "#f4a261",
+          "gray": "#738091",
+          "bg0": "#192330",
+          "fg0": "#cdcecf"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/nightfox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#131a24",
+        "#192330",
+        "#212e3f",
+        "#29394f",
+        "#39506d"
+      ],
+      "light": [
+        "#dfdfe0",
+        "#d6d6d7",
+        "#cdcecf",
+        "#aeafb0",
+        "#71839b"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/nightfox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas."
+  },
+  "duskfox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#eb6f92",
+          "green": "#a3be8c",
+          "yellow": "#f6c177",
+          "blue": "#569fba",
+          "purple": "#c4a7e7",
+          "aqua": "#9ccfd8",
+          "orange": "#ea9a97",
+          "gray": "#817c9c",
+          "bg0": "#232136",
+          "fg0": "#e0def4"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/duskfox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#191726",
+        "#232136",
+        "#2d2a45",
+        "#373354",
+        "#4b4673"
+      ],
+      "light": [
+        "#eae8ff",
+        "#e0def4",
+        "#cdcbe0",
+        "#6e6a86"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/duskfox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas."
+  },
+  "nordfox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#bf616a",
+          "green": "#a3be8c",
+          "yellow": "#ebcb8b",
+          "blue": "#81a1c1",
+          "purple": "#b48ead",
+          "aqua": "#88c0d0",
+          "orange": "#c9826b",
+          "gray": "#60728a",
+          "bg0": "#2e3440",
+          "fg0": "#cdcecf"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/nordfox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#232831",
+        "#2e3440",
+        "#39404f",
+        "#444c5e",
+        "#5a657d"
+      ],
+      "light": [
+        "#e5e9f0",
+        "#cdcecf",
+        "#c7cdd9",
+        "#abb1bb",
+        "#7e8188"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/nordfox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas."
+  },
+  "terafox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#e85c51",
+          "green": "#7aa4a1",
+          "yellow": "#fda47f",
+          "blue": "#5a93aa",
+          "purple": "#ad5c7c",
+          "aqua": "#a1cdd8",
+          "orange": "#ff8349",
+          "gray": "#6d7f8b",
+          "bg0": "#152528",
+          "fg0": "#e6eaea"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/terafox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#0f1c1e",
+        "#152528",
+        "#1d3337",
+        "#254147",
+        "#2d4f56"
+      ],
+      "light": [
+        "#eaeeee",
+        "#ebebeb",
+        "#e6eaea",
+        "#cbd9d8",
+        "#587b7b"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/terafox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas."
+  },
+  "carbonfox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ee5396",
+          "green": "#25be6a",
+          "yellow": "#08bdba",
+          "blue": "#78a9ff",
+          "purple": "#be95ff",
+          "aqua": "#33b1ff",
+          "orange": "#3ddbd9",
+          "gray": "#6e6f70",
+          "bg0": "#161616",
+          "fg0": "#f2f4f8"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/carbonfox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#0c0c0c",
+        "#161616",
+        "#252525",
+        "#353535",
+        "#535353"
+      ],
+      "light": [
+        "#f9fbff",
+        "#f2f4f8",
+        "#dfdfe0",
+        "#b6b8bb",
+        "#7b7c7e"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/carbonfox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas.",
+    "neutral_expressions": {
+      "#0c0c0c": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#161616": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#252525": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#353535": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#535353": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#f9fbff": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#f2f4f8": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#b6b8bb": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#7b7c7e": "Native upstream HSV brighten/blend expression in carbonfox.lua",
+      "#6e6f70": "Native upstream HSV brighten/blend expression in carbonfox.lua"
+    }
+  },
+  "dayfox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#a5222f",
+          "green": "#396847",
+          "yellow": "#ac5402",
+          "blue": "#2848a9",
+          "purple": "#6e33ce",
+          "aqua": "#287980",
+          "orange": "#955f61",
+          "gray": "#837a72",
+          "bg0": "#f6f2ee",
+          "fg0": "#3d2b5a"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/dayfox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#302b5d",
+        "#3d2b5a",
+        "#643f61",
+        "#824d5b",
+        "#f2e9e1"
+      ],
+      "light": [
+        "#f6f2ee",
+        "#e4dcd4",
+        "#dbd1dd",
+        "#d3c7bb",
+        "#aab0ad"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/dayfox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas."
+  },
+  "dawnfox": {
+    "family": "nightfox",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "light": {
+        "colors": {
+          "red": "#b4637a",
+          "green": "#618774",
+          "yellow": "#ea9d34",
+          "blue": "#286983",
+          "purple": "#907aa9",
+          "aqua": "#56949f",
+          "orange": "#d7827e",
+          "gray": "#9893a5",
+          "bg0": "#faf4ed",
+          "fg0": "#575279"
+        },
+        "source": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/dawnfox.lua",
+        "author": "EdenEast/nightfox.nvim",
+        "license": "EdenEast-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#4c4769",
+        "#575279",
+        "#625c87",
+        "#a8a3b3",
+        "#e5e9f0"
+      ],
+      "light": [
+        "#faf4ed",
+        "#ebe5df",
+        "#ebe0df",
+        "#ebdfe4",
+        "#bdbfc9"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/EdenEast/nightfox.nvim/4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a/lua/nightfox/palette/dawnfox.lua",
+        "license": "EdenEast-license.txt"
+      }
+    ],
+    "neutral_note": "All native Nightfox bg0–4 and fg0–3 roles, plus palette white. Carbonfox evaluates upstream HSV brighten and RGB blend formulas."
+  },
+  "doom-one": {
+    "family": "doom-one",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "bg0": "#282c34",
+          "bg1": "#21242b",
+          "bg2": "#23272e",
+          "fg0": "#bbc2cf",
+          "fg1": "#dfdfdf",
+          "fg2": "#73797e",
+          "gray": "#5b6268",
+          "red": "#ff6c6b",
+          "orange": "#da8548",
+          "yellow": "#ecbe7b",
+          "green": "#98be65",
+          "aqua": "#46d9ff",
+          "blue": "#51afef",
+          "purple": "#c678dd"
+        },
+        "source": "https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-theme.el",
+        "author": "doomemacs/themes",
+        "license": "doomemacs-license.txt",
+        "adapted": false
+      },
+      "light": {
+        "colors": {
+          "bg0": "#fafafa",
+          "bg1": "#f0f0f0",
+          "bg2": "#c6c7c7",
+          "fg0": "#383a42",
+          "fg1": "#1b2229",
+          "fg2": "#202328",
+          "gray": "#383a42",
+          "red": "#e45649",
+          "orange": "#da8548",
+          "yellow": "#986801",
+          "green": "#50a14f",
+          "aqua": "#0184bc",
+          "blue": "#4078f2",
+          "purple": "#a626a4"
+        },
+        "source": "https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-light-theme.el",
+        "author": "doomemacs/themes",
+        "license": "doomemacs-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#1c1f24",
+        "#1b2229",
+        "#202328",
+        "#23272e",
+        "#282c34",
+        "#383a42",
+        "#9ca0a4"
+      ],
+      "light": [
+        "#fafafa",
+        "#e7e7e7",
+        "#dfdfdf",
+        "#c6c7c7",
+        "#9ca0a4",
+        "#5b6268",
+        "#3f444a"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-theme.el",
+        "license": "doomemacs-license.txt"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-light-theme.el",
+        "license": "doomemacs-license.txt"
+      }
+    ],
+    "neutral_note": "Native Doom base0–8 and fg/bg/alternate roles in both modes; ordered by luminance."
+  },
+  "synthwave-84": {
+    "family": "synthwave-84",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#fe4450",
+          "orange": "#ff8b39",
+          "yellow": "#fede5d",
+          "green": "#72f1b8",
+          "aqua": "#03edf9",
+          "blue": "#36f9f6",
+          "purple": "#ff7edb",
+          "bg0": "#262335",
+          "fg0": "#ffffff",
+          "gray": "#848bbd"
+        },
+        "source": "https://raw.githubusercontent.com/robb0wen/synthwave-vscode/ecfa2fe1279f7233663fa3f98a96e6756000567b/themes/synthwave-color-theme.json",
+        "author": "robb0wen/synthwave-vscode",
+        "license": "robb0wen-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#241b2f",
+        "#262335",
+        "#2a2139",
+        "#232530"
+      ],
+      "light": [
+        "#ffffff",
+        "#848bbd"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/robb0wen/synthwave-vscode/ecfa2fe1279f7233663fa3f98a96e6756000567b/themes/synthwave-color-theme.json",
+        "license": "robb0wen-license.txt"
+      }
+    ],
+    "neutral_note": "Exact native editor/chrome neutral roles. Parsing is confined to the top-level colors object; syntax foreground tokens cannot overwrite editor colors."
+  },
+  "night-owl": {
+    "family": "night-owl",
+    "primary": "blue",
+    "accent": "purple",
+    "modes": {
+      "dark": {
+        "colors": {
+          "red": "#ef5350",
+          "orange": "#f78c6c",
+          "yellow": "#ecc48d",
+          "green": "#22da6e",
+          "aqua": "#7fdbca",
+          "blue": "#82aaff",
+          "purple": "#c792ea",
+          "bg0": "#011627",
+          "fg0": "#d6deeb",
+          "gray": "#4b6479"
+        },
+        "source": "https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-color-theme.json",
+        "author": "sdras/night-owl-vscode-theme",
+        "license": "sdras-license.txt",
+        "adapted": false
+      },
+      "light": {
+        "colors": {
+          "red": "#de3d3b",
+          "orange": "#daaa01",
+          "yellow": "#e0af02",
+          "green": "#08916a",
+          "aqua": "#2aa298",
+          "blue": "#4876d6",
+          "purple": "#994cc3",
+          "bg0": "#fbfbfb",
+          "fg0": "#403f53",
+          "gray": "#90a7b2"
+        },
+        "source": "https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-Light-color-theme.json",
+        "author": "sdras/night-owl-vscode-theme",
+        "license": "sdras-license.txt",
+        "adapted": false
+      }
+    },
+    "neutrals": {
+      "dark": [
+        "#021320",
+        "#011627",
+        "#202431",
+        "#1d3b53",
+        "#403f53",
+        "#90a7b2",
+        "#d9d9d9"
+      ],
+      "light": [
+        "#fbfbfb",
+        "#f0f0f0",
+        "#eeefff",
+        "#e0e0e0",
+        "#d2dee7",
+        "#5f7e97",
+        "#4b6479"
+      ]
+    },
+    "neutral_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-color-theme.json",
+        "license": "sdras-license.txt"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-Light-color-theme.json",
+        "license": "sdras-license.txt"
+      }
+    ],
+    "neutral_note": "Exact native editor/chrome neutral roles. Parsing is confined to the top-level colors object; syntax foreground tokens cannot overwrite editor colors."
+  }
+}

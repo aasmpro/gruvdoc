@@ -1,6 +1,5 @@
 Add a language name after the opening code fence to enable syntax highlighting. The examples below show line numbers, highlights, annotations, and line selection.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/code-blocks/) for configuration and syntax.
 
 ### Specifying the language
 === "Preview"
@@ -37,7 +36,7 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
 
         def __init__(self):
             super().__init__()
-        
+
         @property
         def in_10_years(self):
             return self.age + 10
@@ -60,7 +59,7 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
 
         def __init__(self):
             super().__init__()
-        
+
         @property
         def in_10_years(self):
             return self.age + 10
@@ -132,15 +131,15 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
 === "Preview"
 
     ```css
-    [data-md-color-accent="orange"] {
-      --md-accent-fg-color: var(--color-orange0);
-      --md-accent-fg-color--transparent: var(--color-orange0-rgba01);
-      --md-accent-bg-color: var(--color-orange0-rgba09);
-      --md-accent-bg-color--light: var(--color-orange0-rgba05);
+    [data-md-color-accent="dark-orange"] {
+      --md-accent-fg-color: var(--color-dark-orange);
+      --md-accent-fg-color--transparent: var(--color-dark-orange-rgba01);
+      --md-accent-bg-color: var(--color-dark-orange-rgba09);
+      --md-accent-bg-color--light: var(--color-dark-orange-rgba05);
     }
 
     #id .class {
-        color: red;
+        color: dark-red;
     }
     ```
 
@@ -148,15 +147,15 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
 
     ```` markdown
     ```css
-    [data-md-color-accent="orange"] {
-      --md-accent-fg-color: var(--color-orange0);
-      --md-accent-fg-color--transparent: var(--color-orange0-rgba01);
-      --md-accent-bg-color: var(--color-orange0-rgba09);
-      --md-accent-bg-color--light: var(--color-orange0-rgba05);
+    [data-md-color-accent="dark-orange"] {
+      --md-accent-fg-color: var(--color-dark-orange);
+      --md-accent-fg-color--transparent: var(--color-dark-orange-rgba01);
+      --md-accent-bg-color: var(--color-dark-orange-rgba09);
+      --md-accent-bg-color--light: var(--color-dark-orange-rgba05);
     }
 
     #id .class {
-        color: red;
+        color: dark-red;
     }
     ```
     ````
@@ -171,7 +170,7 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
     </head>
     <body>
         <h1>Hello World!</h1>
-        <p id="anId" class="text-red">
+        <p id="anId" class="text-dark-red">
             we still here... :):
         </p>
     </body>
@@ -186,7 +185,7 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
     </head>
     <body>
         <h1>Hello World!</h1>
-        <p id="anId" class="text-red">
+        <p id="anId" class="text-dark-red">
             we still here... :):
         </p>
     </body>
@@ -206,8 +205,8 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
         - navigation.tabs
       palette:
         scheme: gruvbox
-        primary: green
-        accent: green
+        primary: dark-green
+        accent: dark-green
       icon:
         logo: assets/images/favicon.svg
       logo: assets/images/favicon.svg
@@ -225,8 +224,8 @@ See the [Material reference](https://squidfunk.github.io/mkdocs-material/referen
         - navigation.tabs
       palette:
         scheme: gruvbox
-        primary: green
-        accent: green
+        primary: dark-green
+        accent: dark-green
       icon:
         logo: assets/images/favicon.svg
       logo: assets/images/favicon.svg
@@ -373,7 +372,7 @@ Open the annotation beside the comment for more detail. To share a range, activa
         return "-".join(words)
 
 
-    print(slugify("Hello GruvDoc"))
+    print(slugify("Hello DeltaDocs"))
     ```
 
     1.  Calling `split()` without an argument collapses runs of whitespace.
@@ -387,10 +386,10 @@ Open the annotation beside the comment for more detail. To share a range, activa
         return "-".join(words)
 
 
-    print(slugify("Hello GruvDoc"))
+    print(slugify("Hello DeltaDocs"))
     ```
 
     1.  Calling `split()` without an argument collapses runs of whitespace.
     ````
 
-The `.annotate` and `.select` classes enable these controls for this block. Give the snippet its own ID, such as `#slugify`, so shared line links survive changes to the order of code blocks on the page. [Material code blocks reference](https://squidfunk.github.io/mkdocs-material/reference/code-blocks/#code-selection-button)
+The `.annotate` and `.select` classes enable these controls for this block. Give the snippet its own ID, such as `#slugify`, so shared line links survive changes to the order of code blocks on the page.

@@ -1,6 +1,5 @@
-Write tables with pipes and a header separator. GruvDoc adds sorting controls to column headers.
+Write tables with pipes and a header separator. DeltaDocs adds sorting controls to column headers.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/data-tables/) for configuration and syntax.
 
 ### Using data tables
 

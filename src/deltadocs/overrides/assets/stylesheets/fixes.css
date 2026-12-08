@@ -1,0 +1,745 @@
+/* Give article content more room alongside both sidebars on wide screens. */
+.md-grid {
+  max-width: 76rem;
+}
+
+/* Icons follow their label, including active, hover and focus colors. */
+:where(.md-icon, .md-nav__icon, .md-source__icon, .twemoji, .emojione, .gemoji) {
+  color: inherit;
+}
+
+/* Preserve Lucide outlines when the base theme fills interface SVGs. */
+.md-icon svg.lucide {
+  fill: none;
+}
+
+/* Grid cards share the active navigation background without borders or shadows. */
+.md-typeset .grid.cards > :is(ul, ol) > li,
+.md-typeset .grid > .card {
+  border: 0;
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li:is(:hover, :focus-within),
+.md-typeset .grid > .card:is(:hover, :focus-within) {
+  box-shadow: none;
+}
+
+/* Header and content tabs share one indicator thickness. */
+:root {
+  --deltadocs-tab-indicator-height: 2px;
+}
+
+/* Paint the full indicator inside the scrollable tab list's clipped edge. */
+.md-tabs__item--active {
+  position: relative;
+  border-bottom: 0;
+  box-shadow: none;
+  transition: none;
+}
+
+.md-tabs__item--active::after {
+  content: "";
+  position: absolute;
+  /* Keep the thin line clear of the scroll containers' clipping edge. */
+  inset: auto 0 1px;
+  height: var(--deltadocs-tab-indicator-height);
+  background-color: currentColor;
+  pointer-events: none;
+}
+
+.md-tabs[hidden] .md-tabs__item--active::after {
+  display: none;
+}
+
+/* Content links use the primary color on hover and keyboard focus. */
+.md-typeset a {
+  text-underline-offset: 0.4em;
+}
+
+.md-typeset a:is(:hover, :focus) {
+  color: var(--md-primary-fg-color);
+}
+
+/* Inactive heading permalinks use the regular text color. */
+.md-typeset .headerlink {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .headerlink:is(:hover, :focus),
+.md-typeset :target > .headerlink {
+  color: var(--md-accent-fg-color);
+}
+
+/* Footnote text matches the header menu's dimmed text. */
+.md-typeset .footnote {
+  color: color-mix(in srgb, var(--md-default-fg-color) 70%, transparent);
+}
+
+/* Repeated footnotes use fnref2:, fnref3:, etc. for their return targets. */
+html .md-typeset [id^="fnref"]:target > .footnote-ref {
+  outline: auto;
+}
+
+/* Share the primary tint across the header, search backdrop and selection. */
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) {
+  --deltadocs-header-bg-color: var(--md-primary-fg-color--transparent);
+}
+
+::-moz-selection {
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+::selection {
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+/* Search terms highlighted on destination pages via ?h=... */
+.md-typeset mark[data-md-highlight] {
+  color: var(--md-accent-fg-color);
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+/* Inactive content tabs match the header menu's 70% text opacity. */
+.md-typeset .tabbed-labels > label {
+  color: color-mix(in srgb, var(--md-default-fg-color) 70%, transparent);
+  border-bottom-width: var(--deltadocs-tab-indicator-height);
+}
+
+.md-typeset .tabbed-labels > label:hover {
+  color: var(--md-default-fg-color);
+}
+
+/* Tab groups share the table corner treatment. */
+.md-typeset .tabbed-set {
+  border-radius: 0.3rem;
+}
+
+.md-typeset .tabbed-set > .tabbed-labels {
+  background-color: var(--md-primary-fg-color--transparent);
+  border-radius: 0.25rem 0.25rem 0 0;
+  box-shadow: none;
+}
+
+/* Match the active navigation indicator. */
+.js .md-typeset .tabbed-labels::before {
+  height: var(--deltadocs-tab-indicator-height);
+}
+
+.md-typeset .tabbed-set > .tabbed-content {
+  padding: 0 0.8rem;
+  border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.md-typeset .tabbed-content .tabbed-set {
+  margin-block: 1em;
+}
+
+/* Code blocks reach the tab edge while previews retain their inset. */
+.md-typeset .tabbed-set > .tabbed-content > .tabbed-block > .highlight {
+  margin-inline: -0.8rem;
+}
+
+/* Round documentation tables and clip colored cells at the corners. */
+.md-typeset table:not([class]) {
+  border: 0;
+  border-radius: 0.3rem;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 0;
+}
+
+/* Table headers */
+.md-typeset .deltadocs-palette-swatch {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.2rem;
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+.md-typeset table:not([class]) th {
+  color: var(--md-default-fg-color) !important;
+  background-color: var(--deltadocs-header-bg-color) !important;
+}
+
+/* Checked task boxes */
+.md-typeset .task-list-control [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--md-primary-fg-color) !important;
+}
+
+.md-typeset .deltadocs-sort-button {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
+}
+
+.md-typeset .deltadocs-sort-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.1rem;
+}
+
+/* Buttons match active left navigation items. */
+.md-typeset .md-button {
+  --dd-button-color: var(--md-primary-fg-color);
+  --dd-button-tint: var(--md-primary-fg-color--transparent);
+  padding: 0.55rem 1.1rem;
+  border: 3px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--dd-button-color);
+  background-color: var(--dd-button-tint);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.md-typeset .md-button :is(.twemoji, .emojione) {
+  display: inline-block;
+  height: 1em;
+  width: 1em;
+  vertical-align: -0.125em;
+}
+
+.md-typeset .md-button svg {
+  display: inline-block;
+  height: 1em;
+  width: 1em;
+  vertical-align: -0.125em;
+}
+
+.md-typeset .md-button :is(.twemoji, .emojione) svg {
+  display: block;
+}
+
+.md-typeset .md-button:is(:hover, :focus) {
+  color: var(--dd-button-color);
+  background-color: var(--dd-button-tint);
+  opacity: 1;
+}
+
+.md-typeset .md-button--accent {
+  --dd-button-color: var(--md-accent-fg-color);
+  --dd-button-tint: var(--md-accent-fg-color--transparent);
+}
+
+/* Filled buttons share the active content text color across interaction states. */
+.md-typeset .md-button:not(.md-button--outline),
+.md-typeset .md-button:not(.md-button--outline):is(:hover, :focus) {
+  color: var(--md-typeset-color);
+}
+
+.md-typeset .md-button--outline,
+.md-typeset .md-button--outline:is(:hover, :focus) {
+  color: var(--dd-button-color);
+  background-color: var(--md-default-bg-color);
+  border-color: var(--dd-button-tint);
+}
+
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .md-typeset .md-button {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+/* Code shares the header's primary tint. */
+.md-typeset code,
+.md-typeset pre > code,
+.md-typeset .highlight span.filename,
+.md-typeset .highlighttable .linenos,
+.md-typeset .highlight [data-linenos]::before {
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+/* Code toolbar */
+
+
+.md-typeset .highlight {
+  --md-code-hl-color: var(--md-accent-fg-color);
+  --md-code-hl-color--light: var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset .md-code__nav {
+  background-color: transparent;
+}
+
+.md-typeset .md-code__button,
+.md-typeset .md-content__button {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .md-code__button:is(:hover, :focus-visible),
+.md-typeset .md-content__button:is(:hover, :focus-visible) {
+  color: var(--md-accent-fg-color);
+}
+
+/* Page and code copy actions share the same icon. */
+.md-content__button {
+  align-items: center;
+  justify-content: center;
+}
+
+.md-typeset .md-content__button,
+.md-typeset .md-content__button:is(:hover, :focus) {
+  background-color: transparent;
+}
+
+.md-typeset .md-content__button svg {
+  opacity: 1;
+}
+
+.md-content__button[rel="edit"] > span[aria-hidden="true"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.md-typeset .md-content__button[rel="edit"] svg {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.md-content__button[data-md-copy-url] svg {
+  display: none;
+}
+
+.md-content__button[data-md-copy-url]::before {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+  background-color: currentColor;
+  -webkit-mask: var(--md-code-copy-icon) no-repeat center / contain;
+  mask: var(--md-code-copy-icon) no-repeat center / contain;
+  content: "";
+}
+
+/* Diagrams */
+.md-typeset .mermaid,
+.deltadocs-diagram-scroll {
+  background-color: transparent;
+}
+
+.md-typeset .mermaid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: safe center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.deltadocs-diagram-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.75rem;
+  border-radius: 0.2rem;
+  overflow-x: auto;
+}
+
+.md-typeset .deltadocs-diagram-scroll .mermaid {
+  margin: 0;
+  background-color: transparent;
+  overflow: visible;
+}
+
+.deltadocs-diagram-scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.1rem;
+}
+
+/* The drawer backdrop shares the theme primary tint. */
+.md-overlay {
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+/* Mobile navigation drawer matches the page background. */
+.deltadocs-drawer-home {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-nav .md-nav__title[for="__drawer"] {
+    font-size: 0.9rem;
+  }
+
+  .md-nav .md-nav__title[for="__drawer"] .md-logo {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .md-sidebar--primary {
+    --deltadocs-drawer-width: min(14rem, calc(100vw - 0.8rem));
+    width: var(--deltadocs-drawer-width);
+    background-color: var(--md-default-bg-color);
+  }
+
+  [dir="ltr"] .md-sidebar--primary {
+    left: calc(-1 * var(--deltadocs-drawer-width));
+  }
+
+  [dir="rtl"] .md-sidebar--primary {
+    right: calc(-1 * var(--deltadocs-drawer-width));
+  }
+
+  [dir="ltr"] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(calc(var(--deltadocs-drawer-width) + 0.4rem));
+  }
+
+  [dir="rtl"] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(calc(-1 * (var(--deltadocs-drawer-width) + 0.4rem)));
+  }
+
+  .md-sidebar--primary .md-sidebar__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .md-sidebar--primary .md-sidebar__inner > .md-nav--primary {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .md-sidebar--primary .md-nav--primary > .md-nav__source {
+    flex-shrink: 0;
+    margin-top: auto;
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* Repository cards share the navigation link hover and focus treatment. */
+.md-nav--primary .md-nav__source:is(:hover, :focus-within) {
+  background-color: var(--md-primary-fg-color--transparent);
+  border-color: transparent;
+}
+
+.md-nav--primary .md-nav__source .md-source:is(:hover, :focus) {
+  color: var(--md-primary-fg-color);
+  opacity: 1;
+}
+
+/* Inactive sidebar links match the header menu's 70% text opacity. */
+.md-nav--primary .md-nav__link {
+  color: color-mix(in srgb, var(--md-typeset-color) 70%, transparent);
+}
+
+/* Active, hovered and focused sidebar links use the content text color. */
+.md-nav--primary .md-nav__link:is([href], [for]):is(:hover, :focus):not(.md-nav__link--active) {
+  color: var(--md-typeset-color);
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  color: var(--md-typeset-color);
+  background-color: var(--md-primary-fg-color--transparent);
+}
+
+/* Active table-of-contents links use accent, including integrated menus. */
+.md-nav--secondary .md-nav__item > .md-nav__link--active:is(:hover, :focus),
+.md-nav--primary .md-nav--secondary .md-nav__item > .md-nav__link--active,
+.md-nav--secondary .md-nav__item > .md-nav__link--active {
+  color: var(--md-accent-fg-color);
+  background-color: transparent;
+}
+
+/* Table of contents */
+.md-nav--secondary .md-nav__link {
+  color: color-mix(in srgb, var(--md-default-fg-color) 70%, transparent);
+}
+
+.md-nav--secondary .md-nav__link:is(:hover, :focus, .md-nav__link--active),
+.md-nav--primary .md-nav--secondary .md-nav__item .md-nav__link--active,
+.md-nav--primary .md-nav--secondary .md-nav__link:is([href], [for]):is(:hover, :focus):not(.md-nav__link--active) {
+  background-color: transparent;
+}
+
+.md-nav--secondary .md-nav__link {
+  font-size: 0.6rem;
+}
+
+.md-nav--secondary .md-nav__link .md-typeset {
+  font-size: inherit;
+}
+
+/* Floating navigation controls */
+.md-top {
+  align-items: center;
+  gap: 0.35em;
+}
+
+.md-top,
+.md-top:is(:hover, :focus),
+.md-sidebar--secondary .md-sidebar-button,
+.md-sidebar--secondary .md-sidebar-button:is(:hover, :focus) {
+  color: var(--md-default-fg-color);
+  border: 0;
+  background-color: var(--deltadocs-header-bg-color);
+}
+
+.md-top:focus-visible,
+.md-sidebar--secondary .md-sidebar-button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 3px;
+}
+
+.md-top svg {
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: middle;
+}
+
+/* Notifications share the back-to-top button's header tint. */
+.md-dialog {
+  border: 0;
+  background-color: var(--deltadocs-header-bg-color);
+  backdrop-filter: blur(0.4rem);
+  -webkit-backdrop-filter: blur(0.4rem);
+}
+
+.md-dialog__inner {
+  color: var(--md-default-fg-color);
+}
+
+/* Header */
+.md-header__button:is(.md-logo, .deltadocs-color-toggle):hover,
+.md-header__option .md-header__button:hover {
+  opacity: 1;
+}
+
+.md-header .md-search {
+  flex-shrink: 0;
+  margin-inline: .2rem;
+}
+
+.md-header .md-header__source {
+  margin-inline: .2rem;
+}
+
+.md-header__source .md-source__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.md-header__source .md-source,
+.md-header__source .md-source:is(:hover, :focus) {
+  color: inherit;
+  opacity: 1;
+}
+
+.md-header .md-search__button {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+  padding: 0;
+  background-color: transparent;
+}
+
+.md-header .md-search__button::before {
+  inset: 0;
+  margin: auto;
+}
+
+.md-header .md-search__button::after {
+  display: none;
+}
+
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .md-header,
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .md-tabs {
+  background-color: var(--deltadocs-header-bg-color);
+}
+
+/* Sticky tabs sit inside the header and share its existing tint. */
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .md-header .md-tabs {
+  background-color: transparent;
+}
+
+.md-tabs {
+  position: relative;
+  z-index: 4;
+  box-shadow: none;
+}
+
+/* One painted surface; the menu scrolls out while the header stays visible. */
+.deltadocs-masthead {
+  position: sticky;
+  top: -2.4rem;
+  z-index: 4;
+  background-color: var(--deltadocs-header-bg-color);
+}
+
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .deltadocs-masthead > .md-header,
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .deltadocs-masthead > .md-tabs {
+  background-color: transparent;
+  /* Keep the blur on the visible bars, away from the offscreen wrapper edge. */
+  backdrop-filter: blur(0.4rem);
+  -webkit-backdrop-filter: blur(0.4rem);
+}
+
+.deltadocs-masthead > .md-header {
+  /* Tint is painted once by the shared section. */
+  box-shadow: none;
+}
+
+/* Hide the entire menu, including its active underline, as it leaves. */
+.deltadocs-masthead > .md-tabs[hidden] {
+  visibility: hidden;
+}
+
+@media screen and (max-width: 76.234375em) {
+  .deltadocs-masthead {
+    top: 0;
+  }
+}
+
+.md-header__topic {
+  inset-block: 0;
+  align-items: center;
+}
+
+/* Footer */
+.md-footer__link:is(:hover, :focus) {
+  color: var(--md-primary-fg-color);
+  opacity: 1;
+}
+
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .md-footer,
+:is([data-md-color-scheme^="deltadocs-"],[data-md-color-scheme="gruvbox"],[data-md-color-scheme="catppuccin-mocha"],[data-md-color-scheme="catppuccin-macchiato"],[data-md-color-scheme="catppuccin-frappe"],[data-md-color-scheme="catppuccin-latte"],[data-md-color-scheme="tokyo-night"],[data-md-color-scheme="tokyo-night-storm"],[data-md-color-scheme="tokyo-night-moon"],[data-md-color-scheme="tokyo-night-day"],[data-md-color-scheme="dracula"],[data-md-color-scheme="nord-dark"],[data-md-color-scheme="nord-light"],[data-md-color-scheme="one-dark"],[data-md-color-scheme="one-light"],[data-md-color-scheme="monokai"],[data-md-color-scheme="solarized-dark"],[data-md-color-scheme="solarized-light"],[data-md-color-scheme="rose-pine-main"],[data-md-color-scheme="rose-pine-moon"],[data-md-color-scheme="rose-pine-dawn"],[data-md-color-scheme="everforest-medium"],[data-md-color-scheme="everforest-hard"],[data-md-color-scheme="everforest-soft"],[data-md-color-scheme="ayu-dark"],[data-md-color-scheme="ayu-mirage"],[data-md-color-scheme="ayu-light"],[data-md-color-scheme="kanagawa-wave"],[data-md-color-scheme="kanagawa-dragon"],[data-md-color-scheme="kanagawa-lotus"],[data-md-color-scheme="github-dark"],[data-md-color-scheme="github-light"],[data-md-color-scheme="github-dimmed"],[data-md-color-scheme="material"],[data-md-color-scheme="material-darker"],[data-md-color-scheme="material-palenight"],[data-md-color-scheme="material-lighter"],[data-md-color-scheme="material-ocean"],[data-md-color-scheme="palenight"],[data-md-color-scheme="horizon-dark"],[data-md-color-scheme="horizon-light"],[data-md-color-scheme="tomorrow-night"],[data-md-color-scheme="tomorrow-night-eighties"],[data-md-color-scheme="tomorrow-light"],[data-md-color-scheme="tomorrow-night-blue"],[data-md-color-scheme="tomorrow-night-bright"],[data-md-color-scheme="nightfox"],[data-md-color-scheme="duskfox"],[data-md-color-scheme="nordfox"],[data-md-color-scheme="terafox"],[data-md-color-scheme="carbonfox"],[data-md-color-scheme="dayfox"],[data-md-color-scheme="dawnfox"],[data-md-color-scheme="doom-one"],[data-md-color-scheme="synthwave-84"],[data-md-color-scheme="night-owl"]) .md-footer-meta {
+  background-color: var(--md-default-bg-color);
+}
+
+.md-footer-meta__inner {
+  align-items: center;
+  gap: 0 1rem;
+  padding: 1.2rem 0.8rem;
+}
+
+.deltadocs-footer-credits {
+  min-width: 0;
+}
+
+.deltadocs-footer-credits .md-social,
+.deltadocs-footer-credits .md-copyright {
+  margin: 0;
+  padding: 0;
+}
+
+.deltadocs-footer-credits .md-social {
+  display: flex;
+}
+
+.deltadocs-footer-credits .md-social__link {
+  color: var(--md-footer-fg-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 1.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  text-decoration: none;
+}
+
+.deltadocs-footer-credits .md-social__link:is(:hover, :focus-visible) {
+  color: var(--md-primary-fg-color);
+}
+
+.deltadocs-footer-credits .md-social__link svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  margin: 0;
+}
+
+.md-copyright__highlight {
+  display: inline;
+}
+
+.md-copyright__highlight + .md-copyright__highlight::before {
+  content: "|";
+  margin-inline: 0.6em;
+}
+
+.deltadocs-footer-icon {
+  display: inline-block;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.125em;
+}
+
+.deltadocs-footer-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.deltadocs-footer-social {
+  margin-inline-start: auto;
+}
+
+.deltadocs-footer-social .md-social__link {
+  justify-content: flex-end;
+}
+
+.deltadocs-footer-source {
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.deltadocs-footer-source .md-source {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.deltadocs-footer-source .md-source .md-source__repository {
+  padding: 0;
+  margin: 0;
+}
+
+.deltadocs-footer-source .md-source__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.deltadocs-footer-source .md-source:is(:hover, :focus) {
+  color: var(--md-primary-fg-color);
+  opacity: 1;
+}
+
+.deltadocs-footer-source .md-source .md-source__facts {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0.1rem 0 0;
+  list-style: none;
+}
+
+.deltadocs-footer-source .md-source .md-source__fact {
+  margin: 0;
+}
+
+
+/* Keep palette labels readable on their actual cell colors. */
+.md-typeset .deltadocs-color-cell code {
+  color: inherit;
+  background: transparent;
+}

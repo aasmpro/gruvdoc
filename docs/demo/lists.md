@@ -1,6 +1,5 @@
 Markdown supports ordered, unordered, definition, and task lists. Indent items to nest them.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/lists/) for configuration and syntax.
 
 ### Unordered lists
 === "Preview"

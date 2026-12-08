@@ -1,6 +1,5 @@
 Use `=== "Label"` to group code blocks or other content into tabs. Indent each tab’s content beneath its label.
 
-See the [Material reference](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/) for configuration and syntax.
 
 ### Grouping code blocks
 === "Preview"

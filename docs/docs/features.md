@@ -1,37 +1,61 @@
 # Features
 
-GruvDoc bundles a Gruvbox theme, local fonts, custom styles, and publishing workflows with a configured Material for MkDocs site. This page covers the GruvDoc additions and the features enabled through MkDocs, Material, Markdown extensions, and plugins.
+DeltaDocs generates documentation sites with configurable themes and publishing workflows. It includes 55 bundled color schemes across 21 families; see [themes](../themes/index.md) for the available palettes.
 
 ## Theme and fonts
 
-GruvDoc provides 24 color choices for both `primary` and `accent`, plus a black primary preset. The Gruvbox scheme applies its palette to page backgrounds, text, links, code, and other interface elements. CSS variables expose the palette, and the `color-*` and `bg-color-*` utility classes let you use it in your content. See [colors](colors.md) and [using colors in content](colors.md#using-colors-in-content).
+Select a named palette with `theme.palette.scheme`, such as `gruvbox`,
+`catppuccin-mocha`, or `tokyo-night-storm`. There is no separate palette
+`variant` field. The selected scheme supplies page, syntax, admonition, and
+diagram colors in both display modes. Native neutral anchors stay exact in both display modes; only missing levels
+are generated. See the [palette source audit](../reference/palette-audit.md).
 
-GruvDoc serves JetBrains Mono locally for text and code, with Google Fonts requests disabled. See [fonts](fonts.md) for available weights and configuration.
+Hue colors use `dark-red`, `red`, and `light-red`, with the same pattern for the
+other hues and gray. Neutral scales are numbered from `0` through `6`;
+`bg*` and `fg*` colors follow the display mode. Black and white are global.
+CSS variables expose the resolved colors, and `color-*` / `bg-color-*` classes
+apply them in content. Each scheme's native colors appear once in its family
+guide. See [colors](colors.md) and [using colors in content](colors.md#using-colors-in-content).
 
-GruvDoc also gives admonitions and collapsible blocks Gruvbox borders, backgrounds, and icons. See the [admonition examples](../demo/admonitions.md).
+DeltaDocs serves JetBrains Mono locally for text and code, with Google Fonts requests disabled. See [fonts](fonts.md) for available weights and configuration.
+
+DeltaDocs also gives admonitions and collapsible blocks palette-based borders and backgrounds, plus configurable icons. Configure a shared color, override individual types, or add custom types and icons under `[theme.admonitions]`. See [admonition configuration](../demo/admonitions.md#configuration) and the [admonition examples](../demo/admonitions.md).
 
 ## Navigation and search
 
-The Material configuration enables instant navigation, sticky navigation tabs, a table of contents integrated into the sidebar, a back-to-top button, and previous/next page links in the footer. MkDocs provides site search, with Material's search highlighting enabled. Headings have `#` permalinks for sharing sections.
+The configuration enables instant navigation, navigation tabs that hide on scroll, a table of contents in the right sidebar, a back-to-top button, and previous/next page links in the footer. DeltaDocs provides search and highlighting. Headings have `#` permalinks for sharing sections.
 
-These settings live in `mkdocs.yml` under `theme.features`, `markdown_extensions`, and `plugins`.
+Navigation settings live under `[nav]` in `deltadocs.toml`:
+
+```toml
+[nav]
+features = ["tabs", "instant", "top", "footer"]
+# exclude = "/drafts/"
+# items = [{ Home = "index.md" }, { Guide = "guide.md" }]
+```
+
+`features` contains navigation feature names without the `navigation.` prefix.
+Use an empty list to disable the default navigation features. `items` optionally
+sets the page order; omit it for automatic navigation. `exclude` hides matching
+pages from navigation. Content/search features remain under `[theme]`, with
+Markdown extensions and plugins in their own sections.
 
 ## Code blocks
 
-The configured highlighting extensions support language-aware syntax highlighting, line numbers, highlighted lines, and inline code highlighting. Material adds copy buttons.
+The configured highlighting extensions support language-aware syntax highlighting, line numbers, highlighted lines, and inline code highlighting. DeltaDocs adds copy buttons.
 
 You can enable annotations and shareable line selections on individual blocks with the `.annotate` and `.select` classes. Give a selectable block its own ID so its line links survive changes to the order of blocks on the page. The [code examples](../demo/code-blocks.md) show the markup, including keyboard key notation.
 
 ## Content and Markdown
 
-The enabled Markdown extensions and Material styles support the following content. The demos pair rendered examples with their source.
+The enabled Markdown extensions and the core engine styles support the following content. The demos pair rendered examples with their source.
 
 | Content | What you can use |
 | --- | --- |
 | [Admonitions](../demo/admonitions.md) | Callouts, custom titles, and collapsible blocks. |
 | [Content tabs](../demo/content-tabs.md) | Tabbed code examples or other content. |
 | [Grids and cards](../demo/grids.md) | Linked cards that stack on narrow screens. |
-| [Buttons](../demo/buttons.md) | Links styled as default or primary buttons, with optional icons. |
+| [Buttons](../demo/buttons.md) | Links styled as default or accent buttons, with optional solid fills and icons. |
 | [Icons and emoji](../demo/icons-emojis.md) | SVG icons and emoji, with optional color classes. |
 | [Images](../demo/images.md) | Captions and lazy loading when you add the corresponding markup. |
 | [Abbreviations](../demo/abbreviations.md) | Definitions shown when readers hover over an abbreviation. |
@@ -39,38 +63,38 @@ The enabled Markdown extensions and Material styles support the following conten
 | [Lists](../demo/lists.md) | Ordered, unordered, definition, and task lists. |
 | [Formatting](../demo/formatting.md) | Change markup, highlighted text, subscript, and superscript. |
 
-The configuration also enables smart symbols, emphasis handling, attributes on Markdown elements, Markdown inside HTML, file snippets, and page metadata. The macros plugin is enabled for using variables and macros in page content. Check `markdown_extensions` and `plugins` in `mkdocs.yml` for the configured extensions.
+The configuration also enables smart symbols, emphasis handling, attributes on Markdown elements, Markdown inside HTML, file snippets, and page metadata. The macros plugin is enabled for using variables and macros in page content. Check `markdown_extensions` and `plugins` in `deltadocs.toml` for the configured extensions.
 
 ## Sortable tables
 
-GruvDoc adds sortable columns to article tables with headers, excluding code-highlighting tables. Sorting works with a mouse or keyboard, with visible focus on the sort buttons. Tables are initialized on first load and after instant navigation. See the [table examples](../demo/data-tables.md) for controls and markup.
+DeltaDocs adds sortable columns to article tables with headers, excluding code-highlighting tables. Sorting works with a mouse or keyboard, with visible focus on the sort buttons. Tables are initialized on first load and after instant navigation. See the [table examples](../demo/data-tables.md) for controls and markup.
 
 ## Diagrams
 
-Mermaid support is configured through SuperFences and Material. GruvDoc adds fonts and theme colors for labels, nodes, notes, and arrows. Its `mermaid-theme.js` adjusts rendered diagrams to give titles, labels, notes, and legends enough space, including sequence loops, timeline cards, user journey boxes, requirement boxes, and Git graphs.
+Mermaid support is configured through SuperFences and the core engine. DeltaDocs adds fonts and theme colors for labels, nodes, notes, and arrows. The theme uses shared diagram styles for contrast and typography.
 
-Diagrams are centered when they fit and scroll horizontally when they are wider than the page. The optional `.gruvdoc-diagram-scroll` wrapper adds padding and a theme-colored background. Add `tabindex="0"` to make the wrapper keyboard-scrollable with a visible focus outline. See the [diagram examples](../demo/diagrams.md) for the wrapper markup and supported diagram examples.
+Diagrams are centered when they fit and scroll horizontally when they are wider than the page. Diagrams have a transparent background. The optional `.deltadocs-diagram-scroll` wrapper adds padding. Add `tabindex="0"` to make the wrapper keyboard-scrollable with a visible focus outline. See the [diagram examples](../demo/diagrams.md) for the wrapper markup and supported diagram examples.
 
 ## Footer
 
-GruvDoc adds linked version and license labels, configurable “Made with” credits, and a custom layout for copyright and social links. See [footer customization](utils.md) for settings and examples.
+DeltaDocs renders a configurable list of footer text items with optional icons and links, automatic dividers, and a custom layout for social links. See [footer customization](utils.md) for settings and examples.
 
 ## Style fixes
 
-GruvDoc's `fixes.css` includes these adjustments:
+DeltaDocs's `fixes.css` includes these adjustments:
 
 - Search placeholder text, selections, table headers, and checked task items use theme colors.
 - Active navigation tabs use bold text.
 - Buttons have custom padding, borders, colors, icon alignment, and visible keyboard focus. On coarse-pointer devices, they have a minimum height of 44 pixels.
 - Code toolbar controls use the code foreground and accent colors.
-- The back-to-top button has a theme-colored border and aligned icon. Header text is vertically aligned.
+- The back-to-top and mobile table of contents buttons share the theme background tint and foreground colors, with visible keyboard focus. Header text is vertically aligned.
 
 The file also contains commented CSS for hiding the entire footer or setting a separate header background. Uncomment those rules if you want either customization.
 
 ## Authoring and publishing
 
-The authoring setup includes local draft previews, production draft exclusion, and strict link checks. See [authoring and preview](authoring.md) for commands and configuration. The minify plugin is configured to minify HTML and JavaScript and remove HTML comments.
+The authoring setup includes local draft previews, production draft exclusion, and strict link checks. See [authoring and preview](authoring.md) for commands and configuration. DeltaDocs minifies HTML and the table-sorting script. PyMdown removes ordinary Markdown comments.
 
-The included GitHub workflow builds pull requests and publishes the default branch to GitHub Pages. The GitLab workflow builds and publishes the default branch. Both run strict builds. See the [setup instructions](../index.md) for installation and deployment details.
+The included GitHub workflow runs strict builds for pull requests and publishes the default branch to GitHub Pages. See the [setup instructions](../index.md) for installation and deployment details.
 
 Math rendering and a tags index require additional configuration. The [optional features guide](authoring.md#optional-features) explains how to add them.
