@@ -4,7 +4,7 @@
 
 A documentation system built for developers and AI agents. Create, customize, and maintain Markdown-powered documentation with 55 color schemes, rich authoring features, and a dedicated Agent Skill.
 
-Explore the [features](https://deltadocs.amiri.cc/get-started/features/) or the
+Explore the [features](https://deltadocs.amiri.cc/usage/features/) or the
 [documentations](https://deltadocs.amiri.cc/) for examples and guides.
 
 ## Get started
@@ -29,8 +29,8 @@ Use deltadocs to write a getting-started guide from this project's source, add i
 ```
 
 Review the generated pages, configuration, and validation results before
-publishing. See [skill installation](https://deltadocs.amiri.cc/ai/installation/)
-for agent-specific options and [example requests](https://deltadocs.amiri.cc/ai/usage/)
+publishing. See [skill installation](https://deltadocs.amiri.cc/setup/agent-skill/)
+for agent-specific options and [example requests](https://deltadocs.amiri.cc/usage/agent-skill/)
 for writing, theming, and maintenance tasks.
 
 ### Take the terminal route
@@ -60,7 +60,7 @@ uv run deltadocs serve
 uv run deltadocs build --strict
 ```
 
-Read the [setup guide](https://deltadocs.amiri.cc/reference/setup/) for the full wizard, color-grid
+Read the [setup guide](https://deltadocs.amiri.cc/setup/setup-wizard/) for the full wizard, color-grid
 controls, and existing-config behavior.
 
 Export individual resources without running setup:
@@ -142,7 +142,7 @@ icon_set = "lucide"
 Supported sets are `lucide` (default), `material`, `fontawesome`, `octicons`,
 `tabler`, `hugeicons`, `phosphor`, and `remix`.
 
-See [Icons and emoji](https://deltadocs.amiri.cc/components/icons-emojis/) for all sets, examples,
+See [Icons and emoji](https://deltadocs.amiri.cc/authoring/components/icons-and-emojis/) for all sets, examples,
 overrides, and download troubleshooting.
 
 ## Migrate to DeltaDocs
@@ -161,7 +161,7 @@ silently enabling DeltaDocs features. Opt into shared DeltaDocs settings with
 
 All supported engine settings can pass through our loader. Full config export
 includes build paths, asset settings, locale, validation, and commented optional
-integration examples. See the [configuration reference](https://deltadocs.amiri.cc/reference/configuration/) and [migration guide](https://deltadocs.amiri.cc/guides/migration/)
+integration examples. See the [configuration reference](https://deltadocs.amiri.cc/setup/configs/) and [migration guide](https://deltadocs.amiri.cc/setup/migration/)
 for the complete field mapping and compatibility details.
 
 
@@ -182,6 +182,6 @@ and OpenCode have verified discovery paths; model task performance is not implie
 For automation, use `uv run deltadocs setup --non-interactive --agents codex,claude-code`
 or skip integration with `--no-skill`. Existing config and Markdown are preserved.
 
-See [AI integration](https://deltadocs.amiri.cc/ai/),
-[implementation and validation](https://deltadocs.amiri.cc/contributing/ai-integration-report/), and
-[changelog](https://deltadocs.amiri.cc/reference/changelog/).
+See [AI integration](https://deltadocs.amiri.cc/usage/agent-skill/),
+[implementation and validation](https://deltadocs.amiri.cc/contributing/skill-evaluations/), and
+[changelog](https://deltadocs.amiri.cc/contributing/changelog/).
