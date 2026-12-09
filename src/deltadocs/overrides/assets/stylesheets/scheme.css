@@ -23,7 +23,7 @@
 
   /* Accent color shades */
   --md-accent-fg-color: var(--color-dark-blue);
-  --md-accent-fg-color--transparent: color-mix(in srgb, var(--color-dark-blue) 10%, transparent);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--color-dark-blue) 15%, transparent);
   --md-accent-bg-color: color-mix(in srgb, var(--color-dark-blue) 90%, transparent);
   --md-accent-bg-color--light: color-mix(in srgb, var(--color-dark-blue) 50%, transparent);
 

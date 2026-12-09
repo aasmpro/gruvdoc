@@ -1,34 +1,18 @@
+---
+icon: lucide/swatch-book
+---
+
 # Monokai
-
-## Configuration
-
-```toml
-[theme]
-name = "deltadocs"
-
-[theme.palette]
-scheme = "monokai"
-```
-
-## Schemes
 
 | Scheme identifier | Native display modes |
 | --- | --- |
 | `monokai` | dark |
 
-See [theme configuration](index.md#configuration) for overrides and color names.
-
 <!-- generated-palette:start -->
-## Complete palette
-
-Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### monokai
 
-Display mode: **dark**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#cc1f5d;color:#ffffff"><code>#cc1f5d</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#f92672;color:#000000"><code>#f92672</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#fa4d8b;color:#000000"><code>#fa4d8b</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#88b926;color:#000000"><code>#88b926</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#a6e22e;color:#000000"><code>#a6e22e</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#b6e754;color:#000000"><code>#b6e754</code> · <code>light-green</code></td></tr>
@@ -41,10 +25,7 @@ Display mode: **dark**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#1e1f1c;color:#ffffff"><code>#1e1f1c</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#272822;color:#ffffff"><code>#272822</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#34352f;color:#ffffff"><code>#34352f</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#3e3d32;color:#ffffff"><code>#3e3d32</code> · <code>dark-3</code></td><td class="deltadocs-color-cell" style="background-color:#414339;color:#ffffff"><code>#414339</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#464741;color:#ffffff"><code>#464741</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#767771;color:#000000"><code>#767771</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#f8f8f2;color:#000000"><code>#f8f8f2</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#f8f8f1;color:#000000"><code>#f8f8f1</code> · <code>light-1</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#f8f8f0;color:#000000"><code>#f8f8f0</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#ccccc7;color:#000000"><code>#ccccc7</code> · <code>light-3</code></td><td class="deltadocs-color-cell" style="background-color:#c2c2bf;color:#000000"><code>#c2c2bf</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#a9a9a4;color:#000000"><code>#a9a9a4</code> · <code>light-5</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#90908a;color:#000000"><code>#90908a</code> · <code>light-6</code></td></tr>
@@ -54,7 +35,5 @@ Neutral scales:
 <!-- generated-palette:end -->
 
 ## Sources
-
-[Palette source audit](../contributing/palette-audit.md).
 
 - [monokai source](https://raw.githubusercontent.com/microsoft/vscode/adcc50d216ccd36156049fa025a1b4ed0b2d0bba/extensions/theme-monokai/themes/monokai-color-theme.json); bundled license: `microsoft-vscode-license.txt`.

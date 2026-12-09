@@ -11,16 +11,26 @@
 .dd-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .dd-actions .twemoji, .dd-next .twemoji { margin-left: .5em; }
 .md-typeset .dd-hero-note { margin-top: 1.25rem; font-size: .65rem; opacity: .7; }
-.dd-start { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--dd-line); align-items: center; }
+.dd-start { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--dd-line); align-items: start; }
 .md-typeset .dd-landing h2 { font-size: 1.55rem; line-height: 1.35; margin: 0 0 1rem; }
 .dd-start-copy p, .dd-feature p, .dd-next p { font-size: .8rem; line-height: 1.85; }
 .dd-start-copy > p:last-child, .dd-feature > p:has(a) { font-size: .7rem; }
-.dd-terminal { min-width: 0; background: var(--md-code-bg-color); border: 1px solid var(--dd-line); border-radius: .3rem; }
+.dd-terminal { min-width: 0; padding-bottom: .5rem; background: transparent; border: 1px solid var(--dd-line); border-radius: .3rem; }
+.md-typeset .dd-terminal .highlight,
+.md-typeset .dd-terminal pre { background: transparent; }
 .dd-terminal-title { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--dd-line); padding: .7rem 1rem; font-size: .65rem; }
 .dd-terminal-title span { color: var(--md-primary-fg-color); letter-spacing: .15em; font-size: .5rem; }
-.dd-terminal .highlight { margin: 1rem .5rem 0; }
+.dd-terminal-title > p { display: flex; align-items: center; gap: .5rem; margin: 0; }
+.dd-terminal-title .dd-agent-icon { font-size: .8rem; letter-spacing: 0; }
+.md-typeset .dd-terminal > .highlight { margin: .5rem .5rem 1rem; }
+.md-typeset .dd-terminal-title + .highlight { margin-top: 1rem; }
+.md-typeset .dd-terminal > .highlight:last-child,
+.md-typeset .dd-terminal > .highlight:has(+ p:empty:last-child) { margin-bottom: 0; }
+.md-typeset .dd-terminal > p:empty { display: none; }
 .dd-terminal pre { margin: 0; }
-.md-typeset .dd-terminal-note { padding: 0 1rem .75rem; font-size: .6rem; opacity: .7; }
+.md-typeset .dd-terminal > p,
+.md-typeset .dd-terminal-note { margin: 1rem 1rem .5rem; padding: 0; font-size: .65rem; line-height: 1.65; color: color-mix(in srgb, var(--md-default-fg-color) 70%, transparent); }
+.md-typeset .dd-terminal > p:last-child { margin-bottom: 0; }
 .dd-features { padding: 1.5rem 0 3rem; }
 .dd-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
 .dd-feature { border-top: 1px solid var(--dd-line); padding-top: 1.25rem; }

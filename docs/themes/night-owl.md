@@ -1,34 +1,20 @@
+---
+icon: lucide/swatch-book
+---
+
 # Night Owl
-
-## Configuration
-
-```toml
-[theme]
-name = "deltadocs"
-
-[theme.palette]
-scheme = "night-owl"
-```
-
-## Schemes
 
 | Scheme identifier | Native display modes |
 | --- | --- |
 | `night-owl` | dark, light |
 
-See [theme configuration](index.md#configuration) for overrides and color names.
-
 <!-- generated-palette:start -->
-## Complete palette
-
-Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### night-owl
 
 #### Dark
 
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#c44442;color:#ffffff"><code>#c44442</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#ef5350;color:#000000"><code>#ef5350</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#f27270;color:#000000"><code>#f27270</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#1cb35a;color:#000000"><code>#1cb35a</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#22da6e;color:#000000"><code>#22da6e</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#4ae188;color:#000000"><code>#4ae188</code> · <code>light-green</code></td></tr>
@@ -44,7 +30,6 @@ Colors before overrides; interpolated neutral levels are marked **generated**.
 #### Light
 
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#b63230;color:#ffffff"><code>#b63230</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#de3d3b;color:#000000"><code>#de3d3b</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#e4605e;color:#000000"><code>#e4605e</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#077757;color:#ffffff"><code>#077757</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#08916a;color:#000000"><code>#08916a</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#34a585;color:#000000"><code>#34a585</code> · <code>light-green</code></td></tr>
@@ -57,10 +42,7 @@ Colors before overrides; interpolated neutral levels are marked **generated**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#021320;color:#ffffff"><code>#021320</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#011627;color:#ffffff"><code>#011627</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#202431;color:#ffffff"><code>#202431</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#1d3b53;color:#ffffff"><code>#1d3b53</code> · <code>dark-3</code></td><td class="deltadocs-color-cell" style="background-color:#403f53;color:#ffffff"><code>#403f53</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#90a7b2;color:#000000"><code>#90a7b2</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#d9d9d9;color:#000000"><code>#d9d9d9</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#fbfbfb;color:#000000"><code>#fbfbfb</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#f0f0f0;color:#000000"><code>#f0f0f0</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#eeefff;color:#000000"><code>#eeefff</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#e0e0e0;color:#000000"><code>#e0e0e0</code> · <code>light-3</code></td><td class="deltadocs-color-cell" style="background-color:#d2dee7;color:#000000"><code>#d2dee7</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#5f7e97;color:#000000"><code>#5f7e97</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#4b6479;color:#ffffff"><code>#4b6479</code> · <code>light-6</code></td></tr>
@@ -70,8 +52,6 @@ Neutral scales:
 <!-- generated-palette:end -->
 
 ## Sources
-
-[Palette source audit](../contributing/palette-audit.md).
 
 - [night-owl source](https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-color-theme.json); bundled license: `sdras-license.txt`.
 - [night-owl source](https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/cc291eba7976b20d7c66bde6883c27b902196b07/themes/Night%20Owl-Light-color-theme.json); bundled license: `sdras-license.txt`.

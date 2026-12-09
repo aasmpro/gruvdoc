@@ -41,11 +41,9 @@
       const color = selected && colorNames.includes(colors[role]) ? `var(--color-${colors[role]})` : null;
       override(`--md-${role}-fg-color`, color);
       for (const shade of ["light", "dark"]) override(`--md-${role}-fg-color--${shade}`, color);
-      override(`--md-${role}-fg-color--transparent`, color
-        ? `color-mix(in srgb, ${color} ${role === "primary" ? 15 : 10}%, transparent)` : null);
       if (role === "accent") {
         override("--md-accent-bg-color", color);
-        override("--md-accent-bg-color--light", color ? `color-mix(in srgb, ${color} 10%, transparent)` : null);
+        override("--md-accent-bg-color--light", color ? `color-mix(in srgb, ${color} 15%, transparent)` : null);
       }
     }
     const background = selected && surfaceColors.includes(colors.background) ? `var(--color-${colors.background})` : null;
@@ -125,11 +123,6 @@
   function refresh() {
     apply();
     playground();
-    document.querySelectorAll(".md-typeset h3").forEach(heading => {
-      const identifier = heading.id;
-      if (!schemes.has(identifier) || heading.querySelector("[data-preview-scheme]")) return;
-      heading.append(" ", button("Apply", identifier));
-    });
     document.querySelectorAll(".md-typeset table tbody tr").forEach(row => {
       const identifier = [...row.querySelectorAll("td code")]
         .map(code => code.textContent)

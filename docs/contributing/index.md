@@ -1,15 +1,19 @@
-# Contributing
+---
+icon: lucide/heart-handshake
+---
 
-Start with [development and releases](development.md) to run checks and build distributions.
+# Overview
+
+Start with [development and releases](development-and-releases.md) to run checks and build distributions.
 
 ## Maintain resources
 
-- [Add an included theme](themes.md).
-- [Maintain the Agent Skill](agent-skill.md).
+- [Add an included theme](adding-themes.md).
+- [Maintain the Agent Skill](maintaining-skill.md).
 
 ## Audits and reports
 
-- [Coverage inventory](coverage.md).
-- [Palette source audit](palette-audit.md).
+- [Coverage inventory](coverage-inventory.md).
+- [Palette source audit](palette-sources.md).
 - [Skill evaluation scenarios](skill-evaluations.md).
-- [AI integration implementation report](ai-integration-report.md).
+- [Changelog](changelog.md).

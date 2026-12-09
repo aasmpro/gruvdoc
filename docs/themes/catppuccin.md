@@ -1,16 +1,8 @@
+---
+icon: lucide/swatch-book
+---
+
 # Catppuccin
-
-## Configuration
-
-```toml
-[theme]
-name = "deltadocs"
-
-[theme.palette]
-scheme = "catppuccin-mocha"
-```
-
-## Schemes
 
 | Scheme identifier | Native display modes |
 | --- | --- |
@@ -19,19 +11,11 @@ scheme = "catppuccin-mocha"
 | `catppuccin-frappe` | dark |
 | `catppuccin-latte` | light |
 
-See [theme configuration](index.md#configuration) for overrides and color names.
-
 <!-- generated-palette:start -->
-## Complete palette
-
-Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### catppuccin-mocha
 
-Display mode: **dark**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#c7728a;color:#000000"><code>#c7728a</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#f38ba8;color:#000000"><code>#f38ba8</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#f5a0b8;color:#000000"><code>#f5a0b8</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#88ba84;color:#000000"><code>#88ba84</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#a6e3a1;color:#000000"><code>#a6e3a1</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#b6e8b2;color:#000000"><code>#b6e8b2</code> · <code>light-green</code></td></tr>
@@ -44,10 +28,7 @@ Display mode: **dark**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#11111b;color:#ffffff"><code>#11111b</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#181825;color:#ffffff"><code>#181825</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#1e1e2e;color:#ffffff"><code>#1e1e2e</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#282839;color:#ffffff"><code>#282839</code> · <code>dark-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#313244;color:#ffffff"><code>#313244</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#45475a;color:#ffffff"><code>#45475a</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#585b70;color:#ffffff"><code>#585b70</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#cdd6f4;color:#000000"><code>#cdd6f4</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#bac2de;color:#000000"><code>#bac2de</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#a6adc8;color:#000000"><code>#a6adc8</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#9ca3bd;color:#000000"><code>#9ca3bd</code> · <code>light-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#9399b2;color:#000000"><code>#9399b2</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#7f849c;color:#000000"><code>#7f849c</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#6c7086;color:#ffffff"><code>#6c7086</code> · <code>light-6</code></td></tr>
@@ -56,10 +37,7 @@ Neutral scales:
 
 ### catppuccin-macchiato
 
-Display mode: **dark**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#c26f7b;color:#000000"><code>#c26f7b</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#ed8796;color:#000000"><code>#ed8796</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#f09da9;color:#000000"><code>#f09da9</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#88b37a;color:#000000"><code>#88b37a</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#a6da95;color:#000000"><code>#a6da95</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#b6e1a8;color:#000000"><code>#b6e1a8</code> · <code>light-green</code></td></tr>
@@ -72,10 +50,7 @@ Display mode: **dark**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#181926;color:#ffffff"><code>#181926</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#1e2030;color:#ffffff"><code>#1e2030</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#24273a;color:#ffffff"><code>#24273a</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#2d3044;color:#ffffff"><code>#2d3044</code> · <code>dark-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#363a4f;color:#ffffff"><code>#363a4f</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#494d64;color:#ffffff"><code>#494d64</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#5b6078;color:#ffffff"><code>#5b6078</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#cad3f5;color:#000000"><code>#cad3f5</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#b8c0e0;color:#000000"><code>#b8c0e0</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#a5adcb;color:#000000"><code>#a5adcb</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#9ca4c1;color:#000000"><code>#9ca4c1</code> · <code>light-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#939ab7;color:#000000"><code>#939ab7</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#8087a2;color:#000000"><code>#8087a2</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#6e738d;color:#ffffff"><code>#6e738d</code> · <code>light-6</code></td></tr>
@@ -84,10 +59,7 @@ Neutral scales:
 
 ### catppuccin-frappe
 
-Display mode: **dark**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#bd6b6c;color:#000000"><code>#bd6b6c</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#e78284;color:#000000"><code>#e78284</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#eb989a;color:#000000"><code>#eb989a</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#88ab70;color:#000000"><code>#88ab70</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#a6d189;color:#000000"><code>#a6d189</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#b6d99e;color:#000000"><code>#b6d99e</code> · <code>light-green</code></td></tr>
@@ -100,10 +72,7 @@ Display mode: **dark**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#232634;color:#ffffff"><code>#232634</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#292c3c;color:#ffffff"><code>#292c3c</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#303446;color:#ffffff"><code>#303446</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#383c50;color:#ffffff"><code>#383c50</code> · <code>dark-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#414559;color:#ffffff"><code>#414559</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#51576d;color:#ffffff"><code>#51576d</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#626880;color:#ffffff"><code>#626880</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#c6d0f5;color:#000000"><code>#c6d0f5</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#b5bfe2;color:#000000"><code>#b5bfe2</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#a5adce;color:#000000"><code>#a5adce</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#9ca4c4;color:#000000"><code>#9ca4c4</code> · <code>light-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#949cbb;color:#000000"><code>#949cbb</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#838ba7;color:#000000"><code>#838ba7</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#737994;color:#000000"><code>#737994</code> · <code>light-6</code></td></tr>
@@ -112,10 +81,7 @@ Neutral scales:
 
 ### catppuccin-latte
 
-Display mode: **light**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#ac0c2f;color:#ffffff"><code>#ac0c2f</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#d20f39;color:#ffffff"><code>#d20f39</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#da3a5d;color:#000000"><code>#da3a5d</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#348323;color:#ffffff"><code>#348323</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#40a02b;color:#000000"><code>#40a02b</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#62b151;color:#000000"><code>#62b151</code> · <code>light-green</code></td></tr>
@@ -128,10 +94,7 @@ Display mode: **light**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#4c4f69;color:#ffffff"><code>#4c4f69</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#5c5f77;color:#ffffff"><code>#5c5f77</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#6c6f85;color:#ffffff"><code>#6c6f85</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#74778c;color:#000000"><code>#74778c</code> · <code>dark-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#7c7f93;color:#000000"><code>#7c7f93</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#8c8fa1;color:#000000"><code>#8c8fa1</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#9ca0b0;color:#000000"><code>#9ca0b0</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#eff1f5;color:#000000"><code>#eff1f5</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#e6e9ef;color:#000000"><code>#e6e9ef</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#dce0e8;color:#000000"><code>#dce0e8</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#d4d8e1;color:#000000"><code>#d4d8e1</code> · <code>light-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#ccd0da;color:#000000"><code>#ccd0da</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#bcc0cc;color:#000000"><code>#bcc0cc</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#acb0be;color:#000000"><code>#acb0be</code> · <code>light-6</code></td></tr>
@@ -141,7 +104,5 @@ Neutral scales:
 <!-- generated-palette:end -->
 
 ## Sources
-
-[Palette source audit](../contributing/palette-audit.md).
 
 - [catppuccin-mocha source](https://raw.githubusercontent.com/catppuccin/palette/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd/palette.json); bundled license: `catppuccin-palette-license.txt`.

@@ -23,7 +23,7 @@ def generate():
         for name in COLORS:
             rules.append(f'[data-md-color-{kind}="{name}"] {{\n'
                          f'  --md-{kind}-fg-color: var(--color-{name});\n'
-                         f'  --md-{kind}-fg-color--transparent: color-mix(in srgb, var(--md-{kind}-fg-color) {15 if kind == "primary" else 10}%, transparent);\n')
+                         f'  --md-{kind}-fg-color--transparent: color-mix(in srgb, var(--md-{kind}-fg-color) 15%, transparent);\n')
             if kind == 'primary':
                 rules.append('  --md-primary-fg-color--light: var(--md-primary-fg-color);\n'
                              '  --md-primary-fg-color--dark: var(--md-primary-fg-color);\n'

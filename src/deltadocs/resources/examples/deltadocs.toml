@@ -1,6 +1,6 @@
 [project]
 name = "DeltaDocs"
-url = "https://gh.amiri.cc/deltadocs"
+url = "https://deltadocs.amiri.cc"
 author = "Ross Amiri"
 description = "One system, to document them all!"
 draft_docs = "/drafts/"

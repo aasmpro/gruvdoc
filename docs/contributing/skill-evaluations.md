@@ -1,4 +1,8 @@
-# Skill evaluation scenarios
+---
+icon: lucide/flask-conical
+---
+
+# Skill evaluations
 
 Automated resource/lifecycle/build tests check deterministic behavior. They do
 not measure whether instructions improve a model's work. No model benchmark
@@ -45,7 +49,7 @@ Use a common machine-readable record per run:
   "client": "record actual client and version",
   "fixture_commit": "record fixture commit",
   "skill_version": "1.0.0",
-  "package_version": "2.0.0",
+  "package_version": "<installed package version>",
   "completed": null,
   "strict_build_exit": null,
   "factual_errors": null,

@@ -10,7 +10,7 @@ hide:
 
 # One system,<br> to document them all!
 
-<p class="dd-intro">Turn your Markdown into a documentation site that feels like your project. 55 color schemes, expressive authoring, and an official Agent Skill to help your AI assistant build and maintain it.</p>
+<p class="dd-intro">A documentation system built for developers and AI agents. Create, customize, and maintain Markdown-powered documentation with 55 color schemes, rich authoring features, and a dedicated Agent Skill.</p>
 
 <div class="dd-actions" markdown>
 
@@ -22,11 +22,7 @@ hide:
 
 </section>
 
-<section class="dd-get-started" markdown>
-
-## Your next docs site starts here.
-
-Choose how you want to work. Ask your AI assistant to handle setup and authoring, or configure the site yourself in the terminal.
+<section class="dd-get-started" id="your-next-docs-site-starts-here" markdown>
 
 <section class="dd-start" markdown>
 
@@ -34,29 +30,38 @@ Choose how you want to work. Ask your AI assistant to handle setup and authoring
 
 ### Build with your AI assistant
 
-Open your project in Codex, Claude Code, Cursor, Gemini CLI, or OpenCode and start with the request shown here. Your assistant can install DeltaDocs, run non-interactive setup, and install the bundled skill for your agent.
+Install using [skills.sh](https://www.skills.sh/aasmpro/deltadocs)
 
-Once the skill is installed, reload your agent if needed and select **deltadocs**. Ask it to write guides from your code, tune your theme, review outdated pages, or fix strict-build errors.
-
-[Install the Agent Skill :lucide-arrow-up-right:](ai/installation.md) · [See example requests](ai/usage.md)
+Review the generated pages, configuration, and validation results before
+publishing. See [skill installation](https://deltadocs.amiri.cc/ai/installation/)
+for agent-specific options and [example requests](https://deltadocs.amiri.cc/ai/usage/)
+for writing, theming, and maintenance tasks.
 
 </div>
 
 <div class="dd-terminal dd-assistant" markdown>
 
-<div class="dd-terminal-title">AI assistant · example request</div>
+<div class="dd-terminal-title" markdown>
 
-```text
-Set up DeltaDocs for this project. Inspect the repository, install DeltaDocs with uv, and use non-interactive setup to install its official skill for my agent. Preserve existing docs and configuration.
+:lucide-circle:{ .dd-agent-icon aria-hidden="true" } Sauron Agent
+
+</div>
+
+```
+npx skills add aasmpro/deltadocs
 ```
 
-<p class="dd-terminal-note">Then select the deltadocs skill and keep going:</p>
+or simply prompt your agent:
+
+```text
+Set up DeltaDocs and its official Agent Skill for this project, preserving existing docs and configuration. check https://deltadocs.amiri.cc for instructions.
+```
+
+then use it:
 
 ```text
 Use deltadocs to write a getting-started guide from this project's source, add it to navigation, and run a strict build. Report the changes and checks.
 ```
-
-<p class="dd-terminal-note">Review the changes and validation results before publishing.</p>
 
 </div>
 
@@ -68,11 +73,15 @@ Use deltadocs to write a getting-started guide from this project's source, add i
 
 ### Take the terminal route
 
-Install [uv](https://docs.astral.sh/uv/), then run these three commands in your uv-managed project. The setup wizard walks you through your site, theme, fonts, optional Agent Skill, and publishing workflow.
+**Setup** follows 7 steps: project, repository, theme, palette, fonts, AI integration, and workflow configs. It detects existing DeltaDocs, Zensical or
+MkDocs configs and prefills their values.
 
-Edit your Markdown, preview it locally, and run `uv run deltadocs build --strict` before publishing. You can add the skill later without replacing your pages.
+Choose Basic for common settings plus your choices, or Full for explicit
+defaults and commented optional examples. Imported settings are preserved in
+both modes.
 
-[Build your first site :lucide-arrow-up-right:](get-started/index.md) · [Write your first page](guides/writing-pages.md)
+Read the [setup guide](https://deltadocs.amiri.cc/reference/setup/) for the full wizard, color-grid
+controls, and existing-config behavior.
 
 </div>
 
@@ -80,13 +89,59 @@ Edit your Markdown, preview it locally, and run `uv run deltadocs build --strict
 
 <div class="dd-terminal-title"><span aria-hidden="true">● ● ●</span> terminal</div>
 
+Install [DeltaDocs from PyPI](https://pypi.org/project/deltadocs/) in your project:
+
 ```sh
 uv add deltadocs
-uv run deltadocs setup
-uv run deltadocs serve
 ```
 
-<p class="dd-terminal-note">Write a page. Preview locally. Make it yours.</p>
+Configure a site interactively:
+
+```sh
+uv run deltadocs setup
+```
+
+Serve or build your docs:
+```sh
+uv run deltadocs serve
+uv run deltadocs build --strict
+```
+
+</div>
+
+</section>
+
+<section class="dd-start" markdown>
+
+<div class="dd-start-copy" markdown>
+
+### Export individual resources
+
+Config export writes `deltadocs.toml` and asks before replacing it. In a script,
+specify basic/full explicitly; an existing config is never replaced without an
+interactive confirmation. Theme export requires a new destination directory.
+Workflow export creates `.github/workflows/deltadocs.yml` and refuses to replace
+an existing file. Neither export creates documentation pages.
+
+The workflow builds with `deltadocs build --strict` and deploys to GitHub Pages.
+Commit `pyproject.toml` and `uv.lock`, and select **GitHub Actions** as the Pages
+source in repository settings.
+
+</div>
+
+<div class="dd-terminal" markdown>
+
+<div class="dd-terminal-title"><span aria-hidden="true">● ● ●</span> terminal</div>
+
+Export individual resources without running setup:
+
+```sh
+uv run deltadocs export config       # choose basic/full interactively
+uv run deltadocs export config basic
+uv run deltadocs export config full
+uv run deltadocs export theme overrides
+uv run deltadocs export workflow
+```
 
 </div>
 
@@ -96,13 +151,13 @@ uv run deltadocs serve
 
 <section class="dd-features" markdown>
 
-## From your first page to a published site. { #features }
+## Features { #features }
 
 <div class="dd-feature-grid" markdown>
 
 <div class="dd-feature dd-feature-ai" markdown>
 
-:lucide-file-code-2:{ .dd-feature-icon }
+:lucide-bot:{ .dd-feature-icon }
 
 ### An Agent Skill for your docs
 
@@ -110,7 +165,7 @@ Give your coding assistant DeltaDocs-specific guidance for setup, configuration,
 
 The skill ships with the Python package. Installing it works offline, stays local to your project, and protects modified managed files during updates.
 
-[AI integration :lucide-arrow-right:](ai/index.md) · [Skill capabilities](ai/capabilities.md)
+[Use the Agent Skill :lucide-arrow-right:](usage/agent-skill/index.md)
 
 </div>
 
@@ -118,7 +173,7 @@ The skill ships with the Python package. Installing it works offline, stays loca
 
 :lucide-palette:{ .dd-feature-icon }
 
-### 55 schemes. Both display modes.
+### Choose a color scheme
 
 Choose from 21 theme families, switch between light and dark, and tune primary and accent colors. Customize text, code, and diagram fonts, served locally with JetBrains Mono as the default.
 
@@ -134,7 +189,7 @@ Choose from 21 theme families, switch between light and dark, and tune primary a
 
 Search with highlighted matches, instant navigation, tabs, a table of contents, heading permalinks, back-to-top controls, and previous/next page links.
 
-[Navigation and search :lucide-arrow-right:](get-started/features.md#navigation-and-search)
+[Navigation and search :lucide-arrow-right:](usage/features.md#navigation-and-search)
 
 </div>
 
@@ -142,11 +197,11 @@ Search with highlighted matches, instant navigation, tabs, a table of contents, 
 
 :lucide-file-code-2:{ .dd-feature-icon }
 
-### Code worth reading
+### Format code examples
 
 Language-aware highlighting, line numbers, highlighted lines, copy buttons, annotations, and shareable line selections. Keep related examples together with content tabs.
 
-[Code examples :lucide-arrow-right:](components/code-blocks.md) · [Content tabs](components/content-tabs.md)
+[Code examples :lucide-arrow-right:](authoring/components/code-blocks.md) · [Content tabs](authoring/components/content-tabs.md)
 
 </div>
 
@@ -158,7 +213,7 @@ Language-aware highlighting, line numbers, highlighted lines, copy buttons, anno
 
 Explain a flow with Mermaid diagrams that follow your fonts and palette. Let readers sort table columns with a mouse or keyboard; wide diagrams scroll within the page.
 
-[Mermaid diagrams :lucide-arrow-right:](components/diagrams.md) · [Sortable tables](components/data-tables.md)
+[Mermaid diagrams :lucide-arrow-right:](authoring/components/diagrams.md) · [Sortable tables](authoring/components/data-tables.md)
 
 </div>
 
@@ -166,11 +221,11 @@ Explain a flow with Mermaid diagrams that follow your fonts and palette. Let rea
 
 :lucide-shapes:{ .dd-feature-icon }
 
-### Icons, callouts, and your identity
+### Add icons and callouts
 
 Choose from eight interface icon sets and use SVG icons and emoji in your pages. Give admonitions and collapsible blocks their own colors and icons, including custom types.
 
-[Icons and emoji :lucide-arrow-right:](components/icons-emojis.md) · [Admonitions](components/admonitions.md)
+[Icons and emoji :lucide-arrow-right:](authoring/components/icons-and-emojis.md) · [Admonitions](authoring/components/admonitions.md)
 
 </div>
 
@@ -182,7 +237,7 @@ Choose from eight interface icon sets and use SVG icons and emoji in your pages.
 
 Preview drafts locally and exclude them from production. Catch broken links and anchors with strict builds. Export a GitHub Actions workflow to check pull requests and deploy to GitHub Pages.
 
-[Drafts and validation :lucide-arrow-right:](guides/drafts.md) · [Publish your site](guides/publishing.md)
+[Drafts and validation :lucide-arrow-right:](authoring/preview-drafts.md) · [Publish your site](usage/publishing.md)
 
 </div>
 
@@ -192,7 +247,7 @@ Preview drafts locally and exclude them from production. Catch broken links and 
 
 <section class="dd-authoring" markdown>
 
-## More ways to explain an idea.
+## Write your pages
 
 Every authoring guide pairs rendered examples with the Markdown behind them.
 
@@ -202,10 +257,10 @@ Every authoring guide pairs rendered examples with the Markdown behind them.
 
 ### Structure your content
 
-- [Grids and linked cards](components/grids.md) for page collections.
-- [Buttons](components/buttons.md) for clear calls to action.
-- [Ordered, definition, and task lists](components/lists.md) for steps and checklists.
-- [Images, captions, and lazy loading](components/images.md) for visual explanations.
+- [Grids and linked cards](authoring/components/grids.md) for page collections.
+- [Buttons](authoring/components/buttons.md) for clear calls to action.
+- [Ordered, definition, and task lists](authoring/components/lists.md) for steps and checklists.
+- [Images, captions, and lazy loading](authoring/components/images.md) for visual explanations.
 
 </div>
 
@@ -213,10 +268,10 @@ Every authoring guide pairs rendered examples with the Markdown behind them.
 
 ### Add context and detail
 
-- [Abbreviations](components/abbreviations.md) for inline definitions.
-- [Footnotes](components/footnotes.md) for supporting references.
-- [Formatting](components/formatting.md) for highlights, edits, subscript, and superscript.
-- [Keyboard notation](components/code-blocks.md#adding-keyboard-keys) for shortcuts.
+- [Abbreviations](authoring/components/abbreviations.md) for inline definitions.
+- [Footnotes](authoring/components/footnotes.md) for supporting references.
+- [Formatting](authoring/components/formatting.md) for highlights, edits, subscript, and superscript.
+- [Keyboard notation](authoring/components/code-blocks.md#adding-keyboard-keys) for shortcuts.
 
 </div>
 
@@ -226,9 +281,9 @@ Every authoring guide pairs rendered examples with the Markdown behind them.
 
 Use file snippets, variables and macros, page metadata, element attributes, and Markdown inside HTML. Smart symbols and inline code highlighting are included too.
 
-[Markdown capabilities :lucide-arrow-right:](get-started/features.md#content-and-markdown)
+[Markdown capabilities :lucide-arrow-right:](usage/features.md#content-and-markdown)
 
-See [optional features](guides/writing-pages.md#optional-features) for math configuration and tags-index compatibility limits.
+See [optional features](authoring/index.md#optional-features) for math configuration and tags-index compatibility limits.
 
 </div>
 
@@ -238,7 +293,7 @@ See [optional features](guides/writing-pages.md#optional-features) for math conf
 
 <section class="dd-customize" markdown>
 
-## Your configuration. Your site.
+## Configure your site
 
 Start with shared defaults and override what you need in `deltadocs.toml`. The seven-step setup wizard offers Basic or Full configuration, palette and diagram color selection, font choices, optional Agent Skill installation, and workflow installation.
 
@@ -246,11 +301,11 @@ Start with shared defaults and override what you need in `deltadocs.toml`. The s
 
 <div markdown>
 
-### Make it yours
+### Customize the theme
 
-Customize [colors and content utilities](guides/customization/colors.md), [fonts](reference/fonts.md), [footer notes and social links](guides/customization/footer.md), your logo, and favicon. Add CSS, JavaScript, or individual template overrides while keeping the packaged theme up to date.
+Customize [colors and content utilities](themes/colors.md), [fonts](themes/fonts.md), [footer notes and social links](themes/footer.md), your logo, and favicon. Add CSS, JavaScript, or individual template overrides while keeping the packaged theme up to date.
 
-[Customization guide :lucide-arrow-right:](guides/customization/index.md)
+[Customization guide :lucide-arrow-right:](themes/customization.md)
 
 </div>
 
@@ -260,7 +315,7 @@ Customize [colors and content utilities](guides/customization/colors.md), [fonts
 
 Export Basic or Full config, a theme copy, or the GitHub Pages workflow independently. Configure navigation, build paths, locale, validation, extensions, and plugins in one place.
 
-[Commands and exports :lucide-arrow-right:](reference/cli.md) · [Configuration](reference/configuration.md)
+[Commands and exports :lucide-arrow-right:](usage/cli.md) · [Configuration](setup/configs.md)
 
 </div>
 
@@ -270,7 +325,7 @@ Export Basic or Full config, a theme copy, or the GitHub Pages workflow independ
 
 Serve fonts locally, minify HTML and scripts, and configure redirects. Generate LLM text output using your published site URL. Check the compatibility guide for bundled integrations and network requirements.
 
-[Integrations and compatibility :lucide-arrow-right:](reference/compatibility.md#bundled-integrations-and-outputs)
+[Integrations and compatibility :lucide-arrow-right:](usage/compatibility.md#bundled-integrations-and-outputs)
 
 </div>
 
@@ -284,17 +339,17 @@ Serve fonts locally, minify HTML and scripts, and configure redirects. Generate 
 
 ## Already have documentation?
 
-Keep your pages. Bring your settings. Setup detects existing DeltaDocs and supported MkDocs configurations; migration and resource exports give you more control.
+Setup preserves your pages and detects existing DeltaDocs and supported MkDocs configurations; migration and resource exports give you more control.
 
 </div>
 
-[Migrate your configuration :lucide-arrow-right:](guides/migration.md){ .md-button .md-button--outline }
+[Migrate your configuration :lucide-arrow-right:](setup/migration.md){ .md-button .md-button--outline }
 
 </section>
 
 <div class="dd-resource-links" markdown>
 
-[AI integration](ai/index.md) · [CLI commands](reference/cli.md) · [Customize your site](guides/customization/index.md) · [Drafts](guides/drafts.md) · [Strict builds](guides/validation.md) · [Export resources](reference/configuration.md)
+[AI integration](usage/agent-skill/index.md) · [CLI commands](usage/cli.md) · [Customize your site](themes/customization.md) · [Drafts](authoring/preview-drafts.md) · [Strict builds](usage/validation.md) · [Export resources](setup/configs.md)
 
 </div>
 

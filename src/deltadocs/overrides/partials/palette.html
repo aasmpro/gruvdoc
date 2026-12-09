@@ -17,7 +17,7 @@
   --md-{{ name }}-fg-color: {{ colors[name] }};
   --md-{{ name }}-fg-color--light: {{ colors[name] }};
   --md-{{ name }}-fg-color--dark: {{ colors[name] }};
-  --md-{{ name }}-fg-color--transparent: color-mix(in srgb, {{ colors[name] }} {{ "15" if name == "primary" else "10" }}%, {{ "var(--md-default-bg-color)" if deltadocs_theme.surface_mode == "opaque" else "transparent" }});
+  --md-{{ name }}-fg-color--transparent: color-mix(in srgb, var(--md-{{ name }}-fg-color) 15%, {{ "var(--md-default-bg-color)" if deltadocs_theme.surface_mode == "opaque" else "transparent" }});
   {% endif %}
   {% endfor %}
   {% if colors.background %}

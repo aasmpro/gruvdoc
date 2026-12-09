@@ -21,8 +21,8 @@ def cell(name, colors, generated=()):
             f'<code>{value}</code> · <code>{name}</code>{marker}</td>')
 
 
-def table(headers, rows, colors, generated=()):
-    result = ['<table>', '<thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead>', '<tbody>']
+def table(rows, colors, generated=()):
+    result = ['<table>', '<tbody>']
     for label, names in rows:
         result.append('<tr>' + (f'<th scope="row">{label}</th>' if label else '')
                       + ''.join(cell(name, colors, generated) if name else '<td>—</td>' for name in names) + '</tr>')
@@ -30,8 +30,7 @@ def table(headers, rows, colors, generated=()):
 
 
 def section(scheme, family):
-    result = [START, '## Complete palette', '',
-              'Colors before overrides; interpolated neutral levels are marked **generated**.', '']
+    result = [START, '']
     for identifier, entry in family.items():
         supported = entry['modes']
         modes = resolve(identifier)
@@ -41,19 +40,14 @@ def section(scheme, family):
         shared_hues = len(supported) > 1 and all(
             all(modes[mode]['variables'][name] == modes[first]['variables'][name] for name in hue_names)
             for mode in supported)
-        if shared_hues:
-            result += ['Native display modes: **' + ', '.join(supported) + '**.', '']
         for mode in ([first] if shared_hues else supported):
             colors = modes[mode]['variables']
             if not shared_hues:
                 if len(supported) > 1:
                     result += [f'#### {mode.capitalize()}', '']
-                else:
-                    result += [f'Display mode: **{mode}**.', '']
-            result += [table(('Color', 'Dark', 'Base', 'Light'),
+            result += [table(
                              [(h.title(), ('dark-' + h, h, 'light-' + h)) for h in (*HUES, 'gray')], colors), '']
-        result += ['Neutral scales:', '',
-                   table(('Scale', '0', '1', '2', '3', '4', '5', '6'),
+        result += [table(
                          [(mode.title(),
                            tuple(f'{mode}-{i}' for i in range(7))) for mode in ('dark', 'light')],
                          modes[first]['variables'], modes[first]['generated_neutrals']), '']
@@ -62,15 +56,16 @@ def section(scheme, family):
 
 
 def generate(scheme, family):
-    path = ROOT / f'{scheme}.md'
+    filename = {'material': 'material-theme'}.get(scheme, scheme)
+    path = ROOT / f'{filename}.md'
     text = path.read_text()
     generated = section(scheme, family)
     if START in text:
         before, remaining = text.split(START, 1)
         _, after = remaining.split(END, 1)
         return path, before + generated + after
-    if '## Complete palette' in text:
-        before, remaining = text.split('## Complete palette', 1)
+    if '## Palettes' in text:
+        before, remaining = text.split('## Palettes', 1)
         following = remaining.find('\n## ')
         after = remaining[following:] if following >= 0 else '\n'
         return path, before + generated + '\n' + after

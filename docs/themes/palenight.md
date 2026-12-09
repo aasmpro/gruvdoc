@@ -1,34 +1,18 @@
+---
+icon: lucide/swatch-book
+---
+
 # Palenight
-
-## Configuration
-
-```toml
-[theme]
-name = "deltadocs"
-
-[theme.palette]
-scheme = "palenight"
-```
-
-## Schemes
 
 | Scheme identifier | Native display modes |
 | --- | --- |
 | `palenight` | dark |
 
-See [theme configuration](index.md#configuration) for overrides and color names.
-
 <!-- generated-palette:start -->
-## Complete palette
-
-Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### palenight
 
-Display mode: **dark**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#c55d62;color:#000000"><code>#c55d62</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#f07178;color:#000000"><code>#f07178</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#f38b90;color:#000000"><code>#f38b90</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#a0be74;color:#000000"><code>#a0be74</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#c3e88d;color:#000000"><code>#c3e88d</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#ceeca2;color:#000000"><code>#ceeca2</code> · <code>light-green</code></td></tr>
@@ -41,10 +25,7 @@ Display mode: **dark**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#1b1e2b;color:#ffffff"><code>#1b1e2b</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#202331;color:#ffffff"><code>#202331</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#292d3e;color:#ffffff"><code>#292d3e</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#364367;color:#ffffff"><code>#364367</code> · <code>dark-3</code></td><td class="deltadocs-color-cell" style="background-color:#444267;color:#ffffff"><code>#444267</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#414863;color:#ffffff"><code>#414863</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#515772;color:#ffffff"><code>#515772</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#eeffff;color:#000000"><code>#eeffff</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#d6e3ee;color:#000000"><code>#d6e3ee</code> · <code>light-1</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#bec8de;color:#000000"><code>#bec8de</code> · <code>light-2</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#a6accd;color:#000000"><code>#a6accd</code> · <code>light-3</code></td><td class="deltadocs-color-cell" style="background-color:#949cc5;color:#000000"><code>#949cc5</code> · <code>light-4</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#838cbc;color:#000000"><code>#838cbc</code> · <code>light-5</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#717cb4;color:#000000"><code>#717cb4</code> · <code>light-6</code></td></tr>
@@ -54,7 +35,5 @@ Neutral scales:
 <!-- generated-palette:end -->
 
 ## Sources
-
-[Palette source audit](../contributing/palette-audit.md).
 
 - [palenight source](https://raw.githubusercontent.com/marko-cerovac/material.nvim/92f7366a9315cd386bc4fa4d716fde375dda210f/lua/material/colors/init.lua); bundled license: `marko-cerovac-license.txt`.

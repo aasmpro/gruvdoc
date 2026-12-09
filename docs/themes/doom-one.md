@@ -1,34 +1,20 @@
+---
+icon: lucide/swatch-book
+---
+
 # Doom One
-
-## Configuration
-
-```toml
-[theme]
-name = "deltadocs"
-
-[theme.palette]
-scheme = "doom-one"
-```
-
-## Schemes
 
 | Scheme identifier | Native display modes |
 | --- | --- |
 | `doom-one` | dark, light |
 
-See [theme configuration](index.md#configuration) for overrides and color names.
-
 <!-- generated-palette:start -->
-## Complete palette
-
-Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### doom-one
 
 #### Dark
 
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#d15958;color:#000000"><code>#d15958</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#ff6c6b;color:#000000"><code>#ff6c6b</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#ff8686;color:#000000"><code>#ff8686</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#7d9c53;color:#000000"><code>#7d9c53</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#98be65;color:#000000"><code>#98be65</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#abca81;color:#000000"><code>#abca81</code> · <code>light-green</code></td></tr>
@@ -44,7 +30,6 @@ Colors before overrides; interpolated neutral levels are marked **generated**.
 #### Light
 
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#bb473c;color:#ffffff"><code>#bb473c</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#e45649;color:#000000"><code>#e45649</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#e9746a;color:#000000"><code>#e9746a</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#428441;color:#000000"><code>#428441</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#50a14f;color:#000000"><code>#50a14f</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#70b26f;color:#000000"><code>#70b26f</code> · <code>light-green</code></td></tr>
@@ -57,10 +42,7 @@ Colors before overrides; interpolated neutral levels are marked **generated**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#1c1f24;color:#ffffff"><code>#1c1f24</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#1b2229;color:#ffffff"><code>#1b2229</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#202328;color:#ffffff"><code>#202328</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#23272e;color:#ffffff"><code>#23272e</code> · <code>dark-3</code></td><td class="deltadocs-color-cell" style="background-color:#282c34;color:#ffffff"><code>#282c34</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#383a42;color:#ffffff"><code>#383a42</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#9ca0a4;color:#000000"><code>#9ca0a4</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#fafafa;color:#000000"><code>#fafafa</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#e7e7e7;color:#000000"><code>#e7e7e7</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#dfdfdf;color:#000000"><code>#dfdfdf</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#c6c7c7;color:#000000"><code>#c6c7c7</code> · <code>light-3</code></td><td class="deltadocs-color-cell" style="background-color:#9ca0a4;color:#000000"><code>#9ca0a4</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#5b6268;color:#ffffff"><code>#5b6268</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#3f444a;color:#ffffff"><code>#3f444a</code> · <code>light-6</code></td></tr>
@@ -70,8 +52,6 @@ Neutral scales:
 <!-- generated-palette:end -->
 
 ## Sources
-
-[Palette source audit](../contributing/palette-audit.md).
 
 - [doom-one source](https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-theme.el); bundled license: `doomemacs-license.txt`.
 - [doom-one source](https://raw.githubusercontent.com/doomemacs/themes/0177f6cb960f347dc354f83780e8328a2c03f5a5/themes/doom-one-light-theme.el); bundled license: `doomemacs-license.txt`.

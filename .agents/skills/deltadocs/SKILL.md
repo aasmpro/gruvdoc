@@ -57,6 +57,21 @@ Read only the references needed for the task:
 Adapt the [document templates](assets/templates/index.md) and its sibling
 files when useful; replace all placeholders and remove irrelevant sections.
 
+## Writing style
+
+Write practical, task-led pages with a brief purpose, a usable example, and
+nearby explanations of the result. Prefer action headings, short paragraphs,
+and concrete commands or configuration over abstract descriptions. Link to
+maintained references for exhaustive details. Follow the project's README and
+established voice; adapt the structure to the page rather than filling a template.
+When writing or rewriting pages, read [Authoring](references/authoring.md) for
+the example-first flow and guidance on keeping technical detail readable.
+
+Before delivering generated or edited documentation, apply the self-contained
+[no-ai-slop review](references/best-practices.md#no-ai-slop-review). Preserve
+the project voice and exact technical identifiers while removing filler and
+formulaic prose. No separate editing skill installation is required.
+
 ## Operating rules
 
 Make targeted, maintainable changes that preserve project architecture and

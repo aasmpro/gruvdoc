@@ -1,34 +1,18 @@
+---
+icon: lucide/swatch-book
+---
+
 # SynthWave ’84
-
-## Configuration
-
-```toml
-[theme]
-name = "deltadocs"
-
-[theme.palette]
-scheme = "synthwave-84"
-```
-
-## Schemes
 
 | Scheme identifier | Native display modes |
 | --- | --- |
 | `synthwave-84` | dark |
 
-See [theme configuration](index.md#configuration) for overrides and color names.
-
 <!-- generated-palette:start -->
-## Complete palette
-
-Colors before overrides; interpolated neutral levels are marked **generated**.
 
 ### synthwave-84
 
-Display mode: **dark**.
-
 <table>
-<thead><tr><th>Color</th><th>Dark</th><th>Base</th><th>Light</th></tr></thead>
 <tbody>
 <tr><th scope="row">Red</th><td class="deltadocs-color-cell" style="background-color:#d03842;color:#ffffff"><code>#d03842</code> · <code>dark-red</code></td><td class="deltadocs-color-cell" style="background-color:#fe4450;color:#000000"><code>#fe4450</code> · <code>red</code></td><td class="deltadocs-color-cell" style="background-color:#fe6670;color:#000000"><code>#fe6670</code> · <code>light-red</code></td></tr>
 <tr><th scope="row">Green</th><td class="deltadocs-color-cell" style="background-color:#5dc697;color:#000000"><code>#5dc697</code> · <code>dark-green</code></td><td class="deltadocs-color-cell" style="background-color:#72f1b8;color:#000000"><code>#72f1b8</code> · <code>green</code></td><td class="deltadocs-color-cell" style="background-color:#8bf4c5;color:#000000"><code>#8bf4c5</code> · <code>light-green</code></td></tr>
@@ -41,10 +25,7 @@ Display mode: **dark**.
 </tbody>
 </table>
 
-Neutral scales:
-
 <table>
-<thead><tr><th>Scale</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#241b2f;color:#ffffff"><code>#241b2f</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#251f32;color:#ffffff"><code>#251f32</code> · <code>dark-1</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#262335;color:#ffffff"><code>#262335</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#282237;color:#ffffff"><code>#282237</code> · <code>dark-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#2a2139;color:#ffffff"><code>#2a2139</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#262334;color:#ffffff"><code>#262334</code> · <code>dark-5</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#232530;color:#ffffff"><code>#232530</code> · <code>dark-6</code></td></tr>
 <tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#ffffff;color:#000000"><code>#ffffff</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#eaecf4;color:#000000"><code>#eaecf4</code> · <code>light-1</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#d6d8e9;color:#000000"><code>#d6d8e9</code> · <code>light-2</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#c2c5de;color:#000000"><code>#c2c5de</code> · <code>light-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#adb2d3;color:#000000"><code>#adb2d3</code> · <code>light-4</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#989ec8;color:#000000"><code>#989ec8</code> · <code>light-5</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#848bbd;color:#000000"><code>#848bbd</code> · <code>light-6</code></td></tr>
@@ -54,7 +35,5 @@ Neutral scales:
 <!-- generated-palette:end -->
 
 ## Sources
-
-[Palette source audit](../contributing/palette-audit.md).
 
 - [synthwave-84 source](https://raw.githubusercontent.com/robb0wen/synthwave-vscode/ecfa2fe1279f7233663fa3f98a96e6756000567b/themes/synthwave-color-theme.json); bundled license: `robb0wen-license.txt`.

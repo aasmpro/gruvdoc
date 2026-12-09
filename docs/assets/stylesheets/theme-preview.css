@@ -68,3 +68,16 @@ body:has([data-theme-playground]) .deltadocs-preview-status { display: none; }
 
 
 .deltadocs-playground-multiselect { grid-column: 1 / -1; }
+
+.md-typeset .md-typeset__table:has(.deltadocs-color-cell) {
+  display: block;
+}
+.md-typeset table:not([class]):has(.deltadocs-color-cell) {
+  display: table;
+  width: 100%;
+}
+.md-typeset table:not([class]):has(.deltadocs-color-cell) th[scope="row"] {
+  width: 5rem;
+  min-width: 5rem;
+  white-space: nowrap;
+}

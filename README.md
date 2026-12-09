@@ -1,23 +1,39 @@
 # DeltaDocs
 
-DeltaDocs is a static site generator with JetBrains Mono, keyboard-sortable tables,
-and publishing workflows. Choose from 55 bundled color schemes across 21 families,
-including Gruvbox, Catppuccin, Tokyo Night, Dracula, and Nord.
+### One system, to document them all!
 
-## Preview this site
+A documentation system built for developers and AI agents. Create, customize, and maintain Markdown-powered documentation with 55 color schemes, rich authoring features, and a dedicated Agent Skill.
 
-Install [uv](https://docs.astral.sh/uv/), then run:
+Explore the [features](https://deltadocs.amiri.cc/get-started/features/) or the
+[documentations](https://deltadocs.amiri.cc/) for examples and guides.
 
-```sh
-uv sync --locked
-uv run deltadocs serve
-uv run deltadocs build --strict
+## Get started
+
+### Build with your AI assistant
+
+Install using [skills.sh](https://www.skills.sh/aasmpro/deltadocs)
+```
+npx skills add aasmpro/deltadocs
 ```
 
-The first uncached build downloads JetBrains Mono. DeltaDocs serves the resulting
-fonts from the generated site.
+or simply prompt your agent:
 
-## Use DeltaDocs in another project
+```text
+Set up DeltaDocs and its official Agent Skill for this project, preserving existing docs and configuration. check https://deltadocs.amiri.cc for instructions.
+```
+
+then use it:
+
+```text
+Use deltadocs to write a getting-started guide from this project's source, add it to navigation, and run a strict build. Report the changes and checks.
+```
+
+Review the generated pages, configuration, and validation results before
+publishing. See [skill installation](https://deltadocs.amiri.cc/ai/installation/)
+for agent-specific options and [example requests](https://deltadocs.amiri.cc/ai/usage/)
+for writing, theming, and maintenance tasks.
+
+### Take the terminal route
 
 Install [DeltaDocs from PyPI](https://pypi.org/project/deltadocs/) in your project:
 
@@ -29,24 +45,23 @@ Configure a site interactively:
 
 ```sh
 uv run deltadocs setup
+```
+
+**Setup** follows 7 steps: project, repository, theme, palette, fonts, AI integration, and workflow configs. It detects existing DeltaDocs, Zensical or
+MkDocs configs and prefills their values.
+
+Choose Basic for common settings plus your choices, or Full for explicit
+defaults and commented optional examples. Imported settings are preserved in
+both modes.
+
+Serve or build your docs:
+```sh
 uv run deltadocs serve
 uv run deltadocs build --strict
 ```
 
-Setup follows seven steps: project, repository, theme, palette (including diagram
-colors), fonts, optional AI integration, and workflow/save. It detects existing DeltaDocs or other supported
-MkDocs configs and prefills their values. Navigation and footer settings stay
-in the config. Workflow installation defaults to Yes; overwrites require
-confirmation.
-
-Choose Basic for common settings plus your choices, or Full for explicit
-defaults and commented optional examples. Imported settings are preserved in
-both modes. Use DeltaDocs build/serve to apply the customized layout and defaults.
-
-Read the [setup guide](docs/reference/setup.md) for the full wizard, color-grid
-controls, and existing-config behavior. The [configuration guide](docs/reference/configuration.md)
-covers sections, inheritance, exports, and migration. New project names default
-to DeltaDocs; text, code, and diagram fonts default to JetBrains Mono.
+Read the [setup guide](https://deltadocs.amiri.cc/reference/setup/) for the full wizard, color-grid
+controls, and existing-config behavior.
 
 Export individual resources without running setup:
 
@@ -66,62 +81,42 @@ an existing file. Neither export creates documentation pages.
 
 The workflow builds with `deltadocs build --strict` and deploys to GitHub Pages.
 Commit `pyproject.toml` and `uv.lock`, and select **GitHub Actions** as the Pages
-source in repository settings. The PyPI publishing workflow is not exported.
+source in repository settings.
 
-Theme styles, scripts, fonts, and templates are loaded from the installed
-package and update with package upgrades. `custom_dir` is only needed for your
-own template overrides. The optional theme export creates a separately maintained
-copy. Fonts are downloaded on the first uncached build and served locally.
-Custom font choices refer to Google Fonts family names.
-
-## Choose a color scheme
+## Customize it
+### Choose a color scheme
 
 Select a named palette directly in `deltadocs.toml`:
 
 ```toml
 [theme.palette]
-scheme = "catppuccin-mocha"
+scheme = "gruvbox"
 # Optional overrides:
 primary = "blue"
 accent = "light-purple"
 ```
 
-Catppuccin offers `catppuccin-mocha`, `catppuccin-macchiato`,
-`catppuccin-frappe`, and `catppuccin-latte`. Gruvbox is a single `gruvbox` scheme
-and remains the default. There is no separate palette `variant` setting.
-See [all schemes and palette tables](docs/themes/index.md) for exact identifiers.
+See [all schemes and palette tables](https://deltadocs.amiri.cc/themes/) for exact identifiers.
 
-Every scheme uses `dark-red`, `red`, `light-red` and the same pattern for other
-hues and gray. Neutral scales are `dark-0`–`dark-6` and `light-0`–`light-6`;
-`bg0`–`bg6` and `fg0`–`fg6` follow the display mode. Black and white are global
-colors. The light/dark toggle keeps the selected scheme and uses its own native
-dark and light neutrals. Only missing numbered levels are generated.
-
-## Choose an icon set
+### Choose an icon set
 
 Set the interface icon family in `deltadocs.toml`:
 
 ```toml
 [theme]
-icon_set = "remix"
+icon_set = "lucide"
 ```
 
 Supported sets are `lucide` (default), `material`, `fontawesome`, `octicons`,
-`tabler`, `hugeicons`, `phosphor`, and `remix`. Common interface icons are bundled,
-including 202 SVGs across the four added sets, so switching sets needs no icon
-downloads. Explicit per-icon settings still take priority.
+`tabler`, `hugeicons`, `phosphor`, and `remix`.
 
-Content uses explicit shortcodes such as `:tabler-star:`. Bundled icons work
-offline; additional icons from the four added sets download on first use and
-stay in `.cache/deltadocs/icon-theme/`. Preserve that cache for offline builds
-and CI. Generated pages include the SVGs and need no icon API access in readers'
-browsers. See [Icons and emoji](docs/components/icons-emojis.md) for all sets, examples,
+See [Icons and emoji](https://deltadocs.amiri.cc/components/icons-emojis/) for all sets, examples,
 overrides, and download troubleshooting.
 
-## Migrate an existing configuration
+## Migrate to DeltaDocs
 
 ```sh
-uv run deltadocs migrate existing.toml
+uv run deltadocs migrate zensical.toml # or mkdocs.yaml
 uv run deltadocs build --strict
 ```
 
@@ -134,7 +129,7 @@ silently enabling DeltaDocs features. Opt into shared DeltaDocs settings with
 
 All supported engine settings can pass through our loader. Full config export
 includes build paths, asset settings, locale, validation, and commented optional
-integration examples. See the [configuration reference](docs/reference/configuration.md) and [migration guide](docs/guides/migration.md)
+integration examples. See the [configuration reference](https://deltadocs.amiri.cc/reference/configuration/) and [migration guide](https://deltadocs.amiri.cc/guides/migration/)
 for the complete field mapping and compatibility details.
 
 
@@ -152,12 +147,9 @@ uv run deltadocs skill update
 Installation is project-local, works offline and needs no Node.js or AI service.
 Managed file hashes protect local edits. Codex, Claude Code, Cursor, Gemini CLI
 and OpenCode have verified discovery paths; model task performance is not implied.
-For automation, use `deltadocs setup --non-interactive --agents codex,claude-code`
+For automation, use `uv run deltadocs setup --non-interactive --agents codex,claude-code`
 or skip integration with `--no-skill`. Existing config and Markdown are preserved.
 
-The repository also supports optional skills CLI distribution via
-`npx skills add aasmpro/deltadocs --skill deltadocs` after publication. Local
-skills CLI discovery/installation is verified; the public listing must be checked
-separately. See [AI integration](docs/ai/index.md),
-[implementation and validation](docs/contributing/ai-integration-report.md), and
-[changelog](docs/reference/changelog.md).
+See [AI integration](https://deltadocs.amiri.cc/ai/),
+[implementation and validation](https://deltadocs.amiri.cc/contributing/ai-integration-report/), and
+[changelog](https://deltadocs.amiri.cc/reference/changelog/).

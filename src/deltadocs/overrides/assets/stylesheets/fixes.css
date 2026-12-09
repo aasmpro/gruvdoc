@@ -185,7 +185,8 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 }
 
 /* Buttons match active left navigation items. */
-.md-typeset .md-button {
+.md-typeset .md-button,
+.md-typeset .md-button--primary {
   --dd-button-color: var(--md-primary-fg-color);
   --dd-button-tint: var(--md-primary-fg-color--transparent);
   padding: 0.55rem 1.1rem;
@@ -196,7 +197,7 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
   font-size: 0.7rem;
   font-weight: 500;
   line-height: 1.3;
-  transition: color 0.25s, background-color 0.25s;
+  transition: color 0.25s;
 }
 
 .md-typeset .md-button :is(.twemoji, .emojione) {
@@ -220,6 +221,7 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 .md-typeset .md-button:is(:hover, :focus) {
   color: var(--dd-button-color);
   background-color: var(--dd-button-tint);
+  border-color: transparent;
   opacity: 1;
 }
 
@@ -228,15 +230,14 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
   --dd-button-tint: var(--md-accent-fg-color--transparent);
 }
 
-/* Filled buttons share the active content text color across interaction states. */
-.md-typeset .md-button:not(.md-button--outline),
-.md-typeset .md-button:not(.md-button--outline):is(:hover, :focus) {
+/* Buttons share the active content text color across interaction states. */
+.md-typeset .md-button,
+.md-typeset .md-button:is(:hover, :focus) {
   color: var(--md-typeset-color);
 }
 
 .md-typeset .md-button--outline,
 .md-typeset .md-button--outline:is(:hover, :focus) {
-  color: var(--dd-button-color);
   background-color: var(--md-default-bg-color);
   border-color: var(--dd-button-tint);
 }
@@ -276,7 +277,7 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 
 .md-typeset .md-code__button,
 .md-typeset .md-content__button {
-  color: var(--md-default-fg-color);
+  color: color-mix(in srgb, var(--md-default-fg-color) 70%, transparent);
 }
 
 .md-typeset .md-code__button:is(:hover, :focus-visible),
@@ -429,6 +430,7 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 }
 
 /* Repository cards share the navigation link hover and focus treatment. */
+.md-nav--primary .md-nav__source,
 .md-nav--primary .md-nav__source:is(:hover, :focus-within) {
   background-color: var(--md-primary-fg-color--transparent);
   border-color: transparent;
@@ -442,6 +444,19 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 /* Inactive sidebar links match the header menu's 70% text opacity. */
 .md-nav--primary .md-nav__link {
   color: color-mix(in srgb, var(--md-typeset-color) 70%, transparent);
+}
+
+/* Sidebar icons follow the link text in every interaction state. */
+.md-nav--primary .md-nav__link :is(.md-icon, .md-nav__icon, .twemoji, .emojione, .gemoji) {
+  color: inherit;
+}
+
+.md-nav--primary .md-nav__link:is(:hover, :focus) :is(.md-icon, .md-nav__icon, .twemoji, .emojione, .gemoji) {
+  color: var(--md-typeset-color);
+}
+
+.md-nav--primary .md-nav__link:is(:hover, :focus) svg {
+  opacity: 1;
 }
 
 /* Active, hovered and focused sidebar links use the content text color. */
@@ -742,4 +757,20 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 .md-typeset .deltadocs-color-cell code {
   color: inherit;
   background: transparent;
+}
+
+/* Accent surfaces use the same tint as links and search highlights. */
+.md-typeset .md-tag[href]:is(:hover, :focus) {
+  color: var(--md-accent-fg-color);
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset .md-tag-icon[href]:is(:hover, :focus)::before {
+  background-color: var(--md-accent-fg-color);
+}
+
+.md-tooltip--active + .md-annotation__index::after,
+:hover > .md-annotation__index::after {
+  color: var(--md-accent-fg-color);
+  background-color: var(--md-accent-fg-color--transparent);
 }

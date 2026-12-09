@@ -1,4 +1,8 @@
-# Themes
+---
+icon: lucide/palette
+---
+
+# Overview
 
 Choose a color scheme with `theme.palette.scheme`. Gruvbox is the default.
 
@@ -6,7 +10,7 @@ Choose a color scheme with `theme.palette.scheme`. Gruvbox is the default.
 
 ```toml
 [theme.palette]
-scheme = "catppuccin-mocha"
+scheme = "gruvbox"
 primary = "blue"
 accent = { dark = "light-purple", light = "purple" }
 diagram = ["blue", "green", "orange"]
@@ -18,7 +22,7 @@ All schemes use our color naming patterns: `dark-blue`, `blue`, `light-blue`,
 numbered neutral scales (`dark-0`–`dark-6`, `light-0`–`light-6`), and display-relative
 `bg0`–`bg6` and `fg0`–`fg6` names that follow the display mode.
 `black` (`#000000`) and `white` (`#ffffff`) are available with every scheme
-and omitted from the family tables. See [color settings](../guides/customization/colors.md)
+and omitted from the family tables. See [color settings](colors.md)
 for background, text, and transparency options.
 
 Use **Apply** beside a scheme below or on its family page to preview it across these
@@ -64,11 +68,11 @@ Try the [theme playground](playground.md) to preview colors, typography, and ico
 | [GitHub](github.md) | `github-dark` | dark |
 | [GitHub](github.md) | `github-light` | light |
 | [GitHub](github.md) | `github-dimmed` | dark |
-| [Material Theme](material.md) | `material` | dark |
-| [Material Theme](material.md) | `material-darker` | dark |
-| [Material Theme](material.md) | `material-palenight` | dark |
-| [Material Theme](material.md) | `material-lighter` | light |
-| [Material Theme](material.md) | `material-ocean` | dark |
+| [Material Theme](material-theme.md) | `material` | dark |
+| [Material Theme](material-theme.md) | `material-darker` | dark |
+| [Material Theme](material-theme.md) | `material-palenight` | dark |
+| [Material Theme](material-theme.md) | `material-lighter` | light |
+| [Material Theme](material-theme.md) | `material-ocean` | dark |
 | [Palenight](palenight.md) | `palenight` | dark |
 | [Horizon](horizon.md) | `horizon-dark` | dark |
 | [Horizon](horizon.md) | `horizon-light` | light |
@@ -96,7 +100,7 @@ stay exact; missing neutral levels are interpolated and marked **generated**
 in the palette tables.
 
 “Native display modes” lists the source theme’s UI styles. A dark-only source
-can still supply light neutral colors. See the [source audit](../contributing/palette-audit.md)
+can still supply light neutral colors. See the [source audit](../contributing/palette-sources.md)
 for mappings and generated levels.
 
 ## Palette arrays
@@ -128,5 +132,5 @@ Replace `scheme = "catppuccin"` plus `variant = "mocha"` with
 fields produce a config error rather than being ignored.
 
 Pinned source and license metadata ship under `resources/palettes`; builds do not
-download color data. See [customization](../guides/customization/index.md) and
-[color settings](../guides/customization/colors.md) for surface modes and overrides.
+download color data. See [customization](customization.md) and
+[color settings](colors.md) for surface modes and overrides.

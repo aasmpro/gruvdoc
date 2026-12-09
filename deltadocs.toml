@@ -1,14 +1,18 @@
 [project]
-draft_docs = "/drafts/"
+draft_docs = "/authoring/drafts/"
 use_directory_urls = true
 extra_css = [
     "assets/stylesheets/landing.css",
     "assets/stylesheets/theme-preview.css",
     "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;700&family=Fira+Code:wght@400;700&family=Source+Code+Pro:wght@400;700&display=swap",
 ]
-extra_javascript = ["assets/javascripts/theme-preview.js", "assets/javascripts/playground-icons.js", "assets/javascripts/playground.js"]
+extra_javascript = [
+    "assets/javascripts/theme-preview.js",
+    "assets/javascripts/playground-icons.js",
+    "assets/javascripts/playground.js",
+]
 name = "DeltaDocs"
-url = "https://gh.amiri.cc/deltadocs"
+url = "https://deltadocs.amiri.cc"
 author = "Ross Amiri"
 description = "One system, to document them all!"
 
@@ -23,36 +27,95 @@ features = [
     "instant",
     "top",
     "footer",
+    "sections",
 ]
 
 [[nav.items]]
 Home = "index.md"
 
 [[nav.items]]
+
+[[nav.items.Setup]]
 "Get started" = [
-    { "Build your first site" = "get-started/index.md" },
-    { Features = "get-started/features.md" },
+    { Installation = "setup/index.md" },
+    { "Setup wizard" = "setup/setup-wizard.md" },
+    { "Agent Skill" = "setup/agent-skill.md" },
+]
+
+[[nav.items.Setup]]
+Configuration = [
+    { Configs = "setup/configs.md" },
+    { Migration = "setup/migration.md" },
 ]
 
 [[nav.items]]
-Guides = [
-    { Overview = "guides/index.md" },
-    { "Writing pages" = "guides/writing-pages.md" },
-    { "Preview drafts" = "guides/drafts.md" },
-    { "Validate links" = "guides/validation.md" },
-    { Publishing = "guides/publishing.md" },
-    { Migration = "guides/migration.md" },
-    { Customization = [
-        { Overview = "guides/customization/index.md" },
-        { Colors = "guides/customization/colors.md" },
-        { Footer = "guides/customization/footer.md" },
-    ] },
+
+[[nav.items.Usage]]
+Usage = [
+    { Overview = "usage/index.md" },
+    { Features = "usage/features.md" },
+    { CLI = "usage/cli.md" },
+    { Validation = "usage/validation.md" },
+    { Publishing = "usage/publishing.md" },
+]
+
+[[nav.items.Usage]]
+Reference = [
+    { Compatibility = "usage/compatibility.md" },
+    { Troubleshooting = "usage/troubleshooting.md" },
+]
+
+[[nav.items.Usage]]
+"Agent Skill" = [
+    { Usage = "usage/agent-skill/index.md" },
+    { CLI = "usage/agent-skill/cli.md" },
+    { Updates = "usage/agent-skill/updates.md" },
+    { Troubleshooting = "usage/agent-skill/troubleshooting.md" },
 ]
 
 [[nav.items]]
-Themes = [
-    { "Included themes" = "themes/index.md" },
+
+[[nav.items.Authoring]]
+Writing = [
+    { "Writing pages" = "authoring/index.md" },
+    { "Preview drafts" = "authoring/preview-drafts.md" },
+]
+
+[[nav.items.Authoring]]
+Components = [
+    { Abbreviations = "authoring/components/abbreviations.md" },
+    { Admonitions = "authoring/components/admonitions.md" },
+    { Buttons = "authoring/components/buttons.md" },
+    { "Code blocks" = "authoring/components/code-blocks.md" },
+    { "Content tabs" = "authoring/components/content-tabs.md" },
+    { "Data tables" = "authoring/components/data-tables.md" },
+    { Diagrams = "authoring/components/diagrams.md" },
+    { Footnotes = "authoring/components/footnotes.md" },
+    { Formatting = "authoring/components/formatting.md" },
+    { Grids = "authoring/components/grids.md" },
+    { "Icons & emojis" = "authoring/components/icons-and-emojis.md" },
+    { Images = "authoring/components/images.md" },
+    { Lists = "authoring/components/lists.md" },
+]
+
+[[nav.items]]
+
+[[nav.items.Themes]]
+Explore = [
+    { Overview = "themes/index.md" },
     { Playground = "themes/playground.md" },
+]
+
+[[nav.items.Themes]]
+Configuration = [
+    { Customization = "themes/customization.md" },
+    { Colors = "themes/colors.md" },
+    { Fonts = "themes/fonts.md" },
+    { Footer = "themes/footer.md" },
+]
+
+[[nav.items.Themes]]
+Palettes = [
     { Gruvbox = "themes/gruvbox.md" },
     { Catppuccin = "themes/catppuccin.md" },
     { "Tokyo Night" = "themes/tokyo-night.md" },
@@ -67,7 +130,7 @@ Themes = [
     { Kanagawa = "themes/kanagawa.md" },
     { "Night Owl" = "themes/night-owl.md" },
     { GitHub = "themes/github.md" },
-    { "Material Theme" = "themes/material.md" },
+    { "Material Theme" = "themes/material-theme.md" },
     { "SynthWave ’84" = "themes/synthwave-84.md" },
     { Nightfox = "themes/nightfox.md" },
     { "Doom One" = "themes/doom-one.md" },
@@ -77,57 +140,21 @@ Themes = [
 ]
 
 [[nav.items]]
-Components = [
-    { Overview = "components/index.md" },
-    { Abbreviations = "components/abbreviations.md" },
-    { Admonitions = "components/admonitions.md" },
-    { Buttons = "components/buttons.md" },
-    { "Code blocks" = "components/code-blocks.md" },
-    { "Content tabs" = "components/content-tabs.md" },
-    { "Data tables" = "components/data-tables.md" },
-    { Diagrams = "components/diagrams.md" },
-    { Footnotes = "components/footnotes.md" },
-    { Formatting = "components/formatting.md" },
-    { Grids = "components/grids.md" },
-    { "Icons and emoji" = "components/icons-emojis.md" },
-    { Images = "components/images.md" },
-    { Lists = "components/lists.md" },
-]
 
-[[nav.items]]
-"AI integration" = [
-    { Overview = "ai/index.md" },
-    { Installation = "ai/installation.md" },
-    { "Supported agents" = "ai/agents.md" },
-    { Usage = "ai/usage.md" },
-    { Capabilities = "ai/capabilities.md" },
-    { "CLI reference" = "ai/cli.md" },
-    { "Updating and removal" = "ai/updating.md" },
-    { Troubleshooting = "ai/troubleshooting.md" },
-]
-
-[[nav.items]]
-Reference = [
-    { Overview = "reference/index.md" },
-    { "CLI commands" = "reference/cli.md" },
-    { Configuration = "reference/configuration.md" },
-    { "Setup wizard" = "reference/setup.md" },
-    { Fonts = "reference/fonts.md" },
-    { Compatibility = "reference/compatibility.md" },
-    { Troubleshooting = "reference/troubleshooting.md" },
-    { Changelog = "reference/changelog.md" },
-]
-
-[[nav.items]]
-Contributing = [
+[[nav.items.Contributing]]
+Development = [
     { Overview = "contributing/index.md" },
-    { "Development and releases" = "contributing/development.md" },
-    { "Adding themes" = "contributing/themes.md" },
-    { "Maintaining the skill" = "contributing/agent-skill.md" },
-    { "Coverage inventory" = "contributing/coverage.md" },
-    { "Palette source audit" = "contributing/palette-audit.md" },
+    { "Development and releases" = "contributing/development-and-releases.md" },
+    { "Adding themes" = "contributing/adding-themes.md" },
+    { "Maintaining skill" = "contributing/maintaining-skill.md" },
+    { Changelog = "contributing/changelog.md" },
+]
+
+[[nav.items.Contributing]]
+Audits = [
+    { "Coverage inventory" = "contributing/coverage-inventory.md" },
+    { "Palette sources" = "contributing/palette-sources.md" },
     { "Skill evaluations" = "contributing/skill-evaluations.md" },
-    { "AI integration report" = "contributing/ai-integration-report.md" },
 ]
 
 [theme]
@@ -144,18 +171,21 @@ features = [
 
 [theme.palette]
 scheme = "gruvbox"
-diagram = [
-    "dark-blue",
-    "blue",
-]
+primary = {dark = "blue", light = "dark-blue"}
+accent = {dark = "blue", light = "dark-blue"}
+background = {dark = "black", light = "light-0"}
+diagram = {dark = ["blue", "light-green", "aqua"], light = ["dark-blue", "dark-green", "dark-yellow"]}
 diagram_mode = "palette"
-primary = "dark-blue"
-accent = "blue"
 
 [theme.font]
 text = "JetBrains Mono"
 code = "JetBrains Mono"
 diagram = "JetBrains Mono"
+
+[theme.diagrams.border]
+size = "0"
+color = "foreground"
+radius = "0.2rem"
 
 [footer]
 social = [
@@ -164,103 +194,189 @@ social = [
 note = [
     { text = "DeltaDocs" },
     { text = "MIT", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE" },
-    { text = "Made with care"},
+    { text = "Made with care" },
 ]
 
 [validation]
 invalid_links = true
 invalid_link_anchors = true
 
-[theme.diagrams]
-border = { size = "0", color = "foreground", radius = "0.2rem" }
+[markdown_extensions.abbr]
 
-[markdown_extensions]
-abbr = {}
-admonition = {}
-attr_list = {}
-def_list = {}
-footnotes = {}
-md_in_html = {}
-"pymdownx.critic" = {}
-"pymdownx.details" = {}
-"pymdownx.emoji" = { emoji_index = "deltadocs.icons.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }
-"pymdownx.highlight" = { anchor_linenums = true, line_spans = "__span" }
-"pymdownx.inlinehilite" = {}
-"pymdownx.keys" = {}
-"pymdownx.mark" = {}
-"pymdownx.caret" = {}
-"pymdownx.smartsymbols" = {}
-"pymdownx.superfences" = { custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }] }
-"pymdownx.snippets" = {}
-"pymdownx.tabbed" = { alternate_style = true }
-"pymdownx.tilde" = {}
-"pymdownx.betterem" = { smart_enable = "all" }
-"pymdownx.tasklist" = { custom_checkbox = true }
-meta = {}
-toc = { permalink = "#" }
-"pymdownx.striphtml" = { strip_comments = true, strip_js_on_attributes = false }
+[markdown_extensions.admonition]
 
-[plugins]
-privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], links = false }
-search = {}
-macros = {}
+[markdown_extensions.attr_list]
 
-minify = { minify_html = true, minify_js = true }
+[markdown_extensions.def_list]
+
+[markdown_extensions.footnotes]
+
+[markdown_extensions.md_in_html]
+
+[markdown_extensions."pymdownx.critic"]
+
+[markdown_extensions."pymdownx.details"]
+
+[markdown_extensions."pymdownx.emoji"]
+emoji_index = "deltadocs.icons.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
+
+[markdown_extensions."pymdownx.highlight"]
+anchor_linenums = true
+line_spans = "__span"
+
+[markdown_extensions."pymdownx.inlinehilite"]
+
+[markdown_extensions."pymdownx.keys"]
+
+[markdown_extensions."pymdownx.mark"]
+
+[markdown_extensions."pymdownx.caret"]
+
+[markdown_extensions."pymdownx.smartsymbols"]
+
+[markdown_extensions."pymdownx.superfences"]
+custom_fences = [
+    { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[markdown_extensions."pymdownx.snippets"]
+
+[markdown_extensions."pymdownx.tabbed"]
+alternate_style = true
+
+[markdown_extensions."pymdownx.tilde"]
+
+[markdown_extensions."pymdownx.betterem"]
+smart_enable = "all"
+
+[markdown_extensions."pymdownx.tasklist"]
+custom_checkbox = true
+
+[markdown_extensions.meta]
+
+[markdown_extensions.toc]
+permalink = "#"
+
+[markdown_extensions."pymdownx.striphtml"]
+strip_comments = true
+strip_js_on_attributes = false
+
+[plugins.privacy]
+assets_include = [
+    "fonts.googleapis.com/*",
+    "fonts.gstatic.com/*",
+]
+links = false
+
+[plugins.search]
+
+[plugins.macros]
+
+[plugins.minify]
+minify_html = true
+minify_js = true
 
 [plugins.redirects.redirect_maps]
-"docs/features.md" = "get-started/features.md"
-"docs/setup.md" = "reference/setup.md"
-"docs/configuration.md" = "reference/configuration.md"
-"docs/fonts.md" = "reference/fonts.md"
-"docs/authoring.md" = "guides/writing-pages.md"
-"docs/colors.md" = "guides/customization/colors.md"
-"docs/utils.md" = "guides/customization/footer.md"
-"customization/index.md" = "guides/customization/index.md"
-"usage/index.md" = "reference/cli.md"
+"docs/features.md" = "usage/features.md"
+"docs/setup.md" = "setup/setup-wizard.md"
+"docs/configuration.md" = "setup/configs.md"
+"docs/fonts.md" = "themes/fonts.md"
+"docs/authoring.md" = "authoring/index.md"
+"docs/colors.md" = "themes/colors.md"
+"docs/utils.md" = "themes/footer.md"
+"customization/index.md" = "themes/customization.md"
 "playground.md" = "themes/playground.md"
-"changelog.md" = "reference/changelog.md"
-"demo/images.md" = "components/images.md"
-"demo/buttons.md" = "components/buttons.md"
-"demo/diagrams.md" = "components/diagrams.md"
-"demo/code-blocks.md" = "components/code-blocks.md"
-"demo/admonitions.md" = "components/admonitions.md"
-"demo/footnotes.md" = "components/footnotes.md"
-"demo/grids.md" = "components/grids.md"
-"demo/lists.md" = "components/lists.md"
-"demo/content-tabs.md" = "components/content-tabs.md"
-"demo/data-tables.md" = "components/data-tables.md"
-"demo/formatting.md" = "components/formatting.md"
-"demo/icons-emojis.md" = "components/icons-emojis.md"
-"demo/abbreviations.md" = "components/abbreviations.md"
-"reference/palette-audit.md" = "contributing/palette-audit.md"
+"changelog.md" = "contributing/changelog.md"
+"demo/images.md" = "authoring/components/images.md"
+"demo/buttons.md" = "authoring/components/buttons.md"
+"demo/diagrams.md" = "authoring/components/diagrams.md"
+"demo/code-blocks.md" = "authoring/components/code-blocks.md"
+"demo/admonitions.md" = "authoring/components/admonitions.md"
+"demo/footnotes.md" = "authoring/components/footnotes.md"
+"demo/grids.md" = "authoring/components/grids.md"
+"demo/lists.md" = "authoring/components/lists.md"
+"demo/content-tabs.md" = "authoring/components/content-tabs.md"
+"demo/data-tables.md" = "authoring/components/data-tables.md"
+"demo/formatting.md" = "authoring/components/formatting.md"
+"demo/icons-emojis.md" = "authoring/components/icons-and-emojis.md"
+"demo/abbreviations.md" = "authoring/components/abbreviations.md"
+"reference/palette-audit.md" = "contributing/palette-sources.md"
 "reference/skill-evaluations.md" = "contributing/skill-evaluations.md"
-"reference/coverage.md" = "contributing/coverage.md"
-"reference/ai-integration-report.md" = "contributing/ai-integration-report.md"
-"docs/styles.md" = "guides/customization/colors.md"
+"reference/coverage.md" = "contributing/coverage-inventory.md"
+"reference/ai-integration-report.md" = "contributing/maintaining-skill.md"
+"docs/styles.md" = "themes/colors.md"
+"contributing/ai-integration-report.md" = "contributing/maintaining-skill.md"
+"components/images.md" = "authoring/components/images.md"
+"components/buttons.md" = "authoring/components/buttons.md"
+"components/diagrams.md" = "authoring/components/diagrams.md"
+"components/code-blocks.md" = "authoring/components/code-blocks.md"
+"components/admonitions.md" = "authoring/components/admonitions.md"
+"components/footnotes.md" = "authoring/components/footnotes.md"
+"components/grids.md" = "authoring/components/grids.md"
+"components/lists.md" = "authoring/components/lists.md"
+"components/index.md" = "authoring/index.md"
+"components/content-tabs.md" = "authoring/components/content-tabs.md"
+"components/data-tables.md" = "authoring/components/data-tables.md"
+"components/formatting.md" = "authoring/components/formatting.md"
+"components/icons-emojis.md" = "authoring/components/icons-and-emojis.md"
+"components/abbreviations.md" = "authoring/components/abbreviations.md"
+"guides/drafts.md" = "authoring/preview-drafts.md"
+"guides/writing-pages.md" = "authoring/index.md"
+"guides/publishing.md" = "usage/publishing.md"
+"guides/validation.md" = "usage/validation.md"
+"guides/migration.md" = "setup/migration.md"
+"guides/index.md" = "usage/index.md"
+"ai/capabilities.md" = "usage/agent-skill/index.md"
+"ai/cli.md" = "usage/agent-skill/cli.md"
+"ai/troubleshooting.md" = "usage/agent-skill/troubleshooting.md"
+"ai/usage.md" = "usage/agent-skill/index.md"
+"ai/updating.md" = "usage/agent-skill/updates.md"
+"ai/index.md" = "usage/agent-skill/index.md"
+"ai/agents.md" = "setup/agent-skill.md"
+"ai/installation.md" = "setup/agent-skill.md"
+"reference/cli.md" = "usage/cli.md"
+"reference/changelog.md" = "contributing/changelog.md"
+"reference/troubleshooting.md" = "usage/troubleshooting.md"
+"reference/setup.md" = "setup/setup-wizard.md"
+"reference/fonts.md" = "themes/fonts.md"
+"reference/index.md" = "usage/index.md"
+"reference/configuration.md" = "setup/configs.md"
+"reference/compatibility.md" = "usage/compatibility.md"
+"get-started/index.md" = "setup/index.md"
+"get-started/features.md" = "usage/features.md"
+"guides/customization/footer.md" = "themes/footer.md"
+"guides/customization/colors.md" = "themes/colors.md"
+"guides/customization/index.md" = "themes/customization.md"
+"setup/wizard.md" = "setup/setup-wizard.md"
+"setup/configuration.md" = "setup/configs.md"
+"usage/agent-skill/updating.md" = "usage/agent-skill/updates.md"
+"authoring/drafts.md" = "authoring/preview-drafts.md"
+"authoring/components/icons-emojis.md" = "authoring/components/icons-and-emojis.md"
+"themes/material.md" = "themes/material-theme.md"
+"contributing/development.md" = "contributing/development-and-releases.md"
+"contributing/themes.md" = "contributing/adding-themes.md"
+"contributing/agent-skill.md" = "contributing/maintaining-skill.md"
+"contributing/coverage.md" = "contributing/coverage-inventory.md"
+"contributing/palette-audit.md" = "contributing/palette-sources.md"
 
-# Index published sections only; drafts stay available in local preview.
 [plugins.llmstxt.sections]
 Pages = [
     "index.md",
 ]
-"Get started" = [
-    "get-started/*.md",
+Setup = [
+    "setup/*.md",
 ]
-Guides = [
-    "guides/*.md",
-    "guides/customization/*.md",
+Usage = [
+    "usage/*.md",
+    "usage/agent-skill/*.md",
+]
+Authoring = [
+    "authoring/*.md",
+    "authoring/components/*.md",
 ]
 Themes = [
     "themes/*.md",
-]
-Components = [
-    "components/*.md",
-]
-"AI integration" = [
-    "ai/*.md",
-]
-Reference = [
-    "reference/*.md",
 ]
 Contributing = [
     "contributing/*.md",
