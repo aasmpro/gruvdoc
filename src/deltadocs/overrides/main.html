@@ -21,7 +21,8 @@
 
 {% block styles %}
   {{ super() }}
-  <script src="{{ 'assets/javascripts/color-mode.js' | url }}" data-default-mode="{{ config.extra.deltadocs.mode | default('auto', true) }}" data-switchable="{{ 'true' if config.extra.deltadocs.switchable | default(true) else 'false' }}"></script>
+  {% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}
+  <script src="{{ 'assets/javascripts/color-mode.js' | url }}" data-default-mode="{{ deltadocs_theme.mode | default('auto', true) }}" data-switchable="{{ 'true' if deltadocs_theme.switchable | default(true) else 'false' }}"></script>
   {% for stylesheet in ["primary", "scheme", "accent", "admonitions", "fixes", "styles", "color-mode"] %}
     <link rel="stylesheet" href="{{ ('assets/stylesheets/' ~ stylesheet ~ '.css') | url }}">
   {% endfor %}

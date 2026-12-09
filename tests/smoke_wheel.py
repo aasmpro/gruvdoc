@@ -10,6 +10,26 @@ import tomllib
 from deltadocs.config import normalize, serialize
 
 
+# Direct Zensical usage bypasses the DeltaDocs configuration adapter.
+with tempfile.TemporaryDirectory() as temporary:
+    directory = Path(temporary)
+    (directory / 'docs').mkdir()
+    (directory / 'docs/index.md').write_text('# Direct theme installation\n')
+    (directory / 'deltadocs.toml').write_text(
+        '[project]\nsite_name = "Direct theme"\n[project.theme]\nname = "deltadocs"\n'
+    )
+    result = subprocess.run(
+        [str(Path(sys.executable).parent / 'zensical'), 'build', '--strict', '--config-file', 'deltadocs.toml'],
+        cwd=directory, text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    html = (directory / 'site/index.html').read_text()
+    assert 'assets/stylesheets/styles.css' in html
+    assert 'assets/javascripts/tablesort.js' in html
+    assert 'data-default-mode="auto"' in html or 'data-default-mode=auto' in html
+    print('Installed-wheel direct Zensical theme build passed')
+
+
 def run(directory, *args):
     result = subprocess.run([sys.executable, '-c', 'from deltadocs import main; main()', *args], cwd=directory, text=True, capture_output=True)
     if result.returncode:
