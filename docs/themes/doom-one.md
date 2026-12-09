@@ -4,7 +4,7 @@ icon: lucide/swatch-book
 
 # Doom One
 
-| Scheme identifier | Native display modes |
+| Scheme | Good for |
 | --- | --- |
 | `doom-one` | dark, light |
 

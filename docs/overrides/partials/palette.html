@@ -1,4 +1,5 @@
 {% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}
+{% set preview_tints = (deltadocs_theme.palette_entries | first).tints | default({}, true) %}
 {% for entry in (deltadocs_theme.palette_entries | default([], true)) + preview_entries %}
 {% set modes = entry.modes %}
 {% if modes %}
@@ -6,46 +7,56 @@
 {% for mode in modes %}
 {% set colors = modes[mode] %}
 :root[data-deltadocs-color-mode="{{ mode }}"] [data-md-color-scheme="{{ entry.scheme }}"] {
+  {% for key, values in entry.tints | default(preview_tints if entry.identifier else {}, true) | items %}
+  --deltadocs-{{ key | replace("_", "-") }}: {{ values[mode] }}%;
+  {% endfor %}
   {% for name, value in colors.variables | default({}, true) | items %}
   --color-{{ name }}: {{ value }};
   {% endfor %}
-  {% for name in colors.named_colors %}
-  --deltadocs-color-{{ name }}: {{ colors.named_colors[name] }};
-  {% endfor %}
+  --deltadocs-page-color: {{ colors.background | default("var(--color-light-0)" if mode == "light" else "var(--color-dark-0)", true) }};
+  --deltadocs-text-color: {{ colors.text | default("var(--color-dark-3)" if mode == "light" else "var(--color-light-3)", true) }};
+  --md-default-bg-color: var(--deltadocs-page-color);
+  --md-default-fg-color: var(--deltadocs-text-color);
+  --deltadocs-text-accent-color: {{ colors.text_accent | default("var(--color-dark-4)" if mode == "light" else "var(--color-light-4)", true) }};
+  --md-default-fg-color--light: var(--deltadocs-text-accent-color);
+  --md-default-fg-color--lighter: var(--deltadocs-text-accent-color);
+  --md-footer-fg-color--light: var(--deltadocs-text-accent-color);
+  --md-footer-fg-color--lighter: var(--deltadocs-text-accent-color);
+
   {% for name in ["primary", "accent"] %}
   {% if colors[name] %}
-  --md-{{ name }}-fg-color: {{ colors[name] }};
-  --md-{{ name }}-fg-color--light: {{ colors[name] }};
-  --md-{{ name }}-fg-color--dark: {{ colors[name] }};
-  --md-{{ name }}-fg-color--transparent: color-mix(in srgb, var(--md-{{ name }}-fg-color) 15%, {{ "var(--md-default-bg-color)" if deltadocs_theme.surface_mode == "opaque" else "transparent" }});
+  --deltadocs-{{ name }}-color: {{ colors[name] }};
+  --md-{{ name }}-fg-color: color-mix(in srgb, var(--deltadocs-{{ name }}-color) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-{{ name }}-fg-color--light: var(--md-{{ name }}-fg-color);
+  --md-{{ name }}-fg-color--dark: var(--md-{{ name }}-fg-color);
+  --md-{{ name }}-fg-color--transparent: color-mix(in srgb, var(--deltadocs-{{ name }}-color) var(--deltadocs-colored-bg-tint, 15%), {{ "var(--md-default-bg-color)" if deltadocs_theme.surface_mode == "opaque" else "transparent" }});
   {% endif %}
   {% endfor %}
   {% if colors.background %}
-  --md-default-bg-color: {{ colors.background }};
-  --md-default-bg-color--light: color-mix(in srgb, {{ colors.background }} {{ "100" if deltadocs_theme.surface_mode == "opaque" else "50" }}%, transparent);
-  --md-default-bg-color--lighter: color-mix(in srgb, {{ colors.background }} 95%, var(--md-default-fg-color));
-  --md-default-bg-color--lightest: color-mix(in srgb, {{ colors.background }} 90%, var(--md-default-fg-color));
-  --md-code-bg-color: color-mix(in srgb, {{ colors.background }} 95%, var(--md-default-fg-color));
-  --md-admonition-bg-color: color-mix(in srgb, {{ colors.background }} 95%, transparent);
-  --md-footer-bg-color: {{ colors.background }};
-  --md-footer-bg-color--dark: {{ colors.background }};
+  --md-default-bg-color--light: color-mix(in srgb, {{ colors.background }} var(--deltadocs-colored-bg-tint, {{ "100" if deltadocs_theme.surface_mode == "opaque" else "50" }}%), transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, {{ colors.background }} var(--deltadocs-colored-bg-tint, 95%), var(--deltadocs-text-color));
+  --md-default-bg-color--lightest: color-mix(in srgb, {{ colors.background }} var(--deltadocs-colored-bg-tint, 90%), var(--deltadocs-text-color));
+  --md-code-bg-color: color-mix(in srgb, {{ colors.background }} var(--deltadocs-colored-bg-tint, 95%), var(--deltadocs-text-color));
+  --md-admonition-bg-color: color-mix(in srgb, {{ colors.background }} var(--deltadocs-colored-bg-tint, 95%), transparent);
+  --md-footer-bg-color: var(--md-default-bg-color);
+  --md-footer-bg-color--dark: var(--md-default-bg-color);
   {% endif %}
   {% if colors.text %}
-  --md-default-fg-color: {{ colors.text }};
-  --md-default-fg-color--light: color-mix(in srgb, {{ colors.text }} 85%, var(--md-default-bg-color));
-  --md-default-fg-color--lighter: color-mix(in srgb, {{ colors.text }} 70%, var(--md-default-bg-color));
-  --md-default-fg-color--lightest: color-mix(in srgb, {{ colors.text }} 20%, transparent);
-  --md-code-fg-color: {{ colors.text }};
-  --md-code-hl-name-color: {{ colors.text }};
-  --md-code-hl-generic-color: {{ colors.text }};
-  --md-code-hl-variable-color: {{ colors.text }};
-  --md-code-hl-punctuation-color: {{ colors.text }};
-  --md-primary-bg-color: {{ colors.text }};
-  --md-primary-bg-color--light: {{ colors.text }};
-  --md-footer-fg-color: {{ colors.text }};
+  --md-code-fg-color: var(--md-default-fg-color);
+  --md-code-hl-name-color: var(--md-default-fg-color);
+  --md-code-hl-generic-color: var(--md-default-fg-color);
+  --md-code-hl-variable-color: var(--md-default-fg-color);
+  --md-code-hl-punctuation-color: var(--md-default-fg-color);
+  --md-primary-bg-color: var(--md-default-fg-color);
+  --md-primary-bg-color--light: var(--md-default-fg-color);
+  --md-footer-fg-color: var(--md-default-fg-color);
   --md-footer-fg-color--light: var(--md-default-fg-color--light);
   --md-footer-fg-color--lighter: var(--md-default-fg-color--lighter);
   {% endif %}
+  {% set code = entry.code | default({}, true) %}
+  {% for token, value in code[mode] | default({}, true) | items %}
+  --md-code-{{ token }}-color: {{ value }};
+  {% endfor %}
 }
 {% endfor %}
 </style>

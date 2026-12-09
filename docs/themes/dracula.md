@@ -4,7 +4,7 @@ icon: lucide/swatch-book
 
 # Dracula
 
-| Scheme identifier | Native display modes |
+| Scheme | Good for |
 | --- | --- |
 | `dracula` | dark |
 
@@ -28,7 +28,7 @@ icon: lucide/swatch-book
 <table>
 <tbody>
 <tr><th scope="row">Dark</th><td class="deltadocs-color-cell" style="background-color:#191a21;color:#ffffff"><code>#191a21</code> · <code>dark-0</code></td><td class="deltadocs-color-cell" style="background-color:#21222c;color:#ffffff"><code>#21222c</code> · <code>dark-1</code></td><td class="deltadocs-color-cell" style="background-color:#282a36;color:#ffffff"><code>#282a36</code> · <code>dark-2</code></td><td class="deltadocs-color-cell" style="background-color:#343746;color:#ffffff"><code>#343746</code> · <code>dark-3</code></td><td class="deltadocs-color-cell" style="background-color:#424450;color:#ffffff"><code>#424450</code> · <code>dark-4</code></td><td class="deltadocs-color-cell" style="background-color:#44475a;color:#ffffff"><code>#44475a</code> · <code>dark-5</code></td><td class="deltadocs-color-cell" style="background-color:#6272a4;color:#ffffff"><code>#6272a4</code> · <code>dark-6</code></td></tr>
-<tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#ffffff;color:#000000"><code>#ffffff</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#fefefd;color:#000000"><code>#fefefd</code> · <code>light-1</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#fdfdfb;color:#000000"><code>#fdfdfb</code> · <code>light-2</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#fcfcf8;color:#000000"><code>#fcfcf8</code> · <code>light-3</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#fafaf6;color:#000000"><code>#fafaf6</code> · <code>light-4</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#f9f9f4;color:#000000"><code>#f9f9f4</code> · <code>light-5</code> <small>generated</small></td><td class="deltadocs-color-cell" style="background-color:#f8f8f2;color:#000000"><code>#f8f8f2</code> · <code>light-6</code></td></tr>
+<tr><th scope="row">Light</th><td class="deltadocs-color-cell" style="background-color:#ffffff;color:#000000"><code>#ffffff</code> · <code>light-0</code></td><td class="deltadocs-color-cell" style="background-color:#fefefd;color:#000000"><code>#fefefd</code> · <code>light-1</code></td><td class="deltadocs-color-cell" style="background-color:#fdfdfb;color:#000000"><code>#fdfdfb</code> · <code>light-2</code></td><td class="deltadocs-color-cell" style="background-color:#fcfcf8;color:#000000"><code>#fcfcf8</code> · <code>light-3</code></td><td class="deltadocs-color-cell" style="background-color:#fafaf6;color:#000000"><code>#fafaf6</code> · <code>light-4</code></td><td class="deltadocs-color-cell" style="background-color:#f9f9f4;color:#000000"><code>#f9f9f4</code> · <code>light-5</code></td><td class="deltadocs-color-cell" style="background-color:#f8f8f2;color:#000000"><code>#f8f8f2</code> · <code>light-6</code></td></tr>
 </tbody>
 </table>
 

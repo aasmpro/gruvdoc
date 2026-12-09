@@ -18,7 +18,7 @@ The two neutral scales stay unchanged when switching display mode.
 
 Each scale has seven levels. Native anchors keep their exact source RGB
 values. When a scale supplies fewer than seven distinct anchors, only the
-missing levels are interpolated and marked **generated** in its palette table.
+missing levels are interpolated.
 If a source has more than seven eligible neutrals, seven native anchors
 are selected across the range. Source-defined HSL and HSV expressions are
 evaluated to RGB; they are source colors, not invented replacement ramps.

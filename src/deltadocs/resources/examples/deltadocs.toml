@@ -28,18 +28,25 @@ features = [
     "content.code.copy",
     "search.highlight",
 ]
-mode = "translucent"
+mode = "auto"
+switchable = true
+surface_mode = "translucent"
 icon_set = "lucide"
 
 [theme.palette]
+# Tint percentages accept a number or both dark/light values (0–100).
+# Base text and page background colors remain unchanged.
+# colored_bg_tint = { dark = 20, light = 10 }
+# colored_fg_tint = { dark = 100, light = 100 }
+# Omitted diagram tint settings inherit their general setting.
+# diagram_colored_bg_tint = { dark = 25, light = 25 }
+# diagram_colored_fg_tint = { dark = 100, light = 80 }
 # Choose any named scheme; for example, "catppuccin-mocha" or "tokyo-night-storm".
-scheme = "gruvbox"
-primary = "dark-blue"
-accent = "dark-blue"
-diagram = [
-    "dark-blue",
-    "dark-green",
-]
+scheme = { dark = "gruvbox", light = "gruvbox" }
+# scheme = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
+primary = { dark = "dark-blue", light = "dark-blue" }
+accent = { dark = "dark-blue", light = "dark-blue" }
+diagram = { dark = ["dark-blue", "dark-green"], light = ["dark-blue", "dark-green"] }
 diagram_mode = "palette"
 
 [theme.font]
@@ -47,8 +54,12 @@ text = "JetBrains Mono"
 code = "JetBrains Mono"
 diagram = "JetBrains Mono"
 
-[theme.diagrams]
-border = { size = "0", color = "foreground", radius = "0.2rem" }
+[theme.style]
+# Omit color to follow active text, or set a palette name/hex color.
+# The string "foreground" is not accepted.
+border = { size = "0", radius = "0.2rem" }
+# Omitted diagram border fields inherit border; per-type overrides win.
+# diagram_border = { size = "1px" }
 
 [footer]
 social = [
@@ -96,3 +107,7 @@ privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], 
 search = {}
 macros = {}
 minify = { minify_html = true, minify_js = true }
+
+# Code colors: add to [theme.palette] (or each palette entry).
+# code = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
+# Omit code or use "inherit" to follow the site palette.

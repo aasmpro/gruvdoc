@@ -1,21 +1,23 @@
 {% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}
 {% set palette_names = deltadocs_theme.palette_names | default([], true) %}
-{% macro color_value(color) -%}
+{% macro color_value(color, foreground=false) -%}
+  {%- if foreground -%}color-mix(in srgb, {% endif -%}
   {%- if color in ["primary", "accent"] -%}
-    var(--md-{{ color }}-fg-color)
+    var(--deltadocs-{{ color }}-color)
   {%- elif color in palette_names -%}
     var(--color-{{ color }})
   {%- else -%}
     {{ color }}
   {%- endif -%}
+{%- if foreground %} var(--deltadocs-colored-fg-tint, 100%), transparent){% endif -%}
 {%- endmacro %}
 {% if config.theme.admonitions %}
 <style>
 {% if config.theme.admonitions.color %}
   .md-typeset .admonition[class],
   .md-typeset details[class] {
-    border-color: {{ color_value(config.theme.admonitions.color) }} !important;
-    background-color: color-mix(in srgb, {{ color_value(config.theme.admonitions.color) }} 10%, transparent) !important;
+    border-color: {{ color_value(config.theme.admonitions.color, true) }} !important;
+    background-color: color-mix(in srgb, {{ color_value(config.theme.admonitions.color) }} var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
   }
   .md-typeset .admonition[class] > .admonition-title,
   .md-typeset details[class] > summary {
@@ -23,11 +25,12 @@
   }
   .md-typeset .admonition[class] > .admonition-title::before,
   .md-typeset details[class] > summary::before {
-    background-color: {{ color_value(config.theme.admonitions.color) }} !important;
+    color: inherit !important;
+    background-color: currentColor !important;
   }
   .md-typeset details[class] > summary::after {
-    color: {{ color_value(config.theme.admonitions.color) }} !important;
-    background-color: {{ color_value(config.theme.admonitions.color) }} !important;
+    color: inherit !important;
+    background-color: currentColor !important;
   }
 {% endif %}
 {% for name in config.theme.admonitions %}
@@ -36,8 +39,8 @@
   {% if options.color %}
   .md-typeset .admonition.{{ name }},
   .md-typeset details.{{ name }} {
-    border-color: {{ color_value(options.color) }} !important;
-    background-color: color-mix(in srgb, {{ color_value(options.color) }} 10%, transparent) !important;
+    border-color: {{ color_value(options.color, true) }} !important;
+    background-color: color-mix(in srgb, {{ color_value(options.color) }} var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
   }
   .md-typeset .admonition.{{ name }} > .admonition-title,
   .md-typeset details.{{ name }} > summary {
@@ -45,11 +48,12 @@
   }
   .md-typeset .admonition.{{ name }} > .admonition-title::before,
   .md-typeset details.{{ name }} > summary::before {
-    background-color: {{ color_value(options.color) }} !important;
+    color: inherit !important;
+    background-color: currentColor !important;
   }
   .md-typeset details.{{ name }} > summary::after {
-    color: {{ color_value(options.color) }} !important;
-    background-color: {{ color_value(options.color) }} !important;
+    color: inherit !important;
+    background-color: currentColor !important;
   }
   {% endif %}
   {% if options.icon %}

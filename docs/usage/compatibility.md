@@ -6,7 +6,7 @@ icon: lucide/blocks
 
 DeltaDocs requires Python 3.11 or newer and pins its core engine, [Zensical](https://zensical.org/), to version 0.1.5. The diagram adapter loads Mermaid 12.4.1. Upstream documentation may describe settings unavailable in these versions.
 
-Use the [configuration reference](../setup/configs.md) for section mappings and inheritance, and the [CLI reference](cli.md) for commands and flags.
+Use the [configuration reference](../setup/configs.md) for accepted settings and inheritance, and the [CLI reference](cli.md) for commands and flags.
 
 ## Bundled integrations and outputs
 
@@ -27,6 +27,9 @@ Plugin and extension values can pass through the loader. That does not guarantee
 
 
 ## Configuration imports
+
+See [configuration compatibility](../setup/compatibility.md) for native-to-DeltaDocs
+setting mappings and accepted older layouts.
 
 Setup recognizes `zensical.toml` after `deltadocs.toml` and before MkDocs YAML files. This is a compatibility filename; normal DeltaDocs projects use `deltadocs.toml`.
 

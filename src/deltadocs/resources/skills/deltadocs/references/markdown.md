@@ -41,6 +41,17 @@ rendered behavior because extension configuration can be forwarded without execu
     Use the command line.
 ```
 
+## Component appearance
+
+`theme.style.border` controls site borders; diagram_border inherits per field.
+Tabs have joined label/content borders with no content top border. Code blocks
+inside tabs (including filenames/gutters) have no border or radius and stay
+flush; non-code content has side spacing. Data tables have an outer border,
+single internal separators, and rounded outer cell corners. Their sorting
+controls remain keyboard-accessible. Code line-number tables are excluded.
+Admonition color selects the background hue, while icons and collapse arrows
+match title text. Selection keeps the original text color.
+
 ## Code annotations
 
 With the shipped theme, `.annotate` and `.select` enable per-block controls.

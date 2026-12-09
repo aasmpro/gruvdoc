@@ -19,8 +19,8 @@ diagram = ["blue", "green", "orange"]
 Set `theme.name = "deltadocs"` when using these palettes. Overrides are optional
 and accept color names or hex values; omit them to use scheme defaults.
 All schemes use our color naming patterns: `dark-blue`, `blue`, `light-blue`,
-numbered neutral scales (`dark-0`–`dark-6`, `light-0`–`light-6`), and display-relative
-`bg0`–`bg6` and `fg0`–`fg6` names that follow the display mode.
+numbered neutral scales (`dark-0`–`dark-6`, `light-0`–`light-6`).
+Use dark/light configuration pairs to select colors per display mode.
 `black` (`#000000`) and `white` (`#ffffff`) are available with every scheme
 and omitted from the family tables. See [color settings](colors.md)
 for background, text, and transparency options.
@@ -34,7 +34,7 @@ Try the [theme playground](playground.md) to preview colors, typography, and ico
 
 ## Available schemes
 
-| Family | Scheme identifier | Native display modes |
+| Family | Scheme | Good for |
 | --- | --- | --- |
 | [Gruvbox](gruvbox.md) | `gruvbox` | dark, light |
 | [Catppuccin](catppuccin.md) | `catppuccin-mocha` | dark |
@@ -94,19 +94,40 @@ Try the [theme playground](playground.md) to preview colors, typography, and ico
 
 ## Display modes
 
-The light/dark control changes the display mode while keeping the selected
-scheme. Each scheme provides both dark and light neutral scales. Source colors
+Use a dark/light table to choose a scheme for each display mode:
+
+```toml
+[theme.palette]
+scheme = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
+```
+
+Both keys are required. The header light/dark control applies the corresponding
+scheme. A single name such as `scheme = "gruvbox"` uses the same scheme in both
+modes. `theme.surface_mode` controls opaque or translucent surfaces separately.
+
+Set `mode = "auto"` under `[theme]` to follow the system display preference (the default),
+or choose `"dark"` or `"light"` for the initial display mode. The header toggle
+saves the visitor’s choice, which takes precedence over this default.
+Set `switchable = false` under `[theme]` to hide the button and ignore saved
+choices. With `mode = "auto"`, the site still follows system preference changes.
+See [display mode settings](colors.md#display-modes) for complete examples.
+
+Diagrams refresh in place when the mode or palette changes. The page stays
+loaded and keeps its scroll position; the existing diagram remains visible
+until its replacement is ready.
+
+Each scheme provides both dark and light neutral scales. Source colors
 stay exact; missing neutral levels are interpolated and marked **generated**
 in the palette tables.
 
-“Native display modes” lists the source theme’s UI styles. A dark-only source
+“Good for” lists the source theme’s UI styles. A dark-only source
 can still supply light neutral colors. See the [source audit](../contributing/palette-sources.md)
 for mappings and generated levels.
 
 ## Palette arrays
 
-Each entry selects its own scheme. Media queries and native toggle settings
-are preserved:
+Each entry selects its own scheme, using a single name or the dark/light table
+shown above. Media queries and native toggle settings are preserved:
 
 ```toml
 [[theme.palette]]
@@ -121,8 +142,8 @@ toggle = { icon = "material/weather-night", name = "Switch to Mocha" }
 ```
 
 The native palette selector chooses the scheme; the DeltaDocs light/dark control
-chooses its display mode. Pages containing Mermaid diagrams reload when either
-setting changes so diagram colors are regenerated.
+chooses its display mode. Mermaid diagrams refresh in place when either setting
+changes, keeping the page and scroll position intact.
 
 ## Updating existing configs
 

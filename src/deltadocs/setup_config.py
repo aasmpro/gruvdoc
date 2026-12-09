@@ -2,11 +2,10 @@
 import os
 from pathlib import Path
 import tomllib
-from importlib.resources import files
 
 import yaml
 
-from .config import defaults, generate, merge, normalize, serialize
+from .config import commented_options, defaults, generate, merge, normalize, serialize
 from .converter import convert_data
 
 CONFIG_NAMES = ("deltadocs.toml", "zensical.toml", "mkdocs.yml", "mkdocs.yaml")
@@ -115,7 +114,7 @@ def setup_content(mode, existing, answers):
     if existing["project"].get("defaults", True) is False:
         content = serialize(settings)
         if mode == "full":
-            content += files("deltadocs").joinpath("resources/options.toml").read_text()
+            content = commented_options(content)
         return content
     if mode == "full":
         return generate(mode, settings)

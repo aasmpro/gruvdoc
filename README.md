@@ -96,7 +96,39 @@ primary = "blue"
 accent = "light-purple"
 ```
 
+To select a scheme for each display mode, replace the `scheme` value with:
+
+```toml
+scheme = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
+```
+
+Both keys are required. The header toggle switches modes and refreshes diagram
+colors in place without reloading the page.
 See [all schemes and palette tables](https://deltadocs.amiri.cc/themes/) for exact identifiers.
+
+### Set tints and borders
+
+Configure appearance in `deltadocs.toml`:
+
+```toml
+[theme.palette]
+colored_bg_tint = { dark = 20, light = 10 }
+colored_fg_tint = 100
+# Optional diagram overrides:
+diagram_colored_bg_tint = 25
+diagram_colored_fg_tint = 80
+
+[theme.style]
+border = { size = "1px", radius = "0.3rem" }
+diagram_border = { size = "2px" }
+```
+
+Base text and page colors keep their palette values. Diagram tints inherit
+when omitted; diagram border fields inherit the site border. Omit border
+`color` to follow active text, or set a palette name or hex value. See
+[tint settings](docs/themes/colors.md#background-and-foreground-tints) and
+[site borders](docs/themes/customization.md#set-site-borders) for defaults,
+validation, and component behavior.
 
 ### Choose an icon set
 

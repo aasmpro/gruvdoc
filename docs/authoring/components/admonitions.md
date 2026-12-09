@@ -17,11 +17,15 @@ warning = { color = "#fabd2f" }
 idea = { color = "light-purple", icon = "lucide/lightbulb" }
 ```
 
-Each key is an admonition type. `color` sets the border, icon, and a 10% tinted
-background. Use a palette color name such as `dark-blue` or `light-aqua`, or a CSS color
+Each key is an admonition type. `color` chooses the background hue. Its
+strength comes from `theme.palette.colored_bg_tint`, or 10% when omitted. Use a palette color name such as `dark-blue` or `light-aqua`, or a CSS color
 such as `#8ec07c` or `rgb(142, 192, 124)`. The selected scheme supplies the values for `dark-blue`, `blue`, and `light-blue`.
-`icon` uses a bundled icon path,
-such as `lucide/lightbulb` or `material/lightbulb`.
+`icon` chooses a bundled shape, such as `lucide/lightbulb` or `material/lightbulb`.
+Icons and collapse arrows inherit the title text color rather than the
+background hue. Border size, color, and radius come from
+[`theme.style.border`](../../themes/customization.md#set-site-borders); an
+omitted border color follows active text. These rules also apply to custom
+and collapsible admonitions.
 
 To give all admonitions one color, set `color` directly under the table:
 
@@ -41,7 +45,6 @@ Shared and per-type colors accept the same values:
 | Value | Meaning |
 | --- | --- |
 | `dark-blue`, `blue`, `light-blue` | A specific shade; `dark-`, plain, and `light-` work for each color family above. |
-| `bg0`–`bg6`, `fg0`–`fg6` | Follow the active display mode. |
 | `dark-0`–`dark-6`, `light-0`–`light-6` | Numbered neutral scales from the selected scheme. |
 | `black`, `white` | Global colors available with every scheme. |
 | `primary`, `accent` | Follow the site's configured primary or accent color. |

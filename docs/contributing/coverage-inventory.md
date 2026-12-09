@@ -24,7 +24,9 @@ This inventory tracks the packaged defaults. Linked guides explain configuration
 | `nav.features` | [Guide](../setup/configs.md) |
 | `theme.name` | [Guide](../setup/configs.md) |
 | `theme.features` | [Guide](../setup/configs.md) |
-| `theme.mode` | [Guide](../setup/configs.md) |
+| `theme.mode` | [Guide](../themes/colors.md#display-modes) |
+| `theme.switchable` | [Guide](../themes/colors.md#display-modes) |
+| `theme.surface_mode` | [Guide](../setup/configs.md) |
 | `theme.language` | [Guide](../setup/configs.md) |
 | `theme.direction` | [Guide](../setup/configs.md) |
 | `theme.logo` | [Guide](../setup/configs.md) |

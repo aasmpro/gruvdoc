@@ -8,7 +8,7 @@ from functools import lru_cache
 from importlib.resources import files
 import json
 
-from .palette import ABSOLUTE, HUES, RELATIVE, SOURCE_URL, resolve_name
+from .palette import ABSOLUTE, HUES, SOURCE_URL
 
 
 @lru_cache(maxsize=1)
@@ -110,7 +110,6 @@ def resolve(scheme='gruvbox'):
             background = values[f'{mode}-0']
             text = values['light-3' if mode == 'dark' else 'dark-3']
             adapted = False
-            values.update({name: values[resolve_name(name, mode)] for name in RELATIVE})
         else:
             base, adapted = _base(scheme, mode, neutrals)
             background = base['bg0']
@@ -121,10 +120,6 @@ def resolve(scheme='gruvbox'):
                 values[hue] = color
                 values['dark-' + hue] = mix(values[hue], '#000000', .18)
                 values['light-' + hue] = mix(values[hue], '#ffffff', .18)
-            opposite = 'light' if mode == 'dark' else 'dark'
-            for i in range(7):
-                values[f'bg{i}'] = background if i == 0 else neutrals[f'{mode}-{i}']
-                values[f'fg{i}'] = text if i == 0 else neutrals[f'{opposite}-{i}']
         defaults = {key: family[key] for key in ('primary', 'accent')}
         if scheme != 'gruvbox':
             # Keep source palette colors intact. Contrast adjustments belong to

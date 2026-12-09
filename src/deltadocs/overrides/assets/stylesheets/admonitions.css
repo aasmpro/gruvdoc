@@ -4,8 +4,8 @@
 .admonition.note,
 .md-typeset details.seealso,
 .admonition.seealso {
-  border-color: var(--color-dark-blue) !important;
-  background-color: color-mix(in srgb, var(--color-dark-blue) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.note > summary,
 .md-typeset .note > .admonition-title,
@@ -19,7 +19,8 @@
 .md-typeset details.seealso > summary::after,
 .md-typeset details.seealso > summary::before,
 .md-typeset .seealso > .admonition-title::before {
-  background-color: var(--color-dark-blue) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* abstract, summary, tldr */
@@ -29,8 +30,8 @@
 .admonition.summary,
 .md-typeset details.tldr,
 .admonition.tldr {
-  border-color: var(--color-light-blue) !important;
-  background-color: color-mix(in srgb, var(--color-light-blue) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-light-blue) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-light-blue) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.abstract > summary,
 .md-typeset .abstract > .admonition-title,
@@ -49,7 +50,8 @@
 .md-typeset details.tldr > summary::after,
 .md-typeset details.tldr > summary::before,
 .md-typeset .tldr > .admonition-title::before {
-  background-color: var(--color-light-blue) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* info, todo */
@@ -57,8 +59,8 @@
 .admonition.info,
 .md-typeset details.todo,
 .admonition.todo {
-  border-color: var(--color-blue) !important;
-  background-color: color-mix(in srgb, var(--color-blue) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-blue) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-blue) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.info > summary,
 .md-typeset .info > .admonition-title,
@@ -72,7 +74,8 @@
 .md-typeset details.todo > summary::after,
 .md-typeset details.todo > summary::before,
 .md-typeset .todo > .admonition-title::before {
-  background-color: var(--color-blue) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* tip, hint, important */
@@ -82,8 +85,8 @@
 .admonition.hint,
 .md-typeset details.important,
 .admonition.important {
-  border-color: var(--color-light-aqua) !important;
-  background-color: color-mix(in srgb, var(--color-light-aqua) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-light-aqua) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-light-aqua) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.tip > summary,
 .md-typeset .tip > .admonition-title,
@@ -102,7 +105,8 @@
 .md-typeset details.important > summary::after,
 .md-typeset details.important > summary::before,
 .md-typeset .important > .admonition-title::before {
-  background-color: var(--color-light-aqua) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* success, check, done */
@@ -112,8 +116,8 @@
 .admonition.check,
 .md-typeset details.done,
 .admonition.done {
-  border-color: var(--color-dark-aqua) !important;
-  background-color: color-mix(in srgb, var(--color-dark-aqua) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-dark-aqua) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-dark-aqua) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.success > summary,
 .md-typeset .success > .admonition-title,
@@ -132,7 +136,8 @@
 .md-typeset details.done > summary::after,
 .md-typeset details.done > summary::before,
 .md-typeset .done > .admonition-title::before {
-  background-color: var(--color-dark-aqua) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* question, help, faq */
@@ -142,8 +147,8 @@
 .admonition.help,
 .md-typeset details.faq,
 .admonition.faq {
-  border-color: var(--color-green) !important;
-  background-color: color-mix(in srgb, var(--color-green) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-green) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-green) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.question > summary,
 .md-typeset .question > .admonition-title,
@@ -162,7 +167,8 @@
 .md-typeset details.faq > summary::after,
 .md-typeset details.faq > summary::before,
 .md-typeset .faq > .admonition-title::before {
-  background-color: var(--color-green) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* warning, caution, attention */
@@ -172,8 +178,8 @@
 .admonition.caution,
 .md-typeset details.attention,
 .admonition.attention {
-  border-color: var(--color-light-yellow) !important;
-  background-color: color-mix(in srgb, var(--color-light-yellow) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-light-yellow) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-light-yellow) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.warning > summary,
 .md-typeset .warning > .admonition-title,
@@ -192,7 +198,8 @@
 .md-typeset details.attention > summary::after,
 .md-typeset details.attention > summary::before,
 .md-typeset .attention > .admonition-title::before {
-  background-color: var(--color-light-yellow) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* failure, fail, missing */
@@ -202,8 +209,8 @@
 .admonition.fail,
 .md-typeset details.missing,
 .admonition.missing {
-  border-color: var(--color-light-red) !important;
-  background-color: color-mix(in srgb, var(--color-light-red) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-light-red) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-light-red) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.failure > summary,
 .md-typeset .failure > .admonition-title,
@@ -222,7 +229,8 @@
 .md-typeset details.missing > summary::after,
 .md-typeset details.missing > summary::before,
 .md-typeset .missing > .admonition-title::before {
-  background-color: var(--color-light-red) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* danger, error */
@@ -230,8 +238,8 @@
 .admonition.danger,
 .md-typeset details.error,
 .admonition.error {
-  border-color: var(--color-dark-red) !important;
-  background-color: color-mix(in srgb, var(--color-dark-red) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-dark-red) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-dark-red) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.danger > summary,
 .md-typeset .danger > .admonition-title,
@@ -245,14 +253,15 @@
 .md-typeset details.error > summary::after,
 .md-typeset details.error > summary::before,
 .md-typeset .error > .admonition-title::before {
-  background-color: var(--color-dark-red) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* bug */
 .md-typeset details.bug,
 .admonition.bug {
-  border-color: var(--color-orange) !important;
-  background-color: color-mix(in srgb, var(--color-orange) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-orange) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-orange) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.bug > summary,
 .md-typeset .bug > .admonition-title {
@@ -261,14 +270,15 @@
 .md-typeset details.bug > summary::after,
 .md-typeset details.bug > summary::before,
 .md-typeset .bug > .admonition-title::before {
-  background-color: var(--color-orange) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* example */
 .md-typeset details.example,
 .admonition.example {
-  border-color: var(--color-dark-purple) !important;
-  background-color: color-mix(in srgb, var(--color-dark-purple) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-dark-purple) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-dark-purple) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.example > summary,
 .md-typeset .example > .admonition-title {
@@ -277,7 +287,8 @@
 .md-typeset details.example > summary::after,
 .md-typeset details.example > summary::before,
 .md-typeset .example > .admonition-title::before {
-  background-color: var(--color-dark-purple) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
 }
 
 /* quote, cite */
@@ -285,8 +296,8 @@
 .admonition.quote,
 .md-typeset details.cite,
 .admonition.cite {
-  border-color: var(--color-dark-6) !important;
-  background-color: color-mix(in srgb, var(--color-dark-6) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-dark-6) var(--deltadocs-colored-fg-tint, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--color-dark-6) var(--deltadocs-colored-bg-tint, 10%), transparent) !important;
 }
 .md-typeset details.quote > summary,
 .md-typeset .quote > .admonition-title,
@@ -300,5 +311,14 @@
 .md-typeset details.cite > summary::after,
 .md-typeset details.cite > summary::before,
 .md-typeset .cite > .admonition-title::before {
-  background-color: var(--color-dark-6) !important;
+  color: inherit !important;
+  background-color: currentColor !important;
+}
+
+/* Icon masks follow the title text, including custom admonition types. */
+.md-typeset .admonition[class] > .admonition-title::before,
+.md-typeset details[class] > summary::before,
+.md-typeset details[class] > summary::after {
+  color: inherit !important;
+  background-color: currentColor !important;
 }

@@ -24,6 +24,11 @@ def generate():
         }}}
         resolve_palette(config)
         entry = config["project"]["extra"]["deltadocs"]["palette_entries"][0]
+        code_config = {"project": {"theme": {
+            "name": "deltadocs", "palette": {"scheme": identifier, "code": identifier},
+        }}}
+        resolve_palette(code_config)
+        entry["syntax"] = code_config["project"]["extra"]["deltadocs"]["palette_entries"][0]["code"]
         entry.update(identifier=identifier, scheme=f"deltadocs-preview-{identifier}")
         entries.append(entry)
     main_template = (ROOT / "src/deltadocs/overrides/main.html").read_text()
@@ -44,6 +49,12 @@ def generate():
         '  <script src="{{ \'assets/javascripts/playground-runtime.js\' | url }}"></script>\n'
         '  <script src="{{ \'assets/javascripts/mermaid-theme.js\' | url }}"></script>',
     )
+    main_template = main_template.replace(
+        '<script id="deltadocs-theme-previews"',
+        '<script id="deltadocs-playground-defaults" type="application/json">'
+        '{{ {"font": config.theme.font, "icons": config.theme.icon, "theme": config.extra.deltadocs} | tojson }}</script>\n'
+        '<script id="deltadocs-theme-previews"',
+    )
     available = engine_icons()
     icon_sets = {}
     for index, name in enumerate(ICON_SETS):
@@ -60,6 +71,14 @@ def generate():
     palette_template = (ROOT / "src/deltadocs/overrides/partials/palette.html").read_text().replace(
         'deltadocs_theme.palette_entries | default([], true)',
         '(deltadocs_theme.palette_entries | default([], true)) + preview_entries',
+    )
+    palette_template = palette_template.replace(
+        '{% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}',
+        '{% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}\n'
+        '{% set preview_tints = (deltadocs_theme.palette_entries | first).tints | default({}, true) %}',
+    ).replace(
+        'entry.tints | default({}, true)',
+        'entry.tints | default(preview_tints if entry.identifier else {}, true)',
     )
     return {
         ROOT / "docs/assets/javascripts/playground-icons.js": icon_data,

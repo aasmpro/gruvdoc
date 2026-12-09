@@ -3,6 +3,15 @@
   const schemes = new Map(entries.map(entry => [entry.identifier, entry.scheme]));
   const key = "deltadocs-theme-preview";
   const original = document.body.getAttribute("data-md-color-scheme");
+  const defaults = JSON.parse(document.getElementById("deltadocs-playground-defaults")?.textContent ?? "{}");
+  const siteEntries = defaults.theme?.palette_entries ?? [];
+  function defaultColor(role) {
+    const mode = document.documentElement.dataset.deltadocsColorMode ?? "dark";
+    const entry = selected ? entries.find(entry => entry.identifier === selected) : siteEntries.find(entry => entry.scheme === original);
+    const fallback = role === "background" ? (mode === "light" ? "light-0" : "dark-0") : role === "text" ? (mode === "light" ? "dark-3" : "light-3") : "dark-green";
+    const value = entry?.modes?.[mode]?.[role] ?? fallback;
+    return value.replace(/^var\(--color-(.+)\)$/, "$1");
+  }
   const colorNames = ["red", "green", "yellow", "blue", "purple", "aqua", "orange", "gray"]
     .flatMap(name => [`dark-${name}`, name, `light-${name}`]);
   const surfaceColors = [...colorNames,
@@ -10,7 +19,7 @@
     ...["bg", "fg"].flatMap(scale => Array.from({ length: 7 }, (_, i) => `${scale}${i}`)),
     "black", "white"];
   const roles = { primary: "Primary", accent: "Accent", background: "Background", text: "Text" };
-  const choices = role => ["background", "text"].includes(role) ? surfaceColors : colorNames;
+  const choices = () => surfaceColors;
   const colorKey = `${key}-colors`;
   let colors = {};
   try { colors = JSON.parse(localStorage.getItem(colorKey) ?? "{}"); } catch { /* Storage is optional. */ }
@@ -38,29 +47,34 @@
   function apply() {
     document.body.setAttribute("data-md-color-scheme", schemes.get(selected) ?? original);
     for (const role of ["primary", "accent"]) {
-      const color = selected && colorNames.includes(colors[role]) ? `var(--color-${colors[role]})` : null;
-      override(`--md-${role}-fg-color`, color);
-      for (const shade of ["light", "dark"]) override(`--md-${role}-fg-color--${shade}`, color);
+      const color = selected && surfaceColors.includes(colors[role]) ? `var(--color-${colors[role]})` : selected && /^#[\da-f]{3,8}$/i.test(colors[role] ?? "") ? colors[role] : null;
+      override(`--deltadocs-${role}-color`, color);
+      const foreground = color ? `color-mix(in srgb, ${color} var(--deltadocs-colored-fg-tint, 100%), transparent)` : null;
+      override(`--md-${role}-fg-color`, foreground);
+      for (const shade of ["light", "dark"]) override(`--md-${role}-fg-color--${shade}`, foreground);
       if (role === "accent") {
-        override("--md-accent-bg-color", color);
-        override("--md-accent-bg-color--light", color ? `color-mix(in srgb, ${color} 15%, transparent)` : null);
+        override("--md-accent-bg-color", color ? `color-mix(in srgb, ${color} var(--deltadocs-colored-bg-tint, 100%), transparent)` : null);
+        override("--md-accent-bg-color--light", color ? `color-mix(in srgb, ${color} var(--deltadocs-colored-bg-tint, 15%), transparent)` : null);
       }
     }
     const background = selected && surfaceColors.includes(colors.background) ? `var(--color-${colors.background})` : null;
     const text = selected && surfaceColors.includes(colors.text) ? `var(--color-${colors.text})` : null;
+    override("--deltadocs-page-color", background);
     override("--md-default-bg-color", background);
-    override("--md-default-bg-color--light", background ? `color-mix(in srgb, ${background} 50%, transparent)` : null);
+    override("--md-default-bg-color--light", background ? `color-mix(in srgb, ${background} var(--deltadocs-colored-bg-tint, 50%), transparent)` : null);
     for (const [shade, amount] of [["lighter", 95], ["lightest", 90]]) {
-      override(`--md-default-bg-color--${shade}`, background ? `color-mix(in srgb, ${background} ${amount}%, var(--md-default-fg-color))` : null);
+      override(`--md-default-bg-color--${shade}`, background ? `color-mix(in srgb, ${background} var(--deltadocs-colored-bg-tint, ${amount}%), var(--deltadocs-text-color))` : null);
     }
     for (const name of ["--md-code-bg-color", "--md-admonition-bg-color", "--md-footer-bg-color", "--md-footer-bg-color--dark"]) {
-      override(name, background ? (name.includes("footer") ? background : `color-mix(in srgb, ${background} 95%, var(--md-default-fg-color))`) : null);
+      override(name, background ? (name.includes("footer") ? `color-mix(in srgb, ${background} var(--deltadocs-colored-bg-tint, 100%), transparent)` : `color-mix(in srgb, ${background} var(--deltadocs-colored-bg-tint, 95%), var(--deltadocs-text-color))`) : null);
     }
-    override("--md-default-fg-color", text);
+    override("--deltadocs-text-color", text);
+    const foregroundText = text;
+    override("--md-default-fg-color", foregroundText);
     for (const [shade, amount] of [["light", 85], ["lighter", 70], ["lightest", 20]]) {
-      override(`--md-default-fg-color--${shade}`, text ? `color-mix(in srgb, ${text} ${amount}%, var(--md-default-bg-color))` : null);
+      override(`--md-default-fg-color--${shade}`, text ? `color-mix(in srgb, ${text} ${amount}%, var(--deltadocs-page-color))` : null);
     }
-    for (const name of ["--md-code-fg-color", "--md-code-hl-name-color", "--md-code-hl-generic-color", "--md-code-hl-variable-color", "--md-code-hl-punctuation-color", "--md-primary-bg-color", "--md-primary-bg-color--light", "--md-footer-fg-color"]) override(name, text);
+    for (const name of ["--md-code-fg-color", "--md-code-hl-name-color", "--md-code-hl-generic-color", "--md-code-hl-variable-color", "--md-code-hl-punctuation-color", "--md-primary-bg-color", "--md-primary-bg-color--light", "--md-footer-fg-color"]) override(name, foregroundText);
     override("--md-footer-fg-color--light", text ? "var(--md-default-fg-color--light)" : null);
     override("--md-footer-fg-color--lighter", text ? "var(--md-default-fg-color--lighter)" : null);
   }
@@ -79,9 +93,9 @@
       label.dataset.previewColorControl = "";
       label.append(`${title} `);
       const select = document.createElement("select");
+      select.className = "md-button";
       select.setAttribute("aria-label", title);
       select.dataset.previewColor = role;
-      select.add(new Option("Theme default", ""));
       choices(role).forEach(name => select.add(new Option(name, name)));
       label.append(select);
       container.append(label);
@@ -100,9 +114,9 @@
       const label = document.createElement("label");
       label.append("Scheme ");
       const select = document.createElement("select");
+      select.className = "md-button";
       select.dataset.playgroundScheme = "";
       select.setAttribute("aria-label", "Scheme");
-      select.add(new Option("Site default", ""));
       entries.forEach(entry => select.add(new Option(entry.identifier, entry.identifier)));
       label.append(select);
       panel.append(label);
@@ -114,14 +128,17 @@
       reset.textContent = "Reset to site default";
       panel.append(reset);
     }
-    panel.querySelector("[data-playground-scheme]").value = selected ?? "";
+    panel.querySelector("[data-playground-scheme]").value = selected ?? original;
     panel.querySelectorAll("[data-preview-color]").forEach(select => {
       const role = select.dataset.previewColor;
-      select.value = choices(role).includes(colors[role]) ? colors[role] : "";
+      const value = colors[role] || defaultColor(role);
+      if (![...select.options].some(option => option.value === value)) select.add(new Option(value, value));
+      select.value = value;
     });
   }
   function refresh() {
     apply();
+    document.dispatchEvent(new Event("deltadocs-preview-change"));
     playground();
     document.querySelectorAll(".md-typeset table tbody tr").forEach(row => {
       const identifier = [...row.querySelectorAll("td code")]
@@ -197,10 +214,27 @@
     saveSelection();
     refresh();
   });
-  // Restore before the color-mode observer starts, including diagram reloads.
+  // Restore the saved preview before diagrams are rendered.
+  window.deltadocsThemePreview = {
+    get values() { return { scheme: selected, ...colors }; },
+    get currentValues() {
+      return {
+        scheme: selected ?? original,
+        ...Object.fromEntries(Object.keys(roles).map(role => [role, colors[role] || defaultColor(role)])),
+      };
+    },
+    reset() {
+      selected = null;
+      colors = {};
+      saveSelection();
+      saveColors();
+      refresh();
+    },
+  };
   apply();
   function initialize() {
     refresh();
+    new MutationObserver(playground).observe(document.documentElement, { attributes: true, attributeFilter: ["data-deltadocs-color-mode"] });
     if (typeof document$ !== "undefined") document$.subscribe(refresh);
   }
   if (document.readyState === "loading") {

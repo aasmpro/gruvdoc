@@ -128,7 +128,9 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
         print(f"\nStep {number}/7 · {title} [{section}]")
 
     step(1, "Project", "project")
+    print("Choices stay in memory until you review and confirm the final write.")
     mode = mode_prompt()
+    print("Project name appears in the site title. Site URL is the published HTTP/HTTPS address; leave it blank if unknown.")
     name = ask(q.text("Project name", default=str(current.get("site_name", "DeltaDocs")), validate=lambda value: bool(value.strip()) or "Enter a project name"))
     def valid_url(value):
         try:
@@ -137,20 +139,30 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
         except ValueError:
             return "Enter an absolute HTTP/HTTPS URL"
     url = ask(q.text("Site URL (optional)", default=str(current.get("site_url") or ""), validate=valid_url))
+    print("Author and description provide optional site metadata; leave them blank to omit them.")
     author = ask(q.text("Author (optional)", default=str(current.get("site_author") or "")))
     description = ask(q.text("Description (optional)", default=str(current.get("site_description") or "")))
     step(2, "Repository", "repo")
+    print("Repository name labels the source link; Repository URL sets its destination. Leave the URL blank to omit the link.")
+    print("Repository position places that link in the header or footer.")
     repo = dict(current.get("repo", {}))
     repo["name"] = ask(q.text("Repository name (optional)", default=str(repo.get("name", ""))))
     repo["url"] = ask(q.text("Repository URL (optional)", default=str(repo.get("url", "")), validate=valid_url))
     repo["position"] = ask(q.select("Repository position", choices=["header", "footer"], default=repo.get("position", "header")))
     step(3, "Theme", "theme")
-    surface_mode = ask(q.select("Theme mode", choices=["translucent", "opaque"], default=theme.get("mode", "translucent")))
+    print("Display mode: auto follows the visitor’s system preference; dark or light sets the initial appearance.")
+    display_mode = ask(q.select("Default display mode", choices=["auto", "dark", "light"], default=theme.get("mode", "auto")))
+    print("Display mode switching adds a control so visitors can change between dark and light.")
+    switchable = ask(q.confirm("Allow display mode switching?", default=theme.get("switchable", True)))
+    print("Surface mode: translucent lets the background show through theme surfaces; opaque blends them with the page background.")
+    surface_mode = ask(q.select("Surface mode", choices=["translucent", "opaque"], default=theme.get("surface_mode", "translucent")))
+    print("Icon set chooses the site’s default interface icons; individual icon overrides are preserved.")
     icon_set = ask(q.select("Icon set", choices=list(ICON_SETS), default=theme.get("icon_set", "lucide")))
     step(4, "Palette", "theme.palette")
+    print("Palette sets the site’s dark and light colors. Use arrow keys to browse schemes and Enter to choose.")
     configured_palette = theme.get("palette", {})
     keep_palettes = "Keep existing palette list"
-    keep_mode_palette = isinstance(configured_palette, dict) and any(isinstance(configured_palette.get(key), dict) for key in ("primary", "accent", "diagram"))
+    keep_mode_palette = isinstance(configured_palette, dict) and any(isinstance(configured_palette.get(key), dict) for key in ("scheme", "primary", "accent", "diagram"))
     if isinstance(configured_palette, list) or keep_mode_palette:
         palette = ask(SchemeQuestion("Palette", choices=[keep_palettes, *PALETTES], default=keep_palettes))
     else:
@@ -170,6 +182,8 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
             primary_default = primary_default["dark"]
         if isinstance(accent_default, dict):
             accent_default = accent_default["dark"]
+        print("Primary colors theme surfaces; accent colors highlight links and interactive elements.")
+        print("Use arrow keys to browse color swatches and Enter to choose.")
         primary = ask(ColorQuestion("Primary color", choices=list(dict.fromkeys([primary_default, *PALETTES.get(palette, PALETTES["gruvbox"])])), default=primary_default, colors=swatches))
         accent = ask(ColorQuestion("Accent color", choices=list(dict.fromkeys([accent_default, *PALETTES.get(palette, PALETTES["gruvbox"])])), default=accent_default, colors=swatches))
         palette_settings = {**(old_palette if same_scheme else {}), "scheme": palette, "primary": primary, "accent": accent}
@@ -189,6 +203,9 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
                 return True
             except ValueError as error:
                 return str(error)
+        print("Diagram colors apply to Mermaid diagrams. Space toggles colors; Enter confirms their order.")
+        print("inherit uses primary/accent colors; custom accepts comma-separated color names or hex values.")
+        print("Selecting inherit or custom clears individual color selections.")
         diagram = ask(ColorQuestion("Diagram colors", choices=[*diagram_colors, "inherit", "custom"], default=diagram_default, multiple=True, colors=scheme_swatches(palette_settings.get("scheme", "gruvbox")) if palette_settings.get("scheme", "gruvbox") in PALETTES else None))
         if isinstance(diagram, str):
             diagram = [diagram]
@@ -205,6 +222,8 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
     else:
         print("Keeping diagram colors in the existing palette list.")
     step(5, "Fonts", "theme.font")
+    print("Text font styles page text; code font styles code blocks; diagram font styles Mermaid labels.")
+    print("Choose a preset or enter a Google Font family. The default privacy plugin downloads fonts to serve locally.")
     configured_fonts = theme.get("font", {})
     keep_fonts_disabled = configured_fonts is False and ask(q.confirm("Keep theme fonts disabled?", default=True))
     fonts = []
@@ -217,6 +236,7 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
             fonts.append(font)
     step(6, "AI integration", "skill")
     print("The bundled skill helps coding agents configure, write, and review DeltaDocs projects offline.")
+    print("Installation adds project-local skill files for the selected agents; it needs no network or Node.js.")
     enabled = skill if skill is not None else ask(q.confirm("Install the official DeltaDocs skill?", default=True))
     if enabled and agents is None:
         detected = detect_agents() or ["codex"]
@@ -224,14 +244,26 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
         if not agents:
             enabled = False
     step(7, "Workflow and save", "workflow")
+    print("Adds .github/workflows/deltadocs.yml to build and publish through GitHub Actions when triggered.")
+    print("Setup does not deploy or change GitHub settings; existing workflow replacement requires confirmation.")
     copy_workflow = ask(q.confirm("Install GitHub Pages workflow?", default=True))
     settings = {"project": {
         "site_name": name.strip(), "site_url": url, "site_author": author, "site_description": description,
         "repo": repo,
-        "theme": {"palette": palette_settings, "font": False if keep_fonts_disabled else {"text": fonts[0], "code": fonts[1], "diagram": fonts[2]}, "mode": surface_mode, "icon_set": icon_set},
+        "theme": {"palette": palette_settings, "font": False if keep_fonts_disabled else {"text": fonts[0], "code": fonts[1], "diagram": fonts[2]}, "mode": display_mode, "switchable": switchable, "surface_mode": surface_mode, "icon_set": icon_set},
     }}
     content = setup_content(mode, existing, settings)
-    print(f"\n{mode.capitalize()} configuration → deltadocs.toml")
+    print("\nReview setup")
+    print(f"Project: {name.strip()}")
+    print(f"Site URL: {url or '(not set)'}")
+    print(f"Repository: {repo['url'] or '(not set)'}")
+    print(f"Theme: {theme.get('name', 'deltadocs')} · {display_mode} · {surface_mode} · {icon_set}")
+    if palette == keep_palettes:
+        print("Palette: keep existing configuration")
+    else:
+        print(f"Palette: {palette} · primary {primary} · accent {accent}")
+    print("Fonts: " + ("disabled" if keep_fonts_disabled else ", ".join(fonts)))
+    print(f"{mode.capitalize()} configuration → deltadocs.toml")
     config_path = Path("deltadocs.toml")
     index = starter_path(existing)
     workflow_path = Path(".github/workflows/deltadocs.yml")
@@ -245,7 +277,16 @@ def setup(non_interactive=False, *, skill=None, agents=None, mode="basic", name=
         print("Preserved deltadocs.toml; setup cancelled.")
         return
     workflow_allowed = copy_workflow and (not workflow_path.exists() or confirm(f"Replace {workflow_path}?"))
+    if copy_workflow and not workflow_allowed:
+        print(f"Preserved {workflow_path}")
+    print("Preview shows the exact deltadocs.toml before saving. The final confirmation writes the listed files.")
+    print("A starter homepage is created only if missing; existing pages are preserved.")
+    if ask(q.confirm("Preview generated configuration?", default=False)):
+        print("\n--- deltadocs.toml ---")
+        print(content.rstrip())
+        print("--- end configuration ---\n")
     if not ask(q.confirm("Write these files?", default=True)):
+        print("Setup cancelled; no files written.")
         return
     finish_setup(content, name, description, existing, replace_config=True,
                  copy_workflow=workflow_allowed, agents=agents if enabled else None)

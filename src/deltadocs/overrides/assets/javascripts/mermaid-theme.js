@@ -17,6 +17,44 @@
     return result;
   }
   let renderQueue = Promise.resolve();
+  let themeRevision = 0;
+  let refreshId = 0;
+  const mountedDiagrams = new Map();
+  const themeState = () => JSON.stringify([
+    document.documentElement.dataset.deltadocsColorMode,
+    document.body.getAttribute("data-md-color-scheme"),
+    document.body.getAttribute("style"),
+  ]);
+  let activeTheme = themeState();
+  function refreshDiagram(diagram) {
+    const revision = themeRevision;
+    const result = renderQueue.then(async () => {
+      if (!diagram.root.isConnected || revision !== themeRevision) return;
+      // Keep the existing SVG visible until its replacement is ready. IDs must
+      // be unique because Mermaid uses them for generated styles and markers.
+      const result = await renderDiagram(`${diagram.id}-theme-${refreshId++}`, diagram.source);
+      if (!diagram.root.isConnected || revision !== themeRevision) return;
+      diagram.root.innerHTML = result.svg;
+      result.bindFunctions?.(diagram.root);
+    });
+    renderQueue = result.catch(error => console.error("Unable to refresh diagram colors", error));
+  }
+  const themeObserver = new MutationObserver(() => {
+    const next = themeState();
+    if (next === activeTheme) return;
+    activeTheme = next;
+    themeRevision++;
+    for (const [root, diagram] of mountedDiagrams) {
+      if (root.isConnected) refreshDiagram(diagram);
+      else mountedDiagrams.delete(root);
+    }
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true, attributeFilter: ["data-deltadocs-color-mode"],
+  });
+  themeObserver.observe(document.body, {
+    attributes: true, attributeFilter: ["data-md-color-scheme", "style"],
+  });
   function configure(source) {
     const scheme = document.body.getAttribute("data-md-color-scheme");
     const entry = paletteEntries.find(item => item.scheme === scheme);
@@ -53,13 +91,13 @@
     if (typeof borderSize !== "string" || !borderSize.trim()
       || /^(inherit|initial|unset|revert|revert-layer)$/i.test(borderSize.trim())
       || !CSS.supports("stroke-width", borderSize)) {
-      throw new TypeError("diagrams.border.size must be a non-negative CSS length string, such as 0.5px or 0.025rem");
+      throw new TypeError("theme.style.diagram_border.size must be a non-negative CSS length string, such as 0.5px or 0.025rem");
     }
     borderRadius = diagramConfig.border?.radius ?? "0.2rem";
     if (typeof borderRadius !== "string" || !borderRadius.trim()
       || /^(inherit|initial|unset|revert|revert-layer|auto)$/i.test(borderRadius.trim())
       || !CSS.supports("rx", borderRadius)) {
-      throw new TypeError("diagrams.border.radius must be a non-negative CSS length string");
+      throw new TypeError("theme.style.diagram_border.radius must be a non-negative CSS length string");
     }
     // Continue accepting the original family-only string.
     diagramFont = typeof diagramConfig.font === "string"
@@ -82,10 +120,12 @@
   function resolveColor(value, styles, allowForeground = false) {
     if (typeof value !== "string") throw new TypeError("Diagram colors must be theme names or hex strings");
     const name = value.trim().toLowerCase();
-    if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/.test(name)) {
+    if (/^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(name)) {
       return name.length === 4 ? `#${[...name.slice(1)].map((c) => c + c).join("")}` : name;
     }
-    const property = allowForeground && name === "foreground" ? "--md-default-fg-color"
+    const semantic = { background: "--deltadocs-page-color",
+      primary: "--deltadocs-primary-color", accent: "--deltadocs-accent-color" };
+    const property = allowForeground && semantic[name] ? semantic[name]
       : /^[a-z][a-z0-9_-]*$/.test(name) && styles.getPropertyValue(`--color-${name}`).trim()
         ? `--color-${name}` : null;
     if (!property) throw new TypeError(`Unknown diagram color: ${value}`);
@@ -99,8 +139,8 @@
 
   function configuredSeries(styles) {
     const candidates = [
-      "--md-primary-fg-color",
-      "--md-accent-fg-color",
+      "--deltadocs-primary-color",
+      "--deltadocs-accent-color",
       ...allSeriesProperties,
     ];
     const config = diagramConfig.palette ?? {};
@@ -146,39 +186,51 @@
     });
   }
 
+  const foreground = (color) => `color-mix(in srgb, ${color} var(--deltadocs-diagram-colored-fg-tint, var(--deltadocs-colored-fg-tint, 100%)), transparent)`;
+  const background = (color, fallback = "15%") => `color-mix(in srgb, ${color} var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, ${fallback})), var(--deltadocs-page-color))`;
+
   function paletteVariables() {
     let styles = getComputedStyle(document.body);
     seriesProperties = configuredSeries(styles);
     styles = getComputedStyle(document.body);
+    const tint = styles.getPropertyValue("--deltadocs-diagram-colored-bg-tint").trim()
+      || styles.getPropertyValue("--deltadocs-colored-bg-tint").trim() || "15%";
+    const foregroundTint = styles.getPropertyValue("--deltadocs-diagram-colored-fg-tint").trim()
+      || styles.getPropertyValue("--deltadocs-colored-fg-tint").trim() || "100%";
+    const pageColor = styles.getPropertyValue("--deltadocs-page-color").trim();
     const primary = styles.getPropertyValue(seriesProperties[0]).trim();
     const accent = diagramConfig.palette?.colors?.length
       ? resolveColor(diagramConfig.palette.colors[1] ?? diagramConfig.palette.colors[0], styles)
-      : styles.getPropertyValue("--md-accent-fg-color").trim();
+      : styles.getPropertyValue("--deltadocs-accent-color").trim();
     // Mermaid's color parser cannot read modern CSS color expressions.
     // Let the browser resolve them, then pass opaque hex colors to Mermaid.
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 1;
     const context = canvas.getContext("2d", { willReadFrequently: true });
-    const color = (name) => {
+    const color = (name, role) => {
+      let value = name === "--md-default-bg-color" ? pageColor
+        : ["--md-primary-fg-color", "--md-mermaid-node-fg-color", "--md-mermaid-node-bg-color"].includes(name) ? primary
+          : ["--md-accent-fg-color", "--md-accent-fg-color--transparent", "--md-mermaid-sequence-note-bg-color"].includes(name) ? accent
+            : styles.getPropertyValue(name).trim();
+      const background = role === "background" || ["--md-mermaid-node-bg-color", "--md-accent-fg-color--transparent", "--md-mermaid-sequence-note-bg-color"].includes(name);
+      const foregroundRole = ["--md-primary-fg-color", "--md-mermaid-node-fg-color", "--md-accent-fg-color"].includes(name) || seriesProperties.includes(name);
+      if (background) value = `color-mix(in srgb, ${value} ${tint}, ${pageColor})`;
+      else if (role === "foreground" || (role !== "raw" && foregroundRole)) value = `color-mix(in srgb, ${value} ${foregroundTint}, transparent)`;
+      // Mermaid needs concrete colors. Composite translucent foregrounds over
+      // the raw page color, never over another already tinted foreground.
       context.clearRect(0, 0, 1, 1);
-      context.fillStyle = styles.getPropertyValue("--md-default-bg-color").trim();
+      context.fillStyle = pageColor;
       context.fillRect(0, 0, 1, 1);
-      context.fillStyle = name === "--md-mermaid-node-bg-color"
-        ? `color-mix(in srgb, ${primary} 15%, ${styles.getPropertyValue("--md-default-bg-color").trim()})`
-        : name === "--md-primary-fg-color" || name === "--md-mermaid-node-fg-color" ? primary
-          : name === "--md-accent-fg-color" ? accent
-            : name === "--md-accent-fg-color--transparent"
-              ? `color-mix(in srgb, ${accent} 15%, ${styles.getPropertyValue("--md-default-bg-color").trim()})`
-              : styles.getPropertyValue(name).trim();
+      context.fillStyle = value;
       context.fillRect(0, 0, 1, 1);
       return `#${[...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
         .map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
     };
     const variables = {};
     const roles = [
-      ["--md-primary-fg-color", "primaryColor primaryBorderColor nodeBorder actorBorder personBkg personBorder activeTaskBkgColor activeTaskBorderColor todayLineColor"],
-      [seriesProperties[1 % seriesProperties.length], "secondaryColor secondaryBorderColor"],
-      ["--md-accent-fg-color", "activationBorderColor taskBkgColor taskBorderColor critBkgColor critBorderColor"],
+      ["--md-primary-fg-color", "primaryBorderColor nodeBorder actorBorder personBorder activeTaskBorderColor todayLineColor"],
+      [seriesProperties[1 % seriesProperties.length], "secondaryBorderColor"],
+      ["--md-accent-fg-color", "activationBorderColor taskBorderColor critBorderColor"],
       ["--md-default-bg-color", "background"],
       ["--md-default-fg-color", "textColor titleColor nodeTextColor actorTextColor signalTextColor labelTextColor loopTextColor noteTextColor taskTextColor taskTextOutsideColor taskTextClickableColor pieTitleTextColor pieLegendTextColor stateLabelColor classText requirementTextColor relationLabelColor commitLabelColor tagLabelColor primaryTextColor secondaryTextColor tertiaryTextColor taskTextDarkColor taskTextLightColor pieSectionTextColor scaleLabelColor"],
       ["--md-default-fg-color--light", "lineColor defaultLinkColor signalColor actorLineColor gridColor transitionColor relationColor pieStrokeColor pieOuterStrokeColor"],
@@ -186,39 +238,45 @@
       ["--md-mermaid-node-fg-color", "tertiaryBorderColor noteBorderColor clusterBorder labelBoxBorderColor compositeBorder requirementBorderColor tagLabelBorder doneTaskBorderColor"],
     ];
     for (const [property, names] of roles) {
-      for (const name of names.split(" ")) variables[name] = color(property);
+      for (const name of names.split(" ")) variables[name] = color(property, name.endsWith("Color") && /(?:line|link|stroke|border)/i.test(name) ? "foreground" : undefined);
     }
     Object.assign(variables, {
+      primaryColor: color("--md-primary-fg-color", "background"),
+      personBkg: color("--md-primary-fg-color", "background"),
+      activeTaskBkgColor: color("--md-primary-fg-color", "background"),
+      secondaryColor: color(seriesProperties[1 % seriesProperties.length], "background"),
+      taskBkgColor: color("--md-accent-fg-color", "background"),
+      critBkgColor: color("--md-accent-fg-color", "background"),
       // Modern state finish markers are generated paths using stateBorder.
       stateBorder: color("--md-default-fg-color"),
       innerEndBackground: color("--md-default-fg-color"),
       specialStateColor: color("--md-default-fg-color"),
       wardley: {
         backgroundColor: "transparent",
-        axisColor: color("--md-default-fg-color--light"),
+        axisColor: color("--md-default-fg-color--light", "foreground"),
         axisTextColor: color("--md-default-fg-color"),
-        gridColor: color("--md-default-fg-color--lightest"),
-        componentFill: color("--md-primary-fg-color"),
+        gridColor: color("--md-default-fg-color--lightest", "foreground"),
+        componentFill: color("--md-primary-fg-color", "background"),
         componentStroke: color("--md-primary-fg-color"),
         componentLabelColor: color("--md-default-fg-color"),
-        linkStroke: color("--md-default-fg-color--light"),
+        linkStroke: color("--md-default-fg-color--light", "foreground"),
         evolutionStroke: color("--md-accent-fg-color"),
         annotationStroke: color("--md-accent-fg-color"),
-        annotationTextColor: color("--md-accent-fg-color"),
+        annotationTextColor: color("--md-default-fg-color"),
         annotationFill: color("--md-mermaid-sequence-note-bg-color"),
       },
       noteBkgColor: color("--md-accent-fg-color--transparent"),
       noteBorderColor: color("--md-accent-fg-color"),
-      noteTextColor: color("--md-accent-fg-color"),
+      noteTextColor: color("--md-default-fg-color"),
     });
     const series = seriesProperties.map(color);
     for (const [index, type] of ["Ui", "Command", "Event", "Processor", "ReadModel"].entries()) {
       const shade = series[index % series.length];
-      variables[`em${type}Fill`] = `color-mix(in srgb, ${shade} 15%, ${color("--md-default-bg-color")})`;
+      variables[`em${type}Fill`] = color(seriesProperties[index % seriesProperties.length], "background");
       variables[`em${type}Stroke`] = shade;
     }
     for (let i = 0; i < Math.max(24, series.length); i++) {
-      const shade = series[i % series.length];
+      const shade = color(seriesProperties[i % seriesProperties.length], "background");
       variables[`pie${i + 1}`] = shade;
       variables[`cScale${i}`] = shade;
       variables[`cScalePeer${i}`] = shade;
@@ -259,13 +317,20 @@
       svg.style.setProperty(property, paletteStyles.getPropertyValue(property).trim());
     }
     if (diagramConfig.palette?.colors?.length) {
-      svg.style.setProperty("--md-primary-fg-color", `var(${seriesProperties[0]})`);
-      svg.style.setProperty("--md-accent-fg-color", resolveColor(
+      svg.style.setProperty("--deltadocs-primary-color", `var(${seriesProperties[0]})`);
+      svg.style.setProperty("--deltadocs-accent-color", resolveColor(
         diagramConfig.palette.colors[1] ?? diagramConfig.palette.colors[0], getComputedStyle(document.body),
       ));
     }
     if (diagramFont.family) svg.style.setProperty("--md-text-font-family", diagramFont.family);
-    const borderColor = resolveColor(diagramConfig.border?.color ?? "foreground", getComputedStyle(document.body), true);
+    const borderName = diagramConfig.border?.color;
+    // Older preview processes can still serialize the former internal default.
+    // Python validation rejects explicit color="foreground" in current configs.
+    const followsText = borderName === undefined || borderName === "foreground";
+    const resolvedBorder = followsText
+      ? getComputedStyle(document.body).getPropertyValue("--md-default-fg-color").trim()
+      : resolveColor(borderName, getComputedStyle(document.body), true);
+    const borderColor = followsText ? resolvedBorder : foreground(resolvedBorder);
     const cynefinColors = new Map();
     for (const region of svg.querySelectorAll(".cynefinDomain, .cynefinConfusion")) {
       cynefinColors.set(region.getAttribute("fill"), seriesProperties[cynefinColors.size % seriesProperties.length]);
@@ -289,12 +354,12 @@
         colors.set(group.getAttribute("data-venn-sets"), shade);
         const path = group.querySelector("path");
         if (!path) return;
-        path.style.setProperty("fill", `color-mix(in srgb, ${shade} 15%, var(--md-default-bg-color))`, "important");
+        path.style.setProperty("fill", `color-mix(in srgb, ${shade} var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color))`, "important");
         path.style.setProperty("fill-opacity", "1", "important");
         path.style.setProperty("stroke", "none", "important");
         const outline = path.cloneNode(true);
         outline.style.setProperty("fill", "none", "important");
-        outline.style.setProperty("stroke", shade, "important");
+        outline.style.setProperty("stroke", foreground(shade), "important");
         outline.style.setProperty("stroke-width", "1px", "important");
         outline.style.setProperty("stroke-opacity", "1", "important");
         outlines.append(outline);
@@ -305,7 +370,7 @@
         const blend = shades.reduce((mix, shade, index) => index
           ? `color-mix(in srgb, ${mix} ${100 * index / (index + 1)}%, ${shade})` : shade, "");
         const path = group.querySelector("path");
-        path?.style.setProperty("fill", `color-mix(in srgb, ${blend} 15%, var(--md-default-bg-color))`, "important");
+        path?.style.setProperty("fill", `color-mix(in srgb, ${blend} var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color))`, "important");
         path?.style.setProperty("fill-opacity", "1", "important");
         path?.style.setProperty("stroke", "none", "important");
       }
@@ -358,16 +423,16 @@
       svg.querySelectorAll(".nodes .node rect").forEach((rect, index) => {
         const property = seriesProperties[index % seriesProperties.length];
         colors.set(rect.getAttribute("fill"), property);
-        rect.style.setProperty("fill", `color-mix(in srgb, var(${property}) 15%, var(--md-default-bg-color))`, "important");
-        rect.style.setProperty("stroke", `var(${property})`, "important");
+        rect.style.setProperty("fill", `color-mix(in srgb, var(${property}) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color))`, "important");
+        rect.style.setProperty("stroke", foreground(`var(${property})`), "important");
       });
       for (const stop of svg.querySelectorAll("linearGradient stop")) {
         const property = colors.get(stop.getAttribute("stop-color")) ?? seriesProperties[0];
-        stop.setAttribute("stop-color", `color-mix(in srgb, var(${property}) 25%, var(--md-default-bg-color))`);
+        stop.setAttribute("stop-color", `color-mix(in srgb, var(${property}) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 25%)), var(--deltadocs-page-color))`);
       }
       for (const link of svg.querySelectorAll(".link path")) {
         const property = colors.get(link.getAttribute("stroke"));
-        if (property) link.setAttribute("stroke", `color-mix(in srgb, var(${property}) 25%, var(--md-default-bg-color))`);
+        if (property) link.setAttribute("stroke", foreground(`var(${property})`));
       }
       const links = svg.querySelector(".links");
       const nodes = svg.querySelector(".nodes");
@@ -537,7 +602,7 @@
         const item = document.createElement("li");
         const swatch = document.createElement("span");
         swatch.setAttribute("aria-hidden", "true");
-        swatch.style.backgroundColor = `var(${seriesProperties[index % seriesProperties.length]})`;
+        swatch.style.backgroundColor = background(`var(${seriesProperties[index % seriesProperties.length]})`);
         item.append(swatch, document.createTextNode(label.textContent));
         legend.append(item);
         marker.remove();
@@ -602,8 +667,8 @@
     for (const selector of [".pieCircle", ".legend rect"]) {
       diagram.querySelectorAll(selector).forEach((element, index) => {
         const shade = `var(${seriesProperties[index % seriesProperties.length]})`;
-        element.style.setProperty("fill", `color-mix(in srgb, ${shade} 15%, var(--md-default-bg-color))`, "important");
-        element.style.setProperty("stroke", shade);
+        element.style.setProperty("fill", `color-mix(in srgb, ${shade} var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color))`, "important");
+        element.style.setProperty("stroke", foreground(shade));
       });
     }
     // Apply configured element outlines without hiding connection lines.
@@ -615,7 +680,9 @@
       ".ishikawa-head", ".ishikawa-label-box", ".deltadocs-comment path",
     ].join(", "))) {
       if (shape.closest("defs, marker, symbol, svg svg")) continue;
-      const mainElement = shape.matches([
+      const gitCommit = svg.getAttribute("aria-roledescription") === "gitGraph"
+        && [...shape.classList].some((name) => /^commit\d+$/.test(name));
+      const mainElement = (shape.matches([
         ".node :is(rect, circle, ellipse, polygon)", ".node .outer-path path",
         "rect.actor", "rect.note", "rect.task", ".packetBlock",
         ".mindmap-node .node-bkg", ".timeline-node .node-bkg",
@@ -623,11 +690,12 @@
         ".wardley-node :is(rect, circle, polygon)", ".em-box rect",
         ".nodes .node rect", '[class^="bar-plot-"] rect',
         "rect.treemapLeaf", ".pieCircle", ".deltadocs-venn-outlines path",
-        ".cynefinItem", ".cynefinItemOverflow", ".ishikawa-head", ".ishikawa-label-box",
-      ].join(", ")) && !shape.closest(".label, .cluster-label")
+        ".cynefinDomain", ".cynefinConfusion", ".cynefinItem", ".cynefinItemOverflow",
+        ".ishikawa-head", ".ishikawa-label-box", ".deltadocs-comment path",
+      ].join(", ")) || gitCommit) && !shape.closest(".label, .cluster-label")
         && !shape.matches('.state-start, .state-end')
         && !shape.closest('.node[id*="_end-"], .node[id*="-state-end"]');
-      const fillOnlyPath = shape.matches('path[stroke="none"]');
+      const fillOnlyPath = shape.matches('path[stroke="none"]') && !shape.closest(".deltadocs-venn-outlines");
       shape.style.setProperty("stroke-width", mainElement && !fillOnlyPath ? borderSize : "0", "important");
       if (mainElement && shape.matches("rect")) {
         shape.style.setProperty("rx", borderRadius, "important");
@@ -637,21 +705,7 @@
         shape.style.setProperty("stroke", borderColor, "important");
         shape.style.setProperty("vector-effect", "non-scaling-stroke");
       }
-      const commit = [...shape.classList].find((name) => /^commit\d+$/.test(name));
-      if (svg.getAttribute("aria-roledescription") === "gitGraph" && commit) {
-        const index = Number(commit.slice(6));
-        shape.style.setProperty("stroke", `var(${seriesProperties[index % seriesProperties.length]})`, "important");
-        shape.style.setProperty("stroke-width", "1px", "important");
-        shape.style.setProperty("vector-effect", "non-scaling-stroke");
-      }
-      if (shape.matches(".pieCircle")) {
-        shape.style.setProperty("stroke-width", "0", "important");
-      }
-      if (svg.classList.contains("deltadocs-mindmap") && shape.closest(".mindmap-node.section-root")) {
-        shape.style.setProperty("stroke", "var(--md-default-fg-color)", "important");
-        shape.style.setProperty("stroke-width", "1px", "important");
-        shape.style.setProperty("vector-effect", "non-scaling-stroke");
-      }
+
     }
     // Keep Wardley node colors solid, including sourcing-strategy symbols.
     for (const shape of svg.querySelectorAll(".wardley-node :is(circle, rect, polygon)")) {
@@ -685,7 +739,7 @@
     // Treemap sections use transparent dashed containers around their tiles.
     for (const section of svg.querySelectorAll("rect.treemapSection")) {
       section.style.setProperty("fill", "none", "important");
-      section.style.setProperty("stroke", "var(--deltadocs-treemap-color, var(--md-primary-fg-color))", "important");
+      section.style.setProperty("stroke", foreground("var(--deltadocs-treemap-color, var(--deltadocs-primary-color))"), "important");
       section.style.setProperty("stroke-width", "1px", "important");
       section.style.setProperty("stroke-dasharray", "6 4", "important");
       section.style.setProperty("vector-effect", "non-scaling-stroke");
@@ -810,7 +864,7 @@
       const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
       for (const [name, value] of Object.entries({ x1: 0, y1: 0, x2: start[1], y2: start[2] })) line.setAttribute(name, value);
       if (slice.hasAttribute("transform")) line.setAttribute("transform", slice.getAttribute("transform"));
-      line.style.setProperty("stroke", "var(--md-default-fg-color)", "important");
+      line.style.setProperty("stroke", foreground("var(--md-default-fg-color)"), "important");
       line.style.setProperty("stroke-width", diagramConfig.border?.size && diagramConfig.border.size !== "0" ? borderSize : "1px", "important");
       line.style.setProperty("vector-effect", "non-scaling-stroke");
       layer.append(line);
@@ -825,7 +879,7 @@
     )) {
       if (shape.getAttribute("fill") === "none") continue;
       shape.style.setProperty("fill", "var(--md-default-fg-color)", "important");
-      shape.style.setProperty("stroke", "var(--md-default-fg-color)", "important");
+      shape.style.setProperty("stroke", foreground("var(--md-default-fg-color)"), "important");
     }
     // Kanban column boundaries are separate from configurable card borders.
     if (svg.getAttribute("aria-roledescription") === "kanban") {
@@ -988,7 +1042,18 @@
     render(id, source) {
       // Mermaid initialization is shared; serialize renders so overrides cannot
       // leak into another diagram while asynchronous layout is running.
-      const result = renderQueue.then(() => renderDiagram(id, source));
+      const result = renderQueue.then(async () => {
+        const revision = themeRevision;
+        const result = await renderDiagram(id, source);
+        const bindFunctions = result.bindFunctions;
+        return { ...result, bindFunctions(root) {
+          // Zensical passes its closed shadow root to this callback after mount.
+          const diagram = { id, source, root };
+          mountedDiagrams.set(root, diagram);
+          bindFunctions?.(root);
+          if (revision !== themeRevision) refreshDiagram(diagram);
+        } };
+      });
       renderQueue = result.catch(() => {});
       return result;
     },
@@ -1076,9 +1141,18 @@
         `}
         svg {
           --md-mermaid-font-family: var(--md-text-font-family);
-          --md-mermaid-node-bg-color: color-mix(in srgb, var(--md-primary-fg-color) 15%, var(--md-default-bg-color));
+          --md-primary-fg-color: ${foreground("var(--deltadocs-primary-color)")};
+          --md-accent-fg-color: ${foreground("var(--deltadocs-accent-color)")};
+          --md-primary-fg-color--light: var(--md-primary-fg-color);
+          --md-primary-fg-color--dark: var(--md-primary-fg-color);
+          --md-accent-fg-color--light: var(--md-accent-fg-color);
+          --md-accent-fg-color--dark: var(--md-accent-fg-color);
+          --md-mermaid-node-fg-color: var(--md-primary-fg-color);
+          --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-surface-base, transparent));
+          --md-accent-fg-color--transparent: color-mix(in srgb, var(--deltadocs-accent-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-surface-base, transparent));
+          --md-mermaid-node-bg-color: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color));
           --md-mermaid-sequence-actor-bg-color: var(--md-mermaid-node-bg-color);
-          --md-mermaid-sequence-note-bg-color: color-mix(in srgb, var(--md-accent-fg-color) 15%, var(--md-default-bg-color));
+          --md-mermaid-sequence-note-bg-color: color-mix(in srgb, var(--deltadocs-accent-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color));
           background-color: transparent !important;
         }
         svg, svg text, svg tspan, svg foreignObject * {
@@ -1096,15 +1170,15 @@
           stroke-width: 4px !important;
         }
         svg.deltadocs-c4 .c4-shape {
-          --deltadocs-c4-color: var(--md-primary-fg-color);
+          --deltadocs-c4-color: var(--deltadocs-primary-color);
         }
         svg.deltadocs-c4 .c4-external {
-          --deltadocs-c4-color: var(--md-accent-fg-color);
+          --deltadocs-c4-color: var(--deltadocs-accent-color);
         }
         svg.deltadocs-c4 .c4-shape :is(rect, circle, ellipse, path, polygon).label-container,
         svg.deltadocs-c4 .c4-shape .label-container :is(rect, circle, ellipse, path, polygon) {
-          fill: color-mix(in srgb, var(--deltadocs-c4-color) 15%, var(--md-default-bg-color)) !important;
-          stroke: var(--deltadocs-c4-color) !important;
+          fill: color-mix(in srgb, var(--deltadocs-c4-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
+          stroke: ${foreground("var(--deltadocs-c4-color)")} !important;
         }
         svg.deltadocs-c4 :is(.c4-boundary, .boundary) rect {
           fill: var(--md-mermaid-node-bg-color) !important;
@@ -1132,13 +1206,13 @@
           stroke-linejoin: round;
         }
         svg.deltadocs-mindmap .mindmap-node {
-          --deltadocs-mindmap-color: var(--md-primary-fg-color);
+          --deltadocs-mindmap-color: var(--deltadocs-primary-color);
         }
         svg.deltadocs-mindmap .mindmap-node > .node-bkg,
         svg.deltadocs-mindmap .mindmap-node :is(rect, circle, ellipse, path, polygon).label-container,
         svg.deltadocs-mindmap .mindmap-node .label-container :is(rect, circle, ellipse, path, polygon) {
-          fill: color-mix(in srgb, var(--deltadocs-mindmap-color) 15%, var(--md-default-bg-color)) !important;
-          stroke: var(--deltadocs-mindmap-color) !important;
+          fill: color-mix(in srgb, var(--deltadocs-mindmap-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
+          stroke: ${foreground("var(--deltadocs-mindmap-color)")} !important;
           stroke-width: 1px !important;
         }
         svg.deltadocs-mindmap .mindmap-node .label * {
@@ -1148,7 +1222,7 @@
         svg.deltadocs-mindmap .section-root :is(rect, circle, ellipse, path, polygon).label-container,
         svg.deltadocs-mindmap .section-root .label-container :is(rect, circle, ellipse, path, polygon) {
           fill: var(--md-default-bg-color) !important;
-          stroke: var(--md-default-fg-color) !important;
+          stroke: ${foreground("var(--md-default-fg-color)")} !important;
         }
         svg.deltadocs-mindmap .section-root .label *,
         svg.deltadocs-mindmap .section-root text,
@@ -1191,13 +1265,13 @@
           font-size: var(--deltadocs-diagram-font-size) !important;
         }
         svg.deltadocs-xychart [class^="bar-plot-"] rect {
-          fill: color-mix(in srgb, var(--deltadocs-plot-color) 15%, var(--md-default-bg-color)) !important;
-          stroke: var(--deltadocs-plot-color) !important;
+          fill: color-mix(in srgb, var(--deltadocs-plot-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
+          stroke: ${foreground("var(--deltadocs-plot-color)")} !important;
           stroke-width: 1px;
         }
         svg.deltadocs-xychart [class^="line-plot-"] path {
           fill: none;
-          stroke: var(--deltadocs-plot-color) !important;
+          stroke: ${foreground("var(--deltadocs-plot-color)")} !important;
           stroke-width: 2px;
         }
         svg.deltadocs-xychart :is(.axis-line, .axisl-line, .ticks) path {
@@ -1218,7 +1292,7 @@
         }
         svg.deltadocs-quadrant .border :is(rect, line) {
           fill: none;
-          stroke: var(--md-default-fg-color);
+          stroke: ${foreground("var(--md-default-fg-color)")};
           stroke-width: 1px;
         }
         svg.deltadocs-quadrant .data-point circle {
@@ -1267,14 +1341,14 @@
         svg .node .state-start, svg .node .state-end,
         svg .start-state, svg .end-state-inner {
           fill: var(--md-default-fg-color) !important;
-          stroke: var(--md-default-fg-color) !important;
+          stroke: ${foreground("var(--md-default-fg-color)")} !important;
         }
         svg :is(.cynefinDomain, .cynefinConfusion, .cynefinItem, .cynefinItemOverflow) {
-          fill: color-mix(in srgb, var(--deltadocs-cynefin-color) 15%, var(--md-default-bg-color)) !important;
+          fill: color-mix(in srgb, var(--deltadocs-cynefin-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
           fill-opacity: 1 !important;
         }
         svg :is(.cynefinConfusion, .cynefinItem, .cynefinItemOverflow) {
-          stroke: var(--deltadocs-cynefin-color) !important;
+          stroke: ${foreground("var(--deltadocs-cynefin-color)")} !important;
           stroke-width: 1px !important;
         }
         svg :is(.cynefinBoundary, .cynefinCliff, .cynefinArrowLine) {
@@ -1305,7 +1379,8 @@
           stroke-dasharray: 2 3;
         }
         svg :is(.wardley-annotation, .wardley-annotations-box, .wardley-notes) text {
-          fill: var(--md-accent-fg-color) !important;
+          fill: var(--md-default-fg-color) !important;
+          font-style: italic !important;
         }
         svg .ishikawa-head {
           fill: var(--md-mermaid-node-bg-color) !important;
@@ -1313,8 +1388,8 @@
           stroke-width: 1px !important;
         }
         svg .ishikawa-label-box {
-          fill: color-mix(in srgb, var(--deltadocs-ishikawa-color) 15%, var(--md-default-bg-color)) !important;
-          stroke: var(--deltadocs-ishikawa-color) !important;
+          fill: color-mix(in srgb, var(--deltadocs-ishikawa-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
+          stroke: ${foreground("var(--deltadocs-ishikawa-color)")} !important;
           stroke-width: 1px !important;
         }
         svg :is(.ishikawa-spine, .ishikawa-branch, .ishikawa-sub-branch) {
@@ -1332,9 +1407,9 @@
           color: var(--md-default-fg-color) !important;
         }
         svg.deltadocs-treemap :is(rect.treemapSection, rect.treemapLeaf) {
-          fill: color-mix(in srgb, var(--deltadocs-treemap-color) 15%, var(--md-default-bg-color)) !important;
+          fill: color-mix(in srgb, var(--deltadocs-treemap-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
           fill-opacity: 1 !important;
-          stroke: var(--deltadocs-treemap-color) !important;
+          stroke: ${foreground("var(--deltadocs-treemap-color)")} !important;
           stroke-opacity: 1 !important;
           stroke-width: 1px !important;
         }
@@ -1383,7 +1458,7 @@
           font-size: var(--deltadocs-diagram-font-size) !important;
         }
         svg.deltadocs-gantt rect.task {
-          fill: color-mix(in srgb, var(--md-accent-fg-color) 15%, var(--md-default-bg-color)) !important;
+          fill: color-mix(in srgb, var(--deltadocs-accent-color) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
           stroke: var(--md-accent-fg-color) !important;
         }
         svg.deltadocs-gantt rect.task[class*="active"] {
@@ -1405,17 +1480,18 @@
         }
         svg text.noteText, svg .noteText tspan, svg .noteLabel *,
         svg .deltadocs-comment .label * {
-          fill: var(--md-accent-fg-color) !important;
-          color: var(--md-accent-fg-color) !important;
+          fill: var(--md-default-fg-color) !important;
+          color: var(--md-default-fg-color) !important;
+          font-style: italic !important;
         }
         svg .face {
           fill: var(--md-mermaid-node-bg-color) !important;
-          stroke: var(--md-default-fg-color) !important;
+          stroke: ${foreground("var(--md-default-fg-color)")} !important;
         }
         svg:has(.journey-section) circle:not([class]),
         svg:has(.journey-section) .mouth {
           fill: var(--md-default-fg-color) !important;
-          stroke: var(--md-default-fg-color) !important;
+          stroke: ${foreground("var(--md-default-fg-color)")} !important;
         }
         svg .task-line {
           stroke: var(--md-mermaid-edge-color) !important;
@@ -1438,20 +1514,20 @@
             --deltadocs-mindmap-color: var(${property});
           }
           svg.deltadocs-mindmap .section-edge-${i} {
-            stroke: var(${property}) !important;
+            stroke: ${foreground(`var(${property})`)} !important;
             stroke-width: 1.5px !important;
           }
           svg circle.actor-${i} {
-            fill: var(${property}) !important;
-            stroke: var(${property}) !important;
+            fill: ${background(`var(${property})`)} !important;
+            stroke: ${foreground(`var(${property})`)} !important;
           }
           svg .commit${i},
           svg .commit-highlight${i}, svg .commit-reverse${i},
           svg .branchLabelBkg.label${i},
           svg rect.task-type-${i}, svg rect.section-type-${i},
           svg .section-type-${i} .node-bkg {
-            fill: color-mix(in srgb, var(${property}) 15%, var(--md-default-bg-color)) !important;
-            stroke: var(${property}) !important;
+            fill: color-mix(in srgb, var(${property}) var(--deltadocs-diagram-colored-bg-tint, var(--deltadocs-colored-bg-tint, 15%)), var(--deltadocs-page-color)) !important;
+            stroke: ${foreground(`var(${property})`)} !important;
           }
         `; }).join("")}
       </style>`;

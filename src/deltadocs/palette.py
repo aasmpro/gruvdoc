@@ -1,7 +1,7 @@
 """Gruvbox colors from morhetz/gruvbox, colors/gruvbox.vim.
 
 Upstream: https://github.com/morhetz/gruvbox/blob/master/colors/gruvbox.vim
-Use DeltaDocs color names; resolve relative names per display mode.
+Use explicit DeltaDocs color names.
 """
 
 SOURCE_URL = "https://raw.githubusercontent.com/morhetz/gruvbox/ef8864bb42bf244f0295d1c5a403b27e3d139695/colors/gruvbox.vim"
@@ -51,20 +51,9 @@ ABSOLUTE = {
 }
 NAMED_COLORS = {**ABSOLUTE, **GLOBAL_COLORS}
 
-RELATIVE = tuple(f"{role}{i}" for role in ("bg", "fg") for i in range(7))
-
-
-def resolve_name(name, mode):
-    """Return an absolute color name; unknown names are left for validation."""
-    if name.startswith(("bg", "fg")) and name in RELATIVE:
-        scale = "dark" if (name.startswith("bg") == (mode == "dark")) else "light"
-        return scale + "-" + name[2:]
-    return name
-
-
-# Offer each hue once per shade, followed by neutral scales and relative colors.
+# Offer each hue once per shade, followed by explicit neutral scales.
 COLORS = tuple(dict.fromkeys((
     *(prefix + color for color in ("gray", *HUES) for prefix in ("dark-", "", "light-")),
     *(f"{scale}-{i}" for scale in ("dark", "light") for i in range(7)),
-    *RELATIVE, *GLOBAL_COLORS,
+    *GLOBAL_COLORS,
 )))

@@ -9,7 +9,7 @@ document$.subscribe(() => {
     const headerRow = headerRows.find(row => row.dataset.sortMethod === "thead")
       ?? headerRows.at(-1)
       ?? table.rows[0];
-    if (!headerRow?.querySelector("th")) continue;
+    if (!headerRow?.querySelector('th:not([scope="row"]):not([scope="rowgroup"])')) continue;
 
     new Tablesort(table);
     sortableTables.add(table);

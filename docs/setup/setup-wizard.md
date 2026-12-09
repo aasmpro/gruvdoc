@@ -13,7 +13,8 @@ uv run deltadocs setup
 
 Setup writes `deltadocs.toml`. Accept a displayed default with Enter, or change
 it before continuing. Nothing is written until the final confirmations.
-The wizard shows a file summary, not the generated configuration contents.
+The wizard summarizes your settings and planned files. Choose **Preview generated
+configuration?** to inspect the complete TOML before saving.
 
 ## Existing configurations
 
@@ -70,6 +71,12 @@ config explicitly supplies one; existing values are preserved.
 
 ### 3. Theme
 
+Choose a **Default display mode**: `auto` (system preference, the default),
+`dark`, or `light`. A saved visitor choice takes precedence.
+
+Choose **Allow display mode switching?** (enabled by default) to show the
+header toggle. Disabling it hides the toggle and ignores saved visitor choices.
+
 Choose the surface appearance under `[theme]`:
 
 - `translucent` keeps translucent theme surfaces and is the default.
@@ -97,7 +104,7 @@ preserves the entries and skips individual color edits.
 
 Primary and accent colors use a grid with no column headers. Each hue row contains
 its dark shade, base color, and light shade, for example `dark-blue`, `blue`,
-and `light-blue`. Neutral and display-relative scales are numbered `0` through
+and `light-blue`. Neutral scales are numbered `0` through
 `6`. Swatches preview the selected scheme's native colors. Use arrow keys to
 move and Enter to select. Global black and white are available for both primary
 and accent colors, and for diagrams.
@@ -125,6 +132,21 @@ Choose a diagram palette mode:
 These choices are written as `diagram` and `diagram_mode` under
 `[theme.palette]`. See the [color reference](../themes/colors.md#diagram-configuration)
 for configuration examples.
+
+Generated DeltaDocs configurations write supported palette values as explicit
+dark/light pairs. A shared wizard choice initially applies to both modes; edit
+either value independently afterward:
+
+```toml
+[theme.palette]
+scheme = { dark = "gruvbox", light = "gruvbox" }
+primary = { dark = "blue", light = "dark-blue" }
+accent = { dark = "green", light = "dark-green" }
+diagram = { dark = "inherit", light = "inherit" }
+```
+
+Existing mode-specific values are preserved. Native theme configurations retain
+their original palette format.
 
 ### 5. Fonts
 
@@ -155,7 +177,10 @@ Setup copies `.github/workflows/deltadocs.yml`; it does not deploy the site or
 change repository settings. Follow the [publishing guide](../usage/publishing.md)
 for the site URL, repository settings, and deployment checks.
 
-Setup shows which files will be created or preserved. Replacing an existing
+Setup summarizes the project, URLs, theme, palette, and fonts, then shows which
+files will be created or preserved. An optional preview shows the exact generated
+`deltadocs.toml`, including preserved settings and Full mode reference examples.
+Replacing an existing
 `deltadocs.toml` or workflow requires a separate confirmation, defaulting to No.
 The final write confirmation defaults to Yes. Cancellation before writing leaves
 files untouched.

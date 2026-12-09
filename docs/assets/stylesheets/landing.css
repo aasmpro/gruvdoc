@@ -10,6 +10,9 @@
 .dd-intro { max-width: 43rem; font-size: 1rem; line-height: 1.8; }
 .dd-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .dd-actions .twemoji, .dd-next .twemoji { margin-left: .5em; }
+/* Link arrows scale and align with their surrounding text. */
+.md-typeset .dd-landing a .twemoji { height: 1.25em; width: 1.25em; vertical-align: -.25em; }
+.md-typeset .dd-landing a .twemoji svg { display: block; height: 100%; width: 100%; }
 .md-typeset .dd-hero-note { margin-top: 1.25rem; font-size: .65rem; opacity: .7; }
 .dd-start { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--dd-line); align-items: start; }
 .md-typeset .dd-landing h2 { font-size: 1.55rem; line-height: 1.35; margin: 0 0 1rem; }

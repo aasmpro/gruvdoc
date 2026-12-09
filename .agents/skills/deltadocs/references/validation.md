@@ -12,7 +12,10 @@ External URL reachability is separate from build checks. Use only authorized
 network access and do not claim remote links were checked if they were not.
 
 Theme changes require rendered checks in light/dark modes, mobile layout and
-keyboard behavior; see [accessibility](accessibility.md). Inspect generated files
+keyboard behavior. Exercise mode-specific schemes, independent code palettes,
+zero and partial tints, and site/diagram border inheritance when affected. Check
+tab code and line-number gutters, sortable tables, collapsed admonitions, and
+rapid Mermaid mode switches (no page reload, lost scroll, or stale render); see [accessibility](accessibility.md). Inspect generated files
 to diagnose but fix the Markdown/config/template/CSS sources.
 
 In DeltaDocs development run:

@@ -133,25 +133,65 @@ class SchemeTests(unittest.TestCase):
     def test_overrides_and_input_preservation(self):
         user = {'theme': {'palette': {'scheme': 'catppuccin-mocha',
                 'primary': 'dark-green', 'accent': {'dark': 'red', 'light': '#123456'},
-                'background': '#111111', 'text': 'fg0', 'diagram': ['blue', 'light-purple']}}}
+                'background': '#111111', 'text': {'dark': 'light-0', 'light': 'dark-0'}, 'diagram': ['blue', 'light-purple']}}}
         original = deepcopy(user)
         project = prepare(user)
         self.assertEqual(user, original)
         modes = project['extra']['deltadocs']['palette_modes']
         self.assertEqual(modes['dark']['primary'], 'var(--color-dark-green)')
         self.assertEqual(modes['light']['accent'], '#123456')
-        for mode in modes.values():
+        for display, mode in modes.items():
             self.assertEqual(mode['background'], '#111111')
-            self.assertEqual(mode['text'], 'var(--color-fg0)')
+            self.assertEqual(mode['text'], 'var(--color-light-0)' if display == 'dark' else 'var(--color-dark-0)')
         self.assertEqual(project['theme']['diagrams']['palette']['colors'], ['blue', 'light-purple'])
+
+    def test_independent_scheme_modes(self):
+        schemes = {'dark': 'catppuccin-mocha', 'light': 'catppuccin-latte'}
+        user = {'theme': {'palette': {'scheme': schemes, 'background': {'dark': 'dark-0', 'light': 'light-0'}}}}
+        original = deepcopy(user)
+        project = prepare(user)
+        self.assertEqual(user, original)
+        entry = project['extra']['deltadocs']['palette_entries'][0]
+        self.assertEqual(project['theme']['palette']['scheme'], entry['scheme'])
+        self.assertIsInstance(entry['scheme'], str)
+        for mode, scheme in schemes.items():
+            expected = resolve(scheme)[mode]
+            self.assertEqual(entry['modes'][mode]['variables'], expected['variables'])
+            self.assertEqual(entry['modes'][mode]['text'], expected['text'])
+            self.assertEqual(entry['modes'][mode]['background'], f'var(--color-{mode}-0)')
+            self.assertEqual(entry['adapted'][mode], expected['adapted'])
+
+    def test_mixed_gruvbox_scheme_and_palette_arrays(self):
+        for schemes in ({'dark': 'gruvbox', 'light': 'catppuccin-latte'},
+                        {'dark': 'catppuccin-mocha', 'light': 'gruvbox'}):
+            with self.subTest(schemes=schemes):
+                result = prepare({'theme': {'palette': [
+                    {'scheme': schemes, 'text': {'dark': 'light-0', 'light': 'dark-0'}, 'code': 'inherit'},
+                    {'scheme': 'nord-dark'},
+                ]}})
+                entries = result['extra']['deltadocs']['palette_entries']
+                self.assertNotEqual(entries[0]['scheme'], entries[1]['scheme'])
+                for mode, scheme in schemes.items():
+                    expected = 'var(--color-light-0)' if mode == 'dark' else 'var(--color-dark-0)'
+                    self.assertEqual(entries[0]['modes'][mode]['text'], expected)
+                self.assertEqual(entries[0]['code'], {})
+
+    def test_invalid_scheme_modes(self):
+        for value in ({'dark': 'gruvbox'}, {'light': 'gruvbox'},
+                      {'dark': 'gruvbox', 'light': 'missing'},
+                      {'dark': False, 'light': 'gruvbox'},
+                      {'dark': [], 'light': 'gruvbox'},
+                      {'dark': 'gruvbox', 'light': 'gruvbox', 'extra': 'gruvbox'}):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'theme.palette.scheme'):
+                prepare({'theme': {'palette': {'scheme': value}}})
 
     def test_scheme_defaults_and_hex_swatches(self):
         result = prepare({'theme': {'palette': {'scheme': 'nord-dark'}}})
         self.assertEqual(result['extra']['deltadocs']['palette_modes']['dark']['primary'], 'var(--color-blue)')
         colors = resolve('nord-dark')['dark']['variables']
-        question = ColorQuestion('Color', ['blue', 'bg0'], 'blue', colors=colors)
+        question = ColorQuestion('Color', ['blue', 'dark-0'], 'blue', colors=colors)
         self.assertEqual(question.swatches['blue'], colors['blue'])
-        self.assertEqual(question.swatches['bg0'], colors['bg0'])
+        self.assertEqual(question.swatches['dark-0'], colors['dark-0'])
 
     def test_arrays_resolve_independently(self):
         result = prepare({'theme': {'palette': [
@@ -177,7 +217,7 @@ class SchemeTests(unittest.TestCase):
 
     def test_surface_mode_is_available_to_templates(self):
         for mode in ('opaque', 'translucent'):
-            project = prepare({'theme': {'mode': mode, 'palette': {'scheme': 'nord-dark'}}})
+            project = prepare({'theme': {'surface_mode': mode, 'palette': {'scheme': 'nord-dark'}}})
             self.assertEqual(project['extra']['deltadocs']['surface_mode'], mode)
 
     def test_exports_round_trip(self):
@@ -187,6 +227,8 @@ class SchemeTests(unittest.TestCase):
             config = tomllib.loads(text)
             result = prepare(config)
             entry = result['extra']['deltadocs']['palette_entries'][0]
-            self.assertEqual(entry['scheme'], 'rose-pine-moon')
+            self.assertEqual(config['theme']['palette']['scheme'], {'dark': 'rose-pine-moon', 'light': 'rose-pine-moon'})
+            self.assertEqual(entry['scheme'], 'deltadocs-0')
+            self.assertEqual(entry['modes'], prepare({'theme': {'palette': {'scheme': 'rose-pine-moon'}}})['extra']['deltadocs']['palette_modes'])
             self.assertNotIn('variant', config['theme']['palette'])
             self.assertNotIn('variants', entry)

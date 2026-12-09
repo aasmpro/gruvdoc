@@ -43,7 +43,7 @@ Read only the references needed for the task:
 | Initialize a repository or use setup | [Setup](references/setup.md) |
 | Edit configuration or discover exact defaults | [Configuration](references/configuration.md) |
 | Organize pages and navigation | [Architecture](references/architecture.md) |
-| Import or migrate existing docs | [Migration](references/migration.md) |
+| Import docs or update earlier appearance settings | [Migration](references/migration.md) |
 | Brand a site or override templates | [Themes](references/themes.md) |
 | Customize colors or contribute palettes | [Palettes](references/palettes.md) |
 | Use supported Markdown and components | [Markdown](references/markdown.md) |

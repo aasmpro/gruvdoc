@@ -44,6 +44,16 @@
           background-color: var(--md-default-bg-color);
           color: var(--md-default-fg-color);
         }
+        .n, .o, button, textarea, select,
+        input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+          border-radius: var(--deltadocs-border-radius, .2rem) !important;
+        }
+        /* Only the filter panel has a colored fill; the main box uses page color. */
+        .o {
+          border-width: var(--deltadocs-border-size, 0) !important;
+          border-style: solid !important;
+          border-color: var(--deltadocs-border-color, currentColor) !important;
+        }
         /* Match the page header's icon size and theme foreground. */
         .e {
           color: var(--md-default-fg-color);

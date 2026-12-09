@@ -33,12 +33,17 @@ With inheritance, strict and shades modes use the inherited primary/accent pair.
 Duplicate colors are removed. A custom list must contain at least one color.
 Use DeltaDocs build/serve to apply these settings.
 
-Keep other shared diagram settings together:
+Set shared borders under `theme.style`:
 
 ```toml
-[theme.diagrams]
-border = { size = "0", color = "foreground", radius = "0.2rem" }
+[theme.style]
+border = { size = "0", radius = "0.2rem" }
+# diagram_border = { size = "0.5px" }
 ```
+
+`theme.style.diagram_border` inherits omitted size/color/radius fields from
+`theme.style.border`. Per-type border overrides take precedence. See
+[site borders](../../themes/customization.md#set-site-borders).
 
 The shared font is `diagram` under `[theme.font]`. Diagram text inherits
 the site text size by default. Per-diagram font overrides remain supported.
@@ -49,14 +54,19 @@ Set diagram defaults in `deltadocs.toml`. These settings apply through the share
 adapter to all exported DeltaDocs themes:
 
 ```toml
+[theme.style]
+border = { size = "0", radius = "0.2rem" }
+# diagram_border = { size = "0.5px" }
+
 [theme.diagrams]
-border = { size = "0", color = "foreground", radius = "0.2rem" }
 font = { family = "JetBrains Mono, monospace", size = 16 }
 ```
 
 All settings are optional. Without them, diagrams inherit the theme font and
-primary/accent colors, use opaque 15% tinted fills, and have borderless main
-elements. The canvas stays transparent. Titles remain centered above the SVG at
+primary/accent colors. Fill strength follows `diagram_colored_bg_tint`, then
+`colored_bg_tint`, with the existing diagram defaults when both are omitted
+(usually 15%). Border fields inherit `theme.style.border`, whose default size
+is `"0"`. The canvas stays transparent. Titles remain centered above the SVG at
 section-heading size.
 
 | Setting | Behavior |
@@ -64,9 +74,9 @@ section-heading size.
 | `palette.colors` | Ordered list of [theme palette names](../../themes/colors.md), such as `dark-blue`, `green`, or `light-orange`, and hex colors (`#RGB` or `#RRGGBB`). Duplicates are removed. |
 | `palette.strict` | With `false`, remaining theme colors follow the list. With `true`, only listed colors and permitted generated shades are used, cycling when needed. A strict palette needs at least one color. |
 | `palette.shades` | With a strict palette, `true` adds 20% lighter variants and then 20% darker variants of the configured colors. Defaults to `false`; ignored when strict mode is off. |
-| `border.size` | Non-negative CSS length string, such as `"0"`, `"0.5px"`, or `"0.025rem"`. Defaults to `"0"`. |
-| `border.color` | Theme palette name, hex color, or `"foreground"` for the normal text color. Defaults to `"foreground"`. |
-| `border.radius` | Corner radius for rectangular main elements, such as `"0.2rem"`, `"4px"`, or `"0"`. Defaults to `"0.2rem"`. |
+| `theme.style.diagram_border.size` | Non-negative CSS length string, such as `"0"`, `"0.5px"`, or `"0.025rem"`. Inherits the site border size, default `"0"`. |
+| `theme.style.diagram_border.color` | Theme palette name, hex color, `"primary"`, `"accent"`, `"background"`, or omit it to follow the active text color. Diagram overrides inherit the global border color when omitted. |
+| `theme.style.diagram_border.radius` | Corner radius for rectangular main elements, such as `"0.2rem"`, `"4px"`, or `"0"`. Inherits the site radius, default `"0.2rem"`. |
 | `font.family` | CSS font-family string. The font must already be loaded by the site or installed on the reader's system. Omit to inherit the theme font. |
 | `font.size` | Positive number in pixels. Omit to inherit the site body size. |
 
@@ -77,8 +87,24 @@ fills; with one configured color, both use it. For example,
 
 Border settings affect main elements such as nodes, actors, fields, and data
 shapes. Connection lines, axes, section boundaries, and title panels keep their
-own styling. Swimlane sections retain dashed boundaries; Git commit borders
-match their branch colors. Pie slices have 1px separators in the normal foreground text color by default. Packet bit numbers remain 13px.
+own styling. Swimlane sections retain dashed boundaries. Git commits, pie
+slices, and mindmap roots use the configured diagram border rather than fixed
+widths. Packet bit numbers remain 13px.
+
+### Diagram tints and comment text
+
+Set `diagram_colored_bg_tint` and `diagram_colored_fg_tint` under
+`[theme.palette]` to override diagram fills and foreground accents independently.
+Each accepts a percentage or a complete dark/light table. Omitted values
+inherit `colored_bg_tint` and `colored_fg_tint`; an explicit `0` is an override.
+See [tint settings](../../themes/colors.md#background-and-foreground-tints).
+
+Diagram labels retain the active text color. Comments, notes, and Wardley
+annotations use the same text color in italics. Their fills follow diagram
+background tint. When border color is omitted throughout the inheritance
+chain, shape outlines follow the active text color unchanged. An explicit
+border color follows diagram foreground tint. Native `themeVariables` remain
+explicit overrides.
 
 ### Override a diagram type
 

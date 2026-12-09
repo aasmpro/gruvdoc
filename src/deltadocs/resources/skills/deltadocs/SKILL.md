@@ -6,11 +6,11 @@ description: >-
   DeltaDocs setup and builds, palettes, Markdown components, documentation
   architecture, source-based API references, and documentation drift reviews.
 license: MIT
-compatibility: Requires Python 3.11+ for DeltaDocs CLI operations. Bundled for DeltaDocs 2.1.0 with Zensical 0.1.5. No AI service, Node.js, or internet required to read or install this skill.
+compatibility: Requires Python 3.11+ for DeltaDocs CLI operations. Bundled for DeltaDocs 2.2.0 with Zensical 0.1.5. No AI service, Node.js, or internet required to read or install this skill.
 metadata:
   author: aasmpro
-  version: "1.0.0"
-  deltadocs-version: "2.1.0"
+  version: "1.1.0"
+  deltadocs-version: "2.2.0"
 ---
 
 # DeltaDocs
@@ -43,7 +43,7 @@ Read only the references needed for the task:
 | Initialize a repository or use setup | [Setup](references/setup.md) |
 | Edit configuration or discover exact defaults | [Configuration](references/configuration.md) |
 | Organize pages and navigation | [Architecture](references/architecture.md) |
-| Import or migrate existing docs | [Migration](references/migration.md) |
+| Import docs or update earlier appearance settings | [Migration](references/migration.md) |
 | Brand a site or override templates | [Themes](references/themes.md) |
 | Customize colors or contribute palettes | [Palettes](references/palettes.md) |
 | Use supported Markdown and components | [Markdown](references/markdown.md) |

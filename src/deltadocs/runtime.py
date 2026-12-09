@@ -4,7 +4,7 @@ import tomllib
 
 from .icons import resolve_icons
 from .icon_assets import configure_icons
-from .config import defaults, merge, resolve_fonts, resolve_diagram_palette, resolve_repo, normalize, resolve_nav, resolve_links, resolve_palette
+from .config import defaults, merge, resolve_fonts, resolve_diagram_palette, resolve_repo, normalize, resolve_nav, resolve_links, resolve_palette, resolve_style
 
 
 def prepare(user):
@@ -17,14 +17,20 @@ def prepare(user):
     theme = effective["project"].get("theme")
     if isinstance(theme, str):
         effective["project"]["theme"] = {"name": theme}
-    effective = resolve_icons(effective)
+    effective = resolve_style(resolve_icons(effective))
     effective = resolve_links(resolve_nav(resolve_repo(resolve_diagram_palette(resolve_palette(resolve_fonts(effective))))))
     project = effective["project"]
     theme = project.get("theme", {})
-    if isinstance(theme, dict) and theme.get("mode", "translucent") not in ("translucent", "opaque"):
-        raise ValueError("theme.mode must be translucent or opaque")
+    if isinstance(theme, dict) and not isinstance(theme.get("switchable", True), bool):
+        raise ValueError("theme.switchable must be true or false")
+    if isinstance(theme, dict) and theme.get("mode", "auto") not in ("auto", "dark", "light"):
+        raise ValueError("theme.mode must be auto, dark, or light")
+    if isinstance(theme, dict) and theme.get("surface_mode", "translucent") not in ("translucent", "opaque"):
+        raise ValueError("theme.surface_mode must be translucent or opaque")
     if isinstance(theme, dict) and theme.get("name") in ("deltadocs",):
-        project.setdefault("extra", {}).setdefault("deltadocs", {})["surface_mode"] = theme.get("mode", "translucent")
+        project.setdefault("extra", {}).setdefault("deltadocs", {})["switchable"] = theme.get("switchable", True)
+        project.setdefault("extra", {}).setdefault("deltadocs", {})["mode"] = theme.get("mode", "auto")
+        project.setdefault("extra", {}).setdefault("deltadocs", {})["surface_mode"] = theme.get("surface_mode", "translucent")
     if isinstance(theme, dict) and theme.get("diagrams"):
         project.setdefault("extra", {}).setdefault("deltadocs", {})["diagrams"] = theme["diagrams"]
     plugins = project.get("plugins", {})

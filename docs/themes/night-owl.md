@@ -4,7 +4,7 @@ icon: lucide/swatch-book
 
 # Night Owl
 
-| Scheme identifier | Native display modes |
+| Scheme | Good for |
 | --- | --- |
 | `night-owl` | dark, light |
 

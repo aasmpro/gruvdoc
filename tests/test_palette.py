@@ -6,6 +6,39 @@ from deltadocs.runtime import prepare
 
 
 class PaletteTests(unittest.TestCase):
+    def test_text_accent(self):
+        for scheme in ('gruvbox', 'catppuccin-mocha'):
+            result = prepare({'theme': {'palette': {
+                'scheme': scheme,
+                'text_accent': {'dark': 'light-4', 'light': '#123456'},
+            }}})
+            modes = result['extra']['deltadocs']['palette_modes']
+            self.assertEqual(modes['dark']['text_accent'], 'var(--color-light-4)')
+            self.assertEqual(modes['light']['text_accent'], '#123456')
+        for value in ('invalid', {'dark': '#fff'}, ['#fff']):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                prepare({'theme': {'palette': {'text_accent': value}}})
+
+    def test_relative_aliases_are_removed(self):
+        from deltadocs.palette import COLORS
+        from deltadocs.schemes import resolve
+        from pathlib import Path
+        aliases = [f'{role}{index}' for role in ('bg', 'fg') for index in range(7)]
+        root = Path(__file__).resolve().parents[1]
+        for scheme in ('gruvbox', 'catppuccin-mocha'):
+            for mode in resolve(scheme).values():
+                self.assertTrue(set(aliases).isdisjoint(mode['variables']))
+            for alias in aliases:
+                self.assertNotIn(alias, COLORS)
+                for key in ('primary', 'accent', 'background', 'text', 'diagram'):
+                    with self.subTest(scheme=scheme, alias=alias, key=key), self.assertRaises(ValueError):
+                        prepare({'theme': {'palette': {'scheme': scheme, key: [alias] if key == 'diagram' else alias}}})
+        for name in ('primary.css', 'accent.css', 'styles.css'):
+            css = (root / 'src/deltadocs/overrides/assets/stylesheets' / name).read_text()
+            for alias in aliases:
+                self.assertNotIn(f'--color-{alias}', css)
+                self.assertNotIn(f'color-{alias}', css)
+
     def test_mode_colors_and_diagrams(self):
         palette = {
             'primary': {'dark': 'light-blue', 'light': '#076678'},
@@ -102,8 +135,8 @@ class PaletteTests(unittest.TestCase):
                 prepare({'theme': {'palette': {'primary': name}}})
 
     def test_color_names_use_hyphens(self):
-        from deltadocs.palette import ABSOLUTE, COLORS, RELATIVE
-        for name in (*ABSOLUTE, *COLORS, *RELATIVE):
+        from deltadocs.palette import ABSOLUTE, COLORS
+        for name in (*ABSOLUTE, *COLORS):
             with self.subTest(name=name):
                 self.assertNotIn('_', name)
 
@@ -139,7 +172,7 @@ class PaletteTests(unittest.TestCase):
                 self.assertIn(name, ABSOLUTE)
 
     def test_simple_neutral_names(self):
-        from deltadocs.palette import ABSOLUTE, COLORS, resolve_name
+        from deltadocs.palette import ABSOLUTE, COLORS
         for scale in ('dark', 'light'):
             for i in range(7):
                 self.assertIn(f'{scale}-{i}', COLORS)
@@ -148,9 +181,6 @@ class PaletteTests(unittest.TestCase):
                 self.assertNotIn(old, COLORS)
                 with self.assertRaises(ValueError):
                     prepare({'theme': {'palette': {'primary': old}}})
-        self.assertEqual(resolve_name('bg0', 'dark'), 'dark-0')
-        self.assertEqual(resolve_name('fg6', 'light'), 'dark-6')
-        self.assertEqual(resolve_name('bg2', 'light'), 'light-2')
 
     def test_black_and_white_are_global_choices(self):
         from deltadocs.palette import COLORS, GLOBAL_COLORS

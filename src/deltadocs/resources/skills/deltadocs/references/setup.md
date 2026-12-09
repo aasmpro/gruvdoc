@@ -17,7 +17,11 @@ schemes in columns by family; arrow keys move and Enter selects. Long families
 wrap to fit the terminal width. It discovers deltadocs.toml,
 zensical.toml, mkdocs.yml, then mkdocs.yaml, in that order. Imports keep the
 source and existing settings. Existing config/workflow replacements require
-confirmation; cancelling before final save writes nothing.
+confirmation. The wizard reviews the selected settings, offers an exact generated
+TOML preview, and asks for a final write confirmation; cancelling before that
+write leaves configuration, pages, workflow and skill files untouched. Theme
+choices separate initial display mode, visitor switching and surface transparency.
+Existing mode-specific schemes can be kept without flattening them.
 
 For automation:
 

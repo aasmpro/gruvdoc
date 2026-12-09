@@ -41,467 +41,363 @@
   --color-black: #000000;
   --color-white: #ffffff;
 }
-:root[data-deltadocs-color-mode="dark"] {
-  --color-bg0: var(--color-dark-0);
-  --color-bg1: var(--color-dark-1);
-  --color-bg2: var(--color-dark-2);
-  --color-bg3: var(--color-dark-3);
-  --color-bg4: var(--color-dark-4);
-  --color-bg5: var(--color-dark-5);
-  --color-bg6: var(--color-dark-6);
-  --color-fg0: var(--color-light-0);
-  --color-fg1: var(--color-light-1);
-  --color-fg2: var(--color-light-2);
-  --color-fg3: var(--color-light-3);
-  --color-fg4: var(--color-light-4);
-  --color-fg5: var(--color-light-5);
-  --color-fg6: var(--color-light-6);
-}
-:root[data-deltadocs-color-mode="light"] {
-  --color-bg0: var(--color-light-0);
-  --color-bg1: var(--color-light-1);
-  --color-bg2: var(--color-light-2);
-  --color-bg3: var(--color-light-3);
-  --color-bg4: var(--color-light-4);
-  --color-bg5: var(--color-light-5);
-  --color-bg6: var(--color-light-6);
-  --color-fg0: var(--color-dark-0);
-  --color-fg1: var(--color-dark-1);
-  --color-fg2: var(--color-dark-2);
-  --color-fg3: var(--color-dark-3);
-  --color-fg4: var(--color-dark-4);
-  --color-fg5: var(--color-dark-5);
-  --color-fg6: var(--color-dark-6);
-}
 [data-md-color-primary="dark-gray"] {
-  --md-primary-fg-color: var(--color-dark-gray);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-gray);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-gray) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="gray"] {
-  --md-primary-fg-color: var(--color-gray);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-gray);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-gray) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-gray"] {
-  --md-primary-fg-color: var(--color-light-gray);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-gray);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-gray) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-red"] {
-  --md-primary-fg-color: var(--color-dark-red);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-red);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-red) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="red"] {
-  --md-primary-fg-color: var(--color-red);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-red);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-red) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-red"] {
-  --md-primary-fg-color: var(--color-light-red);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-red);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-red) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-green"] {
-  --md-primary-fg-color: var(--color-dark-green);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-green);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-green) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="green"] {
-  --md-primary-fg-color: var(--color-green);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-green);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-green) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-green"] {
-  --md-primary-fg-color: var(--color-light-green);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-green);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-green) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-yellow"] {
-  --md-primary-fg-color: var(--color-dark-yellow);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-yellow);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-yellow) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="yellow"] {
-  --md-primary-fg-color: var(--color-yellow);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-yellow);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-yellow) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-yellow"] {
-  --md-primary-fg-color: var(--color-light-yellow);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-yellow);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-yellow) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-blue"] {
-  --md-primary-fg-color: var(--color-dark-blue);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-blue);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="blue"] {
-  --md-primary-fg-color: var(--color-blue);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-blue);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-blue"] {
-  --md-primary-fg-color: var(--color-light-blue);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-blue);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-purple"] {
-  --md-primary-fg-color: var(--color-dark-purple);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-purple);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-purple) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="purple"] {
-  --md-primary-fg-color: var(--color-purple);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-purple);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-purple) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-purple"] {
-  --md-primary-fg-color: var(--color-light-purple);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-purple);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-purple) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-aqua"] {
-  --md-primary-fg-color: var(--color-dark-aqua);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-aqua);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-aqua) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="aqua"] {
-  --md-primary-fg-color: var(--color-aqua);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-aqua);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-aqua) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-aqua"] {
-  --md-primary-fg-color: var(--color-light-aqua);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-aqua);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-aqua) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-orange"] {
-  --md-primary-fg-color: var(--color-dark-orange);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-orange);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-orange) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="orange"] {
-  --md-primary-fg-color: var(--color-orange);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-orange);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-orange) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-orange"] {
-  --md-primary-fg-color: var(--color-light-orange);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-orange);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-orange) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-0"] {
-  --md-primary-fg-color: var(--color-dark-0);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-0);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-0) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-1"] {
-  --md-primary-fg-color: var(--color-dark-1);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-1);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-1) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-2"] {
-  --md-primary-fg-color: var(--color-dark-2);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-2);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-2) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-3"] {
-  --md-primary-fg-color: var(--color-dark-3);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-3);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-3) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-4"] {
-  --md-primary-fg-color: var(--color-dark-4);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-4);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-4) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-5"] {
-  --md-primary-fg-color: var(--color-dark-5);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-5);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-5) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="dark-6"] {
-  --md-primary-fg-color: var(--color-dark-6);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-dark-6);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-6) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-0"] {
-  --md-primary-fg-color: var(--color-light-0);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-0);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-0) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-1"] {
-  --md-primary-fg-color: var(--color-light-1);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-1);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-1) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-2"] {
-  --md-primary-fg-color: var(--color-light-2);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-2);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-2) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-3"] {
-  --md-primary-fg-color: var(--color-light-3);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-3);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-3) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-4"] {
-  --md-primary-fg-color: var(--color-light-4);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-4);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-4) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-5"] {
-  --md-primary-fg-color: var(--color-light-5);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-5);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-5) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="light-6"] {
-  --md-primary-fg-color: var(--color-light-6);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-light-6);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-light-6) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg0"] {
-  --md-primary-fg-color: var(--color-bg0);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg1"] {
-  --md-primary-fg-color: var(--color-bg1);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg2"] {
-  --md-primary-fg-color: var(--color-bg2);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg3"] {
-  --md-primary-fg-color: var(--color-bg3);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg4"] {
-  --md-primary-fg-color: var(--color-bg4);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg5"] {
-  --md-primary-fg-color: var(--color-bg5);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="bg6"] {
-  --md-primary-fg-color: var(--color-bg6);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg0"] {
-  --md-primary-fg-color: var(--color-fg0);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg1"] {
-  --md-primary-fg-color: var(--color-fg1);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg2"] {
-  --md-primary-fg-color: var(--color-fg2);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg3"] {
-  --md-primary-fg-color: var(--color-fg3);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg4"] {
-  --md-primary-fg-color: var(--color-fg4);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg5"] {
-  --md-primary-fg-color: var(--color-fg5);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
-}
-[data-md-color-primary="fg6"] {
-  --md-primary-fg-color: var(--color-fg6);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--md-primary-fg-color);
-  --md-primary-fg-color--dark: var(--md-primary-fg-color);
-  --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="black"] {
-  --md-primary-fg-color: var(--color-black);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-black);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-black) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }
 [data-md-color-primary="white"] {
-  --md-primary-fg-color: var(--color-white);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  --deltadocs-primary-color: var(--color-white);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-white) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color) var(--deltadocs-colored-bg-tint, 15%), transparent);
   --md-primary-fg-color--light: var(--md-primary-fg-color);
   --md-primary-fg-color--dark: var(--md-primary-fg-color);
   --md-typeset-kbd-color: var(--md-primary-fg-color);
-  --md-typeset-kbd-border-color: var(--md-primary-fg-color--transparent);
+  --md-typeset-kbd-border-color: var(--md-primary-fg-color);
 }

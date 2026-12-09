@@ -38,10 +38,12 @@
       {% include "partials/palette-selector.html" %}
       {% include "partials/javascripts/palette.html" %}
     {% endif %}
+    {% if config.extra.deltadocs.switchable | default(true) %}
     <button type="button" class="md-header__button md-icon deltadocs-color-toggle" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
       <span class="deltadocs-color-toggle__sun">{% include ".icons/" ~ (icons.sun or "lucide/sun") ~ ".svg" %}</span>
       <span class="deltadocs-color-toggle__moon">{% include ".icons/" ~ (icons.moon or "lucide/moon") ~ ".svg" %}</span>
     </button>
+    {% endif %}
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}

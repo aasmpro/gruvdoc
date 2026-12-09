@@ -1,5 +1,5 @@
 """A compact, keyboard-selectable palette grid for terminal setup."""
-from .palette import GLOBAL_COLORS, NAMED_COLORS, resolve_name
+from .palette import GLOBAL_COLORS, NAMED_COLORS
 
 from prompt_toolkit.application import Application
 from prompt_toolkit.formatted_text import FormattedText
@@ -20,7 +20,6 @@ def color_rows(colors):
             remaining = [color for color in remaining if color not in row]
     for group in (
         *(tuple(f"{scale}-{i}" for i in range(7)) for scale in ("dark", "light")),
-        *(tuple(f"{scale}{i}" for i in range(7)) for scale in ("bg", "fg")),
     ):
         row = [color for color in group if color in remaining]
         if row:
@@ -42,7 +41,7 @@ class ColorQuestion:
         self.rows = color_rows(choices)
         self.row, self.column = next((r, row.index(cursor)) for r, row in enumerate(self.rows) if cursor in row)
         available = {**(colors if colors is not None else NAMED_COLORS), **GLOBAL_COLORS}
-        self.swatches = {name: available.get(name, available.get(resolve_name(name, "dark"))) for name in choices}
+        self.swatches = {name: available.get(name) for name in choices}
 
     @property
     def selected(self):

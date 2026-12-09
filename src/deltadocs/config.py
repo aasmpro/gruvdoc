@@ -1,12 +1,14 @@
 """Shared configuration generation and runtime defaults."""
 from copy import deepcopy
 from importlib.resources import files
+import math
+import re
 import tomllib
 from urllib.parse import quote_plus
 
 import tomli_w
 
-from .palette import NAMED_COLORS, COLORS, RELATIVE, resolve_name
+from .palette import NAMED_COLORS, COLORS
 
 from .schemes import SCHEMES, resolve as resolve_scheme
 PALETTES = {name: COLORS for name in SCHEMES}
@@ -139,12 +141,76 @@ def color_modes(value, path):
     return {"dark": value, "light": value}
 
 
+def resolve_style(config):
+    """Resolve site borders and shared diagram inheritance before palette expansion."""
+    import re
+
+    project = config["project"]
+    theme = project.get("theme")
+    if not isinstance(theme, dict):
+        return config
+    if theme.get("name") != "deltadocs" and "style" not in theme and "diagrams" not in theme:
+        return config
+    style = theme.get("style", {})
+    if not isinstance(style, dict) or set(style) - {"border", "diagram_border"}:
+        raise ValueError("theme.style accepts border and diagram_border tables")
+    defaults = {"size": "0", "radius": "0.2rem"}
+    length = r"(?:0|(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|rem|em|ex|ch|cap|ic|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|lvw|lvh|dvw|dvh|cm|mm|q|in|pt|pc))"
+
+    def border(value, path):
+        if not isinstance(value, dict) or set(value) - {"size", "color", "radius"}:
+            raise ValueError(f"{path} accepts size, color, and radius")
+        for key in ("size", "radius"):
+            if key not in value:
+                continue
+            pattern = length if key == "size" else rf"(?:{length}|(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)%)"
+            if not isinstance(value[key], str) or not re.fullmatch(pattern, value[key], re.IGNORECASE):
+                raise ValueError(f"{path}.{key} must be a non-negative CSS length string")
+        if "color" in value:
+            color = value["color"]
+            if not isinstance(color, str) or not (color in (*NAMED_COLORS, "background", "primary", "accent")
+                    or re.fullmatch(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", color)):
+                raise ValueError(f"{path}.color must be background, primary, accent, a palette name, or a hex color; omit color to follow text")
+        return value
+
+    shared = {**defaults, **border(style.get("border", {}), "theme.style.border")}
+    diagrams = theme.setdefault("diagrams", {})
+    if not isinstance(diagrams, dict):
+        raise ValueError("theme.diagrams must be a table")
+    # Accept the previous shared location as a compatibility fallback. The
+    # canonical diagram override wins, and omitted fields inherit site borders.
+    legacy = border(diagrams.get("border", {}), "theme.diagrams.border")
+    override = border(style.get("diagram_border", {}), "theme.style.diagram_border")
+    for diagram_type, options in diagrams.items():
+        if diagram_type not in {"border", "palette", "font", "themeVariables", "options"} and isinstance(options, dict) and "border" in options:
+            border(options["border"], f"theme.diagrams.{diagram_type}.border")
+    diagrams["border"] = {**shared, **legacy, **override}
+    if theme.get("name") == "deltadocs":
+        project.setdefault("extra", {}).setdefault("deltadocs", {})["style"] = {"border": shared}
+    return config
+
+
+def palette_tints(palette, path="theme.palette"):
+    """Validate shared or mode-specific tint percentages for one palette."""
+    tints = {}
+    for key in ("colored_bg_tint", "colored_fg_tint", "diagram_colored_bg_tint", "diagram_colored_fg_tint"):
+        if key not in palette:
+            continue
+        modes = color_modes(palette[key], f"{path}.{key}")
+        for mode, value in modes.items():
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not 0 <= value <= 100 or not math.isfinite(value)):
+                raise ValueError(f"{path}.{key}.{mode} must be a number from 0 to 100")
+        tints[key] = modes
+    return tints
+
+
 def palette_color(value, path, mode="light", scheme="gruvbox"):
     """Resolve a DeltaDocs color name or a CSS hex color safely."""
     import re
     if isinstance(value, str):
-        name = value if scheme != "gruvbox" and value in RELATIVE else resolve_name(value, mode)
-        if name in NAMED_COLORS or (scheme != "gruvbox" and name in RELATIVE):
+        name = value
+        if name in NAMED_COLORS:
             return f"var(--color-{name})"
     if isinstance(value, str) and re.fullmatch(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", value):
         return value
@@ -170,43 +236,64 @@ def resolve_palette(config):
             continue
         if "variant" in entry:
             raise ValueError("theme.palette.variant is no longer supported; select a named scheme such as catppuccin-mocha with theme.palette.scheme")
-        resolved = resolve_scheme(scheme)
+        schemes = color_modes(scheme, "theme.palette.scheme")
+        for mode, selected in schemes.items():
+            if not isinstance(selected, str) or selected not in SCHEMES:
+                raise ValueError(f"theme.palette.scheme.{mode} must be a bundled scheme name")
+        tints = palette_tints(entry, f"theme.palette[{index}]" if isinstance(palette, list) else "theme.palette")
+        resolved = {mode: resolve_scheme(selected)[mode] for mode, selected in schemes.items()}
         modes = {"dark": {}, "light": {}}
         for mode, colors in resolved.items():
-            if scheme != "gruvbox":
+            if schemes[mode] != "gruvbox":
                 modes[mode].update(background=colors["background"], text=colors["text"])
-            if scheme != "gruvbox":
+            if schemes[mode] != "gruvbox":
                 modes[mode]["variables"] = colors["variables"]
-            modes[mode]["named_colors"] = {
-                name: (f"var(--color-{name})" if scheme != "gruvbox" else palette_color(name, f"theme.palette.{name}", mode))
-                for name in RELATIVE
-            }
             for key in ("primary", "accent"):
                 modes[mode][key] = palette_color(colors[key], f"theme.palette.{key}", mode)
-        for key in ("primary", "accent", "background", "text"):
+        for key in ("primary", "accent", "background", "text", "text_accent"):
             if key not in entry:
                 continue
             for mode, value in color_modes(entry[key], f"theme.palette.{key}").items():
-                modes[mode][key] = palette_color(value, f"theme.palette.{key}.{mode}", mode, scheme)
+                modes[mode][key] = palette_color(value, f"theme.palette.{key}.{mode}", mode, schemes[mode])
         for key in ("primary", "accent"):
             entry[key] = color_modes(entry.get(key, resolved["dark"][key]), f"theme.palette.{key}")["dark"]
+        code_modes = color_modes(entry.get("code", "inherit"), "theme.palette.code")
+        code = {}
+        for mode, selected in code_modes.items():
+            if selected == "inherit":
+                continue
+            if not isinstance(selected, str) or selected not in SCHEMES:
+                raise ValueError(f"theme.palette.code.{mode} must be inherit or a bundled scheme name")
+            syntax = resolve_scheme(selected)[mode]
+            values = syntax["variables"]
+            code[mode] = {
+                "fg": syntax["text"], "bg": syntax["background"],
+                "hl-number": values["purple"], "hl-special": values["blue"],
+                "hl-function": values["yellow"], "hl-constant": values["orange"],
+                "hl-keyword": values["red"], "hl-string": values["green"],
+                "hl-operator": values["red"], "hl-comment": values["gray"],
+                **{f"hl-{token}": syntax["text"] for token in
+                   ("name", "generic", "variable", "punctuation")},
+            }
         diagram_theme = deepcopy(theme)
         diagram_theme["palette"] = deepcopy(entry)
         diagram_theme["name"] = "deltadocs"
         diagram_config = resolve_diagram_palette({"project": {"theme": diagram_theme}})
         entry_diagrams = diagram_config["project"]["theme"].get("diagrams", {})
         selector = scheme
-        if isinstance(palette, list):
+        if isinstance(palette, list) or isinstance(scheme, dict):
             selector = f"deltadocs-{index}"
             entry["scheme"] = selector
-        entries.append({"scheme": selector, "family": SCHEMES[scheme]["family"], "modes": modes,
-                        "diagrams": entry_diagrams,
+        entries.append({"scheme": selector, "family": SCHEMES[schemes["dark"]]["family"], "modes": modes,
+                        "diagrams": entry_diagrams, "code": code,
                         "adapted": {mode: colors["adapted"] for mode, colors in resolved.items()}})
+        if tints:
+            entries[-1]["tints"] = tints
     if entries:
         extra = project.setdefault("extra", {}).setdefault("deltadocs", {})
         extra["palette_entries"] = entries
         extra["palette_modes"] = entries[0]["modes"]
-        extra["palette_names"] = list(dict.fromkeys((*NAMED_COLORS, *RELATIVE)))
+        extra["palette_names"] = list(NAMED_COLORS)
     return config
 
 
@@ -292,9 +379,24 @@ def serialize(config):
     config = deepcopy(config)
     project = config["project"]
     theme = project.get("theme", {})
+    if isinstance(theme, dict) and theme.get("name", "deltadocs") == "deltadocs":
+        palette = theme.get("palette", {})
+        entries = palette if isinstance(palette, list) else [palette]
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            scheme = entry.get("scheme", "gruvbox")
+            if isinstance(scheme, str) and scheme not in PALETTES:
+                continue
+            for key in ("scheme", "primary", "accent", "background", "text", "text_accent", "code", "diagram",
+                        "colored_bg_tint", "colored_fg_tint", "diagram_colored_bg_tint", "diagram_colored_fg_tint"):
+                if key in entry:
+                    entry[key] = color_modes(entry[key], f"theme.palette.{key}")
     groups = {}
     if isinstance(theme, dict):
-        groups.update({f"theme.{name}": theme.pop(name) for name in ("diagrams", "admonitions") if name in theme})
+        if isinstance(theme.get("palette"), dict):
+            groups["theme.palette"] = theme.pop("palette")
+        groups.update({f"theme.{name}": theme.pop(name) for name in ("style", "diagrams", "admonitions") if name in theme})
     for name in ("markdown_extensions", "plugins"):
         if isinstance(project.get(name), dict):
             groups[name] = project.pop(name)
@@ -302,13 +404,89 @@ def serialize(config):
     for short in ("name", "url", "author", "description"):
         if f"site_{short}" in project:
             project[short] = project.pop(f"site_{short}")
-    result = tomli_w.dumps({"project": project, **sections})
-    for name, entries in groups.items():
-        result += f"\n[{name}]\n"
-        for key, value in entries.items():
-            encoded_key = tomli_w.dumps({key: 0}).partition(" = ")[0]
-            result += f"{encoded_key} = {_inline_value(value)}\n"
+    # Root values must precede tables or TOML attaches them to the last table.
+    root_values = {key: value for key, value in sections.items() if not isinstance(value, dict)}
+    result = tomli_w.dumps(root_values) + "\n" if root_values else ""
+    result += tomli_w.dumps({"project": project})
+    for section in ("repo", "nav", "theme", "footer", "extra", "validation", "plugins", "markdown_extensions"):
+        if section in sections and section not in root_values:
+            result += "\n" + tomli_w.dumps({section: sections[section]})
+        for name, entries in groups.items():
+            if name.split(".", 1)[0] != section:
+                continue
+            result += f"\n[{name}]\n"
+            for key, value in entries.items():
+                encoded_key = tomli_w.dumps({key: 0}).partition(" = ")[0]
+                result += f"{encoded_key} = {_inline_value(value)}\n"
     return result
+
+
+def commented_options(content):
+    """Place examples for missing options beside their matching TOML table."""
+    configured = tomllib.loads(content)
+    default_values = tomllib.loads(serialize(defaults()))
+    palette = configured.get("theme", {}).get("palette", {})
+    palette_defaults = {}
+    if isinstance(palette, dict):
+        schemes = color_modes(palette.get("scheme", "gruvbox"), "theme.palette.scheme")
+        if all(scheme in SCHEMES for scheme in schemes.values()):
+            resolved = {mode: resolve_scheme(scheme)[mode] for mode, scheme in schemes.items()}
+            for key in ("primary", "accent", "background", "text"):
+                palette_defaults[key] = {}
+                for mode, colors in resolved.items():
+                    value = colors[key]
+                    palette_defaults[key][mode] = next(
+                        (name for name, color in colors["variables"].items() if color == value), value,
+                    )
+            palette_defaults["text_accent"] = {"dark": "light-4", "light": "dark-4"}
+            palette_defaults["code"] = {"dark": "inherit", "light": "inherit"}
+    reference = files("deltadocs").joinpath("resources/options.toml").read_text()
+    parts = re.split(r"^# \[([\w.]+)\]\n", reference, flags=re.MULTILINE)
+    for section, examples in zip(parts[1::2], parts[2::2]):
+        present = configured
+        section_defaults = default_values
+        for key in section.split("."):
+            section_defaults = section_defaults.get(key, {}) if isinstance(section_defaults, dict) else {}
+            if not isinstance(present, dict):
+                break
+            present = present.get(key, {})
+        if not isinstance(present, dict):
+            continue
+        missing = []
+        for example in re.split(r'(?=^# (?:[\w-]+|"[^"]+")\s*=)', examples, flags=re.MULTILINE):
+            if not example.strip():
+                continue
+            encoded_key = re.match(r'^# ([\w-]+|"[^"]+")\s*=', example)[1]
+            key = encoded_key
+            key = tomllib.loads(f'{key} = 0').popitem()[0]
+            if key not in present:
+                values = palette_defaults if section == "theme.palette" and key in palette_defaults else section_defaults
+                if isinstance(values, dict) and key in values:
+                    example = f"# {encoded_key} = {_inline_value(values[key])}"
+                missing.append(example.strip())
+        examples = "\n".join(missing)
+        if not examples:
+            continue
+        header = f"[{section}]"
+        lines = content.splitlines(keepends=True)
+        start = next((index for index, line in enumerate(lines) if line.strip() == header), None)
+        if start is None:
+            order = ("project", "repo", "nav", "theme", "footer", "extra", "validation", "plugins", "markdown_extensions")
+            rank = order.index(section.split(".", 1)[0])
+            end = len(lines)
+            for index, line in enumerate(lines):
+                match = re.match(r"^(?:# )?\[([\w.]+)\]", line)
+                if match and match[1].split(".", 1)[0] in order:
+                    if order.index(match[1].split(".", 1)[0]) > rank:
+                        end = index
+                        break
+            lines.insert(end, f"\n# {header}\n" + examples.strip() + "\n\n")
+            content = "".join(lines)
+            continue
+        end = next((index for index in range(start + 1, len(lines)) if lines[index].startswith(("[", "# ["))), len(lines))
+        lines.insert(end, "\n" + examples.strip() + "\n\n")
+        content = "".join(lines)
+    return content
 
 
 def generate(mode, settings):
@@ -320,13 +498,13 @@ def generate(mode, settings):
             **{key: project[key] for key in ("site_name", "site_url", "site_author", "site_description") if project.get(key)},
             "repo": project["repo"],
             "theme": {
-                **{key: theme[key] for key in ("name", "palette", "font", "mode", "icon_set")},
-                **{key: theme[key] for key in ("icon",) if key in theme},
+                **{key: theme[key] for key in ("name", "palette", "font", "mode", "switchable", "surface_mode", "icon_set")},
+                **{key: theme[key] for key in ("icon", "style") if key in theme},
             },
         }}
     else:
         resolve_fonts(config)
     output = serialize(config)
     if mode == "full":
-        output += files("deltadocs").joinpath("resources/options.toml").read_text()
+        output = commented_options(output)
     return output

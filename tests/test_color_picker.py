@@ -50,11 +50,10 @@ class ColorPickerTests(unittest.TestCase):
                 question.unsafe_ask(input=stream, output=DummyOutput())
 
     def test_upstream_swatches(self):
-        question = ColorQuestion('Colors', ['light-blue', 'dark-0', 'light-1', 'bg0', 'dark-gray'], 'bg0')
+        question = ColorQuestion('Colors', ['light-blue', 'dark-0', 'light-1', 'dark-gray'], 'dark-0')
         self.assertEqual(question.swatches['light-blue'], '#83a598')
         self.assertEqual(question.swatches['dark-0'], '#1d2021')
         self.assertEqual(question.swatches['light-1'], '#fbf1c7')
-        self.assertEqual(question.swatches['bg0'], '#1d2021')
         self.assertEqual(question.swatches['dark-gray'], '#7c6f64')
 
 

@@ -9,40 +9,40 @@
   --md-default-fg-color--lightest: color-mix(in srgb, var(--color-dark-0) 40%, transparent);
   --md-default-bg-color: var(--color-dark-0);
   /* Keep the native header and menu backdrop blur visible. */
-  --md-default-bg-color--light: color-mix(in srgb, var(--color-dark-0) 50%, transparent);
-  --md-default-bg-color--lighter: var(--color-dark-1);
-  --md-default-bg-color--lightest: var(--color-dark-2);
+  --md-default-bg-color--light: color-mix(in srgb, var(--color-dark-0) var(--deltadocs-colored-bg-tint, 50%), transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--color-dark-1) var(--deltadocs-colored-bg-tint, 100%), transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--color-dark-2) var(--deltadocs-colored-bg-tint, 100%), transparent);
 
   /* Primary color shades */
-  --md-primary-fg-color: var(--color-dark-blue);
-  --md-primary-fg-color--transparent: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
-  --md-primary-fg-color--light: var(--color-dark-blue);
-  --md-primary-fg-color--dark: var(--color-dark-blue);
-  --md-primary-bg-color: var(--color-light-1);
-  --md-primary-bg-color--light: var(--color-black);
+  --md-primary-fg-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--transparent: color-mix(in srgb, var(--deltadocs-primary-color, var(--md-primary-fg-color)) var(--deltadocs-colored-bg-tint, 15%), transparent);
+  --md-primary-fg-color--light: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-fg-color--dark: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-primary-bg-color: color-mix(in srgb, var(--color-light-1) var(--deltadocs-colored-bg-tint, 100%), transparent);
+  --md-primary-bg-color--light: color-mix(in srgb, var(--color-black) var(--deltadocs-colored-bg-tint, 100%), transparent);
 
   /* Accent color shades */
-  --md-accent-fg-color: var(--color-dark-blue);
-  --md-accent-fg-color--transparent: color-mix(in srgb, var(--color-dark-blue) 15%, transparent);
-  --md-accent-bg-color: color-mix(in srgb, var(--color-dark-blue) 90%, transparent);
-  --md-accent-bg-color--light: color-mix(in srgb, var(--color-dark-blue) 50%, transparent);
+  --md-accent-fg-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-bg-tint, 15%), transparent);
+  --md-accent-bg-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-bg-tint, 90%), transparent);
+  --md-accent-bg-color--light: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-bg-tint, 50%), transparent);
 
   /* Code color shades */
   --md-code-fg-color: var(--color-light-1);
-  --md-code-bg-color: color-mix(in srgb, var(--color-dark-0) 40%, transparent);
+  --md-code-bg-color: color-mix(in srgb, var(--color-dark-0) var(--deltadocs-colored-bg-tint, 40%), transparent);
 
   /* Code highlighting color shades */
-  --md-code-hl-color: color-mix(in srgb, var(--color-dark-blue) 10%, transparent);
-  --md-code-hl-number-color: var(--color-light-purple);
-  --md-code-hl-special-color: var(--color-blue);
-  --md-code-hl-function-color: var(--color-light-yellow);
-  --md-code-hl-constant-color: var(--color-light-orange);
-  --md-code-hl-keyword-color: var(--color-red);
-  --md-code-hl-string-color: var(--color-light-green);
+  --md-code-hl-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-bg-tint, 10%), transparent);
+  --md-code-hl-number-color: color-mix(in srgb, var(--color-light-purple) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-special-color: color-mix(in srgb, var(--color-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-function-color: color-mix(in srgb, var(--color-light-yellow) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-constant-color: color-mix(in srgb, var(--color-light-orange) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-keyword-color: color-mix(in srgb, var(--color-red) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-string-color: color-mix(in srgb, var(--color-light-green) var(--deltadocs-colored-fg-tint, 100%), transparent);
   --md-code-hl-name-color: var(--color-light-1);
-  --md-code-hl-operator-color: var(--color-red);
-  --md-code-hl-punctuation-color: var(--color-light-1);
-  --md-code-hl-comment-color: var(--color-dark-aqua);
+  --md-code-hl-operator-color: color-mix(in srgb, var(--color-red) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-punctuation-color: color-mix(in srgb, var(--color-light-1) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  --md-code-hl-comment-color: color-mix(in srgb, var(--color-dark-aqua) var(--deltadocs-colored-fg-tint, 100%), transparent);
   --md-code-hl-generic-color: var(--color-light-1);
   --md-code-hl-variable-color: var(--color-light-1);
 
@@ -60,16 +60,16 @@
   --md-typeset-ins-color: var(--color-dark-green);
 
   /* Typeset `kbd` color shades */
-  --md-typeset-kbd-color: var(--color-dark-blue);
+  --md-typeset-kbd-color: color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent);
   --md-typeset-kbd-accent-color: rgba(0, 0, 0, 0);
-  --md-typeset-kbd-border-color: color-mix(in srgb, var(--color-dark-blue) 40%, transparent);
+  --md-typeset-kbd-border-color: color-mix(in srgb, color-mix(in srgb, var(--color-dark-blue) var(--deltadocs-colored-fg-tint, 100%), transparent) 40%, transparent);
 
   /* Typeset `table` color shades */
-  --md-typeset-table-color: color-mix(in srgb, #000 40%, var(--md-default-bg-color));
+  --md-typeset-table-color: color-mix(in srgb, color-mix(in srgb, #000 40%, var(--deltadocs-page-color)) var(--deltadocs-colored-fg-tint, 100%), transparent);
 
   /* Admonition color shades */
   --md-admonition-fg-color: var(--md-default-fg-color);
-  --md-admonition-bg-color: color-mix(in srgb, var(--color-dark-0) 20%, transparent);
+  --md-admonition-bg-color: color-mix(in srgb, var(--color-dark-0) var(--deltadocs-colored-bg-tint, 20%), transparent);
 
   /* Diagram colors */
   --md-mermaid-edge-color: var(--md-default-fg-color--light);

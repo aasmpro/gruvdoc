@@ -30,7 +30,9 @@ features = [
     "content.code.copy",
     "search.highlight",
 ]
-mode = "translucent"
+mode = "auto"
+switchable = true
+surface_mode = "translucent"
 icon_set = "lucide"
 language = "en"
 direction = "ltr"
@@ -64,8 +66,8 @@ shadowed_definitions = false
 shadowed_footnotes = false
 absolute_links_relative_to_docs = false
 
-[theme.diagrams]
-border = { size = "0", color = "foreground", radius = "0.2rem" }
+[theme.style]
+border = { size = "0", radius = "0.2rem" }
 
 [theme.admonitions]
 color = "dark-green"

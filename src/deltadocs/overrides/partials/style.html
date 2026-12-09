@@ -1,0 +1,185 @@
+{% set deltadocs_theme = config.extra.deltadocs | default({}, true) %}
+{% set style = deltadocs_theme.style | default({}, true) %}
+{% if style.border %}
+{% set border = style.border %}
+{# Older preview processes may still supply the former internal default.
+   Explicit color="foreground" remains rejected by configuration validation. #}
+{% set follows_text = border.color is not defined or border.color == "foreground" %}
+<style>
+:root {
+  --deltadocs-border-size: {{ "0px" if border.size == "0" else border.size }};
+  --deltadocs-border-radius: {{ border.radius }};
+}
+[data-md-color-scheme] {
+  {% if follows_text %}
+  --deltadocs-border-base-color: var(--deltadocs-text-color, var(--md-default-fg-color));
+  {% elif border.color == "background" %}
+  --deltadocs-border-base-color: var(--deltadocs-page-color, var(--md-default-bg-color));
+  {% elif border.color in ["primary", "accent"] %}
+  --deltadocs-border-base-color: var(--deltadocs-{{ border.color }}-color, var(--md-{{ border.color }}-fg-color));
+  {% elif border.color in deltadocs_theme.palette_names | default([], true) %}
+  --deltadocs-border-base-color: var(--color-{{ border.color }});
+  {% else %}
+  --deltadocs-border-base-color: {{ border.color }};
+  {% endif %}
+  {% if follows_text %}
+  --deltadocs-border-color: var(--deltadocs-border-base-color);
+  {% else %}
+  --deltadocs-border-color: color-mix(in srgb, var(--deltadocs-border-base-color) var(--deltadocs-colored-fg-tint, 100%), transparent);
+  {% endif %}
+}
+
+/* Radius is shared across surfaces; borders below apply only to colored fills. */
+.md-header__button,
+.md-top,
+.md-footer,
+.md-sidebar,
+.md-nav--primary .md-nav__source,
+.md-nav__link,
+.md-footer__link,
+.md-tabs__link,
+.md-dialog,
+.md-tooltip,
+.md-tooltip2__inner,
+.md-typeset .md-button[class],
+.md-typeset .md-button[class]:is(:hover, :focus),
+.md-typeset .admonition[class],
+.md-typeset details[class],
+.md-typeset .grid.cards > :is(ul, ol) > li,
+.md-typeset .grid > .card,
+.md-typeset .highlight,
+.md-typeset pre:not(.highlight pre),
+.md-typeset :not(pre) > code,
+.md-typeset .tabbed-set,
+.md-typeset table:not(.highlighttable),
+.md-typeset blockquote,
+.md-typeset .deltadocs-diagram-scroll,
+.md-typeset .mermaid:not(.deltadocs-diagram-scroll .mermaid),
+[data-md-color-scheme] :is(button, textarea, select),
+[data-md-color-scheme] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  border-radius: var(--deltadocs-border-radius) !important;
+}
+
+/* Transparent wrappers and base-page backgrounds do not get global borders. */
+.md-top,
+.md-sidebar--secondary .md-sidebar-button,
+.md-nav--primary .md-nav__source,
+.md-dialog:not(.deltadocs-preview-status),
+.md-typeset .md-button[class]:not(.md-button--outline),
+.md-typeset .md-button[class]:not(.md-button--outline):is(:hover, :focus),
+.md-typeset .admonition[class],
+.md-typeset details[class],
+.md-typeset .grid.cards > :is(ul, ol) > li,
+.md-typeset .grid > .card,
+.md-typeset code,
+.md-typeset .highlight span.filename,
+.md-typeset .highlighttable .linenos,
+.md-typeset .tabbed-set > .tabbed-labels,
+.md-typeset .tabbed-set > .tabbed-content,
+.md-typeset .deltadocs-palette-swatch,
+.deltadocs-color-cell,
+:where([class^="bg-color-"], [class*=" bg-color-"]) {
+  border-width: var(--deltadocs-border-size, 0) !important;
+  border-style: solid !important;
+  border-color: var(--deltadocs-border-color, currentColor) !important;
+}
+/* Paint navigation borders inside the link without changing its hit area,
+   text wrapping or the positions of neighboring items on hover/focus. */
+.md-nav--primary .md-nav__item .md-nav__link--active:not(.md-nav--secondary .md-nav__link),
+.md-nav--primary .md-nav__link:is([href], [for]):is(:hover, :focus):not(.md-nav--secondary .md-nav__link) {
+  box-shadow: inset 0 0 0 var(--deltadocs-border-size, 0px) var(--deltadocs-border-color, currentColor);
+}
+/* Code blocks inside tabs share the tab surface without nested borders. */
+.md-typeset .tabbed-content .highlight,
+.md-typeset .tabbed-content pre,
+.md-typeset .tabbed-content pre > code,
+.md-typeset .tabbed-content .highlight span.filename,
+.md-typeset .tabbed-content .highlighttable,
+.md-typeset .tabbed-content .highlighttable .linenos,
+.md-typeset .tabbed-content .highlight [data-linenos]::before {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+/* The header is a flat bar with a bottom separator only. */
+.deltadocs-masthead,
+body > .md-header {
+  border-width: 0 0 var(--deltadocs-border-size, 0) !important;
+  border-style: solid !important;
+  border-color: var(--deltadocs-border-color, currentColor) !important;
+  border-radius: 0 !important;
+}
+.md-header {
+  border-radius: 0 !important;
+}
+.md-typeset .tabbed-set > .tabbed-labels {
+  border-radius: var(--deltadocs-border-radius) var(--deltadocs-border-radius) 0 0 !important;
+}
+.md-typeset .tabbed-set > .tabbed-content {
+  border-top-width: 0 !important;
+  border-radius: 0 0 var(--deltadocs-border-radius) var(--deltadocs-border-radius) !important;
+}
+.md-typeset .tabbed-labels > label,
+.md-typeset .highlight span.filename {
+  border-radius: var(--deltadocs-border-radius) var(--deltadocs-border-radius) 0 0 !important;
+}
+/* Inner painted surfaces must follow their rounded outer containers. */
+.md-sidebar__scrollwrap,
+.md-sidebar--primary .md-nav--primary,
+.md-typeset pre > code,
+.md-typeset .mermaid {
+  border-radius: var(--deltadocs-border-radius) !important;
+}
+.md-typeset .highlight:has(.filename) pre > code {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+.md-typeset table:not(.highlighttable) {
+  --deltadocs-table-inner-radius: max(0px, calc(var(--deltadocs-border-radius) - var(--deltadocs-border-size, 0px)));
+  border-width: var(--deltadocs-border-size, 0) !important;
+  border-style: solid !important;
+  border-color: var(--deltadocs-border-color, currentColor) !important;
+  overflow: hidden;
+}
+/* The table owns the perimeter; header cells provide only inner separators. */
+.md-typeset table:not(.highlighttable) th {
+  border-width: 0 0 var(--deltadocs-border-size, 0) !important;
+  border-style: solid !important;
+  border-color: var(--deltadocs-border-color, currentColor) !important;
+}
+.md-typeset table:not(.highlighttable) th + th {
+  border-inline-start-width: var(--deltadocs-border-size, 0) !important;
+}
+.md-typeset table:not(.highlighttable) :is(tbody, tfoot) :is(td, th) {
+  border-width: 0 !important;
+  border-style: solid !important;
+  border-color: var(--deltadocs-border-color, currentColor) !important;
+}
+.md-typeset table:not(.highlighttable) :is(tbody, tfoot) tr > :is(td, th) + :is(td, th) {
+  border-inline-start-width: var(--deltadocs-border-size, 0) !important;
+}
+.md-typeset table:not(.highlighttable) :is(tbody, tfoot) > tr + tr > :is(td, th),
+.md-typeset table:not(.highlighttable) tbody + tbody > tr:first-child > :is(td, th),
+.md-typeset table:not(.highlighttable) tfoot > tr:first-child > :is(td, th) {
+  border-top-width: var(--deltadocs-border-size, 0) !important;
+}
+.md-typeset table:not(.highlighttable) thead > tr:first-child > th:first-child {
+  border-start-start-radius: var(--deltadocs-table-inner-radius);
+}
+.md-typeset table:not(.highlighttable) thead > tr:first-child > th:last-child {
+  border-start-end-radius: var(--deltadocs-table-inner-radius);
+}
+.md-typeset table:not(.highlighttable) tbody > tr:last-child > td:first-child {
+  border-end-start-radius: var(--deltadocs-table-inner-radius);
+}
+.md-typeset table:not(.highlighttable) tbody > tr:last-child > td:last-child {
+  border-end-end-radius: var(--deltadocs-table-inner-radius);
+}
+.md-footer > .md-footer-meta {
+  border-radius: 0 0 var(--deltadocs-border-radius) var(--deltadocs-border-radius) !important;
+}
+.md-footer > .md-footer-meta:first-child,
+.md-footer > .md-footer__inner[hidden] + .md-footer-meta {
+  border-radius: var(--deltadocs-border-radius) !important;
+}
+</style>
+{% endif %}

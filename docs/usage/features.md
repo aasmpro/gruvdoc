@@ -23,7 +23,7 @@ guide. See [colors](../themes/colors.md) and [using colors in content](../themes
 
 DeltaDocs serves JetBrains Mono locally for text and code, with Google Fonts requests disabled. See [fonts](../themes/fonts.md) for available weights and configuration.
 
-DeltaDocs also gives admonitions and collapsible blocks palette-based borders and backgrounds, plus configurable icons. Configure a shared color, override individual types, or add custom types and icons under `[theme.admonitions]`. See [admonition configuration](../authoring/components/admonitions.md#configuration) and the [admonition examples](../authoring/components/admonitions.md).
+DeltaDocs gives admonitions and collapsible blocks palette-based backgrounds and configurable icon shapes. Icons and collapse arrows follow title text; `theme.style.border` controls borders. Configure shared or per-type background colors and custom icons under `[theme.admonitions]`. See [admonition configuration](../authoring/components/admonitions.md#configuration) and the [admonition examples](../authoring/components/admonitions.md).
 
 ## Navigation and search
 

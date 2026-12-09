@@ -20,14 +20,31 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ConfigTests(unittest.TestCase):
+    def test_generated_palettes_use_explicit_modes(self):
+        from deltadocs.runtime import prepare
+        settings = {'theme': {'palette': {
+            'scheme': {'dark': 'catppuccin-mocha', 'light': 'catppuccin-latte'},
+            'primary': 'blue', 'accent': 'green', 'code': 'inherit',
+            'diagram': ['blue', 'green'], 'colored_bg_tint': 20,
+        }}}
+        for mode in ('basic', 'full'):
+            with self.subTest(mode=mode):
+                generated = load_config(generate(mode, normalize(settings)))
+                palette = generated['project']['theme']['palette']
+                self.assertEqual(palette['scheme'], settings['theme']['palette']['scheme'])
+                for key in ('primary', 'accent', 'code', 'diagram', 'colored_bg_tint'):
+                    self.assertEqual(palette[key], {side: settings['theme']['palette'][key] for side in ('dark', 'light')})
+                self.assertEqual(prepare(generated)['extra']['deltadocs']['palette_modes'],
+                                 prepare(settings)['extra']['deltadocs']['palette_modes'])
+
     def test_modes_and_merge(self):
-        settings = {'project': {'site_name': 'Quotes " and \\ and\nnewlines', 'theme': {'mode': 'opaque'}}}
+        settings = {'project': {'site_name': 'Quotes " and \\ and\nnewlines', 'theme': {'surface_mode': 'opaque'}}}
         basic = load_config(generate('basic', settings))
         full = load_config(generate('full', settings))
         self.assertNotIn('plugins', basic['project'])
         self.assertNotIn('features', basic['project']['theme'])
         self.assertEqual(merge(defaults(), basic), full)
-        self.assertEqual(full['project']['theme']['mode'], 'opaque')
+        self.assertEqual(full['project']['theme']['surface_mode'], 'opaque')
         self.assertEqual(merge({'a': [1]}, {'a': []}), {'a': []})
 
     def test_fonts(self):
@@ -96,14 +113,14 @@ class ConfigTests(unittest.TestCase):
     def test_flowchart_overrides(self):
         for mode, strict, shades in (("palette", False, False), ("strict", True, False), ("shades", True, True)):
             config = defaults()
-            config['project']['theme']['diagrams']['flowchart'] = {'palette': ['dark-blue', 'dark-green'], 'palette_mode': mode, 'font': 'Roboto Mono'}
+            config['project']['theme'].setdefault('diagrams', {})['flowchart'] = {'palette': ['dark-blue', 'dark-green'], 'palette_mode': mode, 'font': 'Roboto Mono'}
             resolve_fonts(config)
             result = resolve_diagram_palette(config)['project']['theme']['diagrams']['flowchart']
             self.assertEqual(result['palette'], {'colors': ['dark-blue', 'dark-green'], 'strict': strict, 'shades': shades})
             self.assertEqual(result['font'], 'Roboto Mono')
             self.assertIn('Roboto+Mono', config['project']['extra_css'][0])
         config = defaults()
-        config['project']['theme']['diagrams']['flowchart'] = {'palette_mode': 'strict'}
+        config['project']['theme'].setdefault('diagrams', {})['flowchart'] = {'palette_mode': 'strict'}
         self.assertTrue(resolve_diagram_palette(config)['project']['theme']['diagrams']['flowchart']['palette']['inherit'])
 
     def test_resources(self):
@@ -158,7 +175,23 @@ class CliTests(unittest.TestCase):
                 before_footer, footer = html.split('<footer', 1)
                 self.assertEqual('deltadocs-footer-source' in footer, position == 'footer')
                 self.assertEqual('md-header__source' in before_footer, position == 'header')
-                self.assertEqual('md-nav__source' in before_footer, position == 'header')
+                self.assertEqual('class=md-nav__source' in before_footer or 'class="md-nav__source"' in before_footer, position == 'header')
+
+    def test_tints_in_built_pages(self):
+        (self.directory / 'docs').mkdir()
+        (self.directory / 'docs/index.md').write_text('# Tint settings\n')
+        (self.directory / 'deltadocs.toml').write_text(
+            '[project]\nname="Tint test"\n'
+            '[theme]\nfont=false\n[theme.palette]\ncolored_bg_tint=0\n'
+            'colored_fg_tint={dark=100, light=12.5}\n'
+            '[plugins.privacy]\nenabled=false\n'
+        )
+        result = self.command('build', '--strict')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        html = (self.directory / 'site/index.html').read_text()
+        self.assertIn('--deltadocs-colored-bg-tint: 0%;', html)
+        self.assertIn('--deltadocs-colored-fg-tint: 100%;', html)
+        self.assertIn('--deltadocs-colored-fg-tint: 12.5%;', html)
 
     def test_color_selector_icons_in_built_pages(self):
         from importlib.resources import files
@@ -214,7 +247,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(list(Path('.').glob('.deltadocs.toml.*')), [])
 
     def test_setup_and_cancellation(self):
-        answers = ['basic', 'Project', 'https://example.com', 'Author', 'Description', '', '', 'header', 'opaque', 'lucide', 'gruvbox', 'dark-blue', 'dark-green', 'inherit', 'palette', 'Inter', 'Fira Code', 'Roboto', False, True, True]
+        answers = ['basic', 'Project', 'https://example.com', 'Author', 'Description', '', '', 'header', 'auto', True, 'opaque', 'lucide', 'gruvbox', 'dark-blue', 'dark-green', 'inherit', 'palette', 'Inter', 'Fira Code', 'Roboto', False, True, False, True]
         previous = Path.cwd()
         os.chdir(self.directory)
         self.addCleanup(os.chdir, previous)

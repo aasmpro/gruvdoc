@@ -30,6 +30,10 @@ print(generate("full", {}))
 non-interactive replacement. Full export is a reference, not a guarantee of
 execution for every optional plugin. Check `deltadocs.runtime.prepare`,
 `deltadocs.config`, the selected theme, and pinned Zensical for exact validation.
+Generated configuration expands shared palette values into explicit dark/light
+tables. Full exports place commented examples for missing options beside their
+matching sections, using active scheme defaults for palette examples. Comments
+are examples, not enabled integrations; do not append duplicate TOML tables.
 No `config schema` or `config validate` command is supplied in this release.
 
 ## Sections and examples
@@ -50,7 +54,16 @@ No `config schema` or `config validate` command is supplied in this release.
 | nav.exclude | Optional pattern string mapped to not_in_nav. |
 | nav.features | List; tabs, instant, top, footer. Navigation names omit navigation.; TOC names keep toc. |
 | theme.name | String, deltadocs. Switching engines requires compatible palettes and extensions. |
-| theme.mode | translucent (default) or opaque surfaces; not display mode. |
+| theme.mode | auto (default), dark, or light; initial display mode. auto follows the system; a saved visitor choice takes precedence. |
+| theme.switchable | Boolean, true; false hides the display toggle and ignores saved visitor choices. |
+| theme.surface_mode | translucent (default) or opaque surfaces; not display mode. |
+| theme.palette.scheme | Bundled scheme name (gruvbox by default) or a complete dark/light table of scheme names. |
+| theme.palette.text_accent | Named color or hex, shared or complete dark/light table; shared dimmed text. Defaults to active scheme light-4 in dark mode, dark-4 in light mode. Independent of tints. |
+| theme.palette.code | Bundled scheme name or inherit (default), shared or a complete dark/light table; independent code background, text, and syntax colors. Explicit schemes bypass tints. |
+| theme.palette.colored_bg_tint | Optional number from 0 to 100 or a table with dark and light; strength of tinted backgrounds. |
+| theme.palette.colored_fg_tint | Same format; palette foreground accents, icons, borders, and strokes; excludes base text/page colors. Defaults to 100 independently of colored_bg_tint. |
+| theme.palette.diagram_colored_bg_tint | Same percentage or dark/light format; diagram fills only, inherits colored_bg_tint when omitted. |
+| theme.palette.diagram_colored_fg_tint | Same format; diagram foreground accents and strokes only, inherits colored_fg_tint when omitted. |
 | theme.icon_set | lucide by default; material, fontawesome, octicons, tabler, hugeicons, phosphor, remix. |
 | theme.icon | Role-to-icon mapping; explicit paths override icon_set. |
 | theme.language, direction | Strings, en and ltr. |
@@ -59,8 +72,9 @@ No `config schema` or `config validate` command is supplied in this release.
 | theme.custom_dir | Optional config-relative template override directory. |
 | theme.font | False or table of text/code/diagram strings; JetBrains Mono defaults. Other families may need Google Fonts access. |
 | theme.palette | Table or array of tables; see palettes reference for supported colors, defaults, modes, media and toggle. |
-| theme.diagrams | Shared/per-keyword border, palette, font, themeVariables and options tables; see palettes reference. |
-| theme.admonitions | Optional shared color and per-type color/icon tables; defaults include note and idea overrides. |
+| theme.style | border table: size/color for colored surfaces plus tab content/table grids; radius across UI surfaces. Defaults size "0", omitted color follows active text, radius "0.2rem". diagram_border inherits each field. CSS length strings; radius also allows percentages. Palette/semantic/hex colors; explicit foreground is invalid. |
+| theme.diagrams | Shared palette, font, themeVariables and options; per-keyword border overrides take precedence over theme.style.diagram_border. See palettes reference. |
+| theme.admonitions | Shared/per-type background color and icon shape; glyphs and collapse arrows inherit title text. Site style controls borders. Defaults include note and idea overrides. |
 | footer.note, social | Lists of text/icon/url entries; default credit note, empty social list. Empty lists hide them. |
 | footer.copyright, generator | Optional HTML string and boolean forwarded to engine. |
 | validation | Boolean link/reference controls; inspect defaults for every flag and its default. |
@@ -82,12 +96,21 @@ items = [{ Home = "index.md" }, { Usage = "usage.md" }]
 
 [theme]
 icon_set = "lucide"
-mode = "opaque"
+surface_mode = "opaque"
 
 [theme.palette]
 scheme = "gruvbox"
 primary = { dark = "light-blue", light = "dark-blue" }
 ```
+
+Appearance values use independent roles: base `text` and `background` remain
+unchanged; foreground tint defaults to 100. Both keys are required for tint
+mode tables; finite percentages from 0 to 100, including decimals, are valid.
+Earlier `background_tint`, `colors_tint`, and `color_tint` names are not aliases.
+
+Border field precedence is site border, legacy `theme.diagrams.border`,
+`theme.style.diagram_border`, then per-type border. Omit color to follow active
+text without tinting. Remove explicit `color = "foreground"` from old files.
 
 Quote extension keys containing dots, for example `"pymdownx.tabbed"`.
 TOML tables cannot be declared twice. Unknown repo/nav/footer keys raise errors;

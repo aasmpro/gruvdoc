@@ -11,6 +11,10 @@
 | Missing Markdown link/anchor | Fix relative source path or heading; rebuild strictly. |
 | Font download failure | Check Google Fonts connectivity/cache or disable loading/use local assets. |
 | Extra content icon failure | Check icon name, Iconify access and .cache/deltadocs/icon-theme; preserve cache offline. |
+| Display mode validation error | Move old translucent/opaque mode values to theme.surface_mode; theme.mode accepts auto/dark/light. |
+| Tint changes have no effect | Use final colored_bg_tint/colored_fg_tint names under theme.palette, with both mode keys for tables. Check active mode and playground overrides. Explicit code schemes bypass tints. |
+| Appearance changes stay stale | Restart serve after Python changes, refresh browser assets, rebuild static output, and compare copied main/palette templates with bundled style partial and tint support. |
+| Borders missing or doubled | Site size defaults to "0"; use CSS length strings. Check legacy/per-type diagram overrides. Omit color instead of explicit foreground. Tabs and tables provide their own joined separators. |
 | Blank Mermaid | Inspect browser console, unpkg reachability, syntax and instant-navigation initialization. |
 | Draft missing in production | Expected under project.draft_docs; preview with serve or publish intentionally. |
 | No LLM output | Set project.url; inherited llmstxt is disabled without URL unless explicitly enabled. |

@@ -15,7 +15,7 @@ Icons use the same names as social links.
 note = [
   {text = "DeltaDocs"},
   {text = "MIT", icon = "fontawesome/solid/scale-balanced", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE"},
-  {text = "Made with DeltaDocs", url = "https://github.com/aasmpro/deltadocs"},
+  {text = "Made with care", url = "https://github.com/aasmpro/deltadocs"},
 ]
 ```
 

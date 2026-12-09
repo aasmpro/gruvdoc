@@ -4,7 +4,7 @@ icon: lucide/swatch-book
 
 # Gruvbox
 
-| Scheme identifier | Native display modes |
+| Scheme | Good for |
 | --- | --- |
 | `gruvbox` | dark, light |
 

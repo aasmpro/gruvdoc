@@ -13,19 +13,18 @@ START = '<!-- generated-palette:start -->'
 END = '<!-- generated-palette:end -->'
 
 
-def cell(name, colors, generated=()):
+def cell(name, colors):
     value = colors[name]
     text = max(('#000000', '#ffffff'), key=lambda c: contrast(c, value))
-    marker = ' <small>generated</small>' if name in generated else ''
     return (f'<td class="deltadocs-color-cell" style="background-color:{value};color:{text}">'
-            f'<code>{value}</code> · <code>{name}</code>{marker}</td>')
+            f'<code>{value}</code> · <code>{name}</code></td>')
 
 
-def table(rows, colors, generated=()):
+def table(rows, colors):
     result = ['<table>', '<tbody>']
     for label, names in rows:
         result.append('<tr>' + (f'<th scope="row">{label}</th>' if label else '')
-                      + ''.join(cell(name, colors, generated) if name else '<td>—</td>' for name in names) + '</tr>')
+                      + ''.join(cell(name, colors) if name else '<td>—</td>' for name in names) + '</tr>')
     return '\n'.join([*result, '</tbody>', '</table>'])
 
 
@@ -50,7 +49,7 @@ def section(scheme, family):
         result += [table(
                          [(mode.title(),
                            tuple(f'{mode}-{i}' for i in range(7))) for mode in ('dark', 'light')],
-                         modes[first]['variables'], modes[first]['generated_neutrals']), '']
+                         modes[first]['variables']), '']
     result += [END]
     return '\n'.join(result)
 

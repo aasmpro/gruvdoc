@@ -6,6 +6,32 @@ icon: lucide/code-2
 
 Add a language name after the opening code fence to enable syntax highlighting. The examples below show line numbers, highlights, annotations, and line selection.
 
+## Colors and borders
+
+By default, code backgrounds use `theme.palette.colored_bg_tint`; syntax accent colors use
+`colored_fg_tint`. The base code text follows the palette's text color. Selected
+text retains its own foreground instead of switching to the primary color.
+See [tint settings](../../themes/colors.md#background-and-foreground-tints).
+
+To choose separate code schemes for dark and light display modes, add this key
+to your existing `[theme.palette]` table:
+
+```toml
+code = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
+```
+
+Explicit schemes set code background, text, and syntax colors independently of
+the site tints. Use `"inherit"` in either mode to keep its existing colors.
+See [code color schemes](../../themes/colors.md#code-color-schemes) for shared
+values, supported schemes, and palette-list behavior.
+
+Standalone code blocks use the [site border](../../themes/customization.md#set-site-borders).
+Inside content tabs, fenced blocks, filename bars, and line-number gutters are
+borderless and square. They sit flush inside the panel; the panel itself owns
+the border and clips the bottom corners. See [tab layout](content-tabs.md#borders-and-content-layout).
+
+## Examples
+
 ### Specifying the language
 === "Preview"
 

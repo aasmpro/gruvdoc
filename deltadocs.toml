@@ -46,6 +46,7 @@ Home = "index.md"
 Configuration = [
     { Configs = "setup/configs.md" },
     { Migration = "setup/migration.md" },
+    { Compatibility = "setup/compatibility.md" },
 ]
 
 [[nav.items]]
@@ -158,9 +159,11 @@ Audits = [
 ]
 
 [theme]
-custom_dir = "docs/overrides"
 name = "deltadocs"
-mode = "translucent"
+custom_dir = "docs/overrides"
+mode = "dark"
+switchable = true
+surface_mode = "translucent"
 icon_set = "lucide"
 features = [
     "content.action.copy",
@@ -169,23 +172,24 @@ features = [
     "search.highlight",
 ]
 
-[theme.palette]
-scheme = "gruvbox"
-primary = {dark = "blue", light = "dark-blue"}
-accent = {dark = "blue", light = "dark-blue"}
-background = {dark = "black", light = "light-0"}
-diagram = {dark = ["blue", "light-green", "aqua"], light = ["dark-blue", "dark-green", "dark-yellow"]}
-diagram_mode = "palette"
-
 [theme.font]
 text = "JetBrains Mono"
 code = "JetBrains Mono"
 diagram = "JetBrains Mono"
 
-[theme.diagrams.border]
-size = "0"
-color = "foreground"
-radius = "0.2rem"
+[theme.palette]
+scheme = "gruvbox"
+primary = { dark = "white", light = "black" }
+accent = { dark = "white", light = "black" }
+diagram_mode = "palette"
+background = { dark = "black", light = "light-0" }
+colored_bg_tint = { dark = 7, light = 15 }
+colored_fg_tint = { dark = 40, light = 70 }
+
+[theme.style]
+border = { size = "0", radius = "0.2rem" }
+diagram_border = { size = "0", radius = "0.2rem" }
+
 
 [footer]
 social = [
@@ -195,189 +199,4 @@ note = [
     { text = "DeltaDocs" },
     { text = "MIT", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE" },
     { text = "Made with care" },
-]
-
-[validation]
-invalid_links = true
-invalid_link_anchors = true
-
-[markdown_extensions.abbr]
-
-[markdown_extensions.admonition]
-
-[markdown_extensions.attr_list]
-
-[markdown_extensions.def_list]
-
-[markdown_extensions.footnotes]
-
-[markdown_extensions.md_in_html]
-
-[markdown_extensions."pymdownx.critic"]
-
-[markdown_extensions."pymdownx.details"]
-
-[markdown_extensions."pymdownx.emoji"]
-emoji_index = "deltadocs.icons.twemoji"
-emoji_generator = "zensical.extensions.emoji.to_svg"
-
-[markdown_extensions."pymdownx.highlight"]
-anchor_linenums = true
-line_spans = "__span"
-
-[markdown_extensions."pymdownx.inlinehilite"]
-
-[markdown_extensions."pymdownx.keys"]
-
-[markdown_extensions."pymdownx.mark"]
-
-[markdown_extensions."pymdownx.caret"]
-
-[markdown_extensions."pymdownx.smartsymbols"]
-
-[markdown_extensions."pymdownx.superfences"]
-custom_fences = [
-    { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
-]
-
-[markdown_extensions."pymdownx.snippets"]
-
-[markdown_extensions."pymdownx.tabbed"]
-alternate_style = true
-
-[markdown_extensions."pymdownx.tilde"]
-
-[markdown_extensions."pymdownx.betterem"]
-smart_enable = "all"
-
-[markdown_extensions."pymdownx.tasklist"]
-custom_checkbox = true
-
-[markdown_extensions.meta]
-
-[markdown_extensions.toc]
-permalink = "#"
-
-[markdown_extensions."pymdownx.striphtml"]
-strip_comments = true
-strip_js_on_attributes = false
-
-[plugins.privacy]
-assets_include = [
-    "fonts.googleapis.com/*",
-    "fonts.gstatic.com/*",
-]
-links = false
-
-[plugins.search]
-
-[plugins.macros]
-
-[plugins.minify]
-minify_html = true
-minify_js = true
-
-[plugins.redirects.redirect_maps]
-"docs/features.md" = "usage/features.md"
-"docs/setup.md" = "setup/setup-wizard.md"
-"docs/configuration.md" = "setup/configs.md"
-"docs/fonts.md" = "themes/fonts.md"
-"docs/authoring.md" = "authoring/index.md"
-"docs/colors.md" = "themes/colors.md"
-"docs/utils.md" = "themes/footer.md"
-"customization/index.md" = "themes/customization.md"
-"playground.md" = "themes/playground.md"
-"changelog.md" = "contributing/changelog.md"
-"demo/images.md" = "authoring/components/images.md"
-"demo/buttons.md" = "authoring/components/buttons.md"
-"demo/diagrams.md" = "authoring/components/diagrams.md"
-"demo/code-blocks.md" = "authoring/components/code-blocks.md"
-"demo/admonitions.md" = "authoring/components/admonitions.md"
-"demo/footnotes.md" = "authoring/components/footnotes.md"
-"demo/grids.md" = "authoring/components/grids.md"
-"demo/lists.md" = "authoring/components/lists.md"
-"demo/content-tabs.md" = "authoring/components/content-tabs.md"
-"demo/data-tables.md" = "authoring/components/data-tables.md"
-"demo/formatting.md" = "authoring/components/formatting.md"
-"demo/icons-emojis.md" = "authoring/components/icons-and-emojis.md"
-"demo/abbreviations.md" = "authoring/components/abbreviations.md"
-"reference/palette-audit.md" = "contributing/palette-sources.md"
-"reference/skill-evaluations.md" = "contributing/skill-evaluations.md"
-"reference/coverage.md" = "contributing/coverage-inventory.md"
-"reference/ai-integration-report.md" = "contributing/maintaining-skill.md"
-"docs/styles.md" = "themes/colors.md"
-"contributing/ai-integration-report.md" = "contributing/maintaining-skill.md"
-"components/images.md" = "authoring/components/images.md"
-"components/buttons.md" = "authoring/components/buttons.md"
-"components/diagrams.md" = "authoring/components/diagrams.md"
-"components/code-blocks.md" = "authoring/components/code-blocks.md"
-"components/admonitions.md" = "authoring/components/admonitions.md"
-"components/footnotes.md" = "authoring/components/footnotes.md"
-"components/grids.md" = "authoring/components/grids.md"
-"components/lists.md" = "authoring/components/lists.md"
-"components/index.md" = "authoring/index.md"
-"components/content-tabs.md" = "authoring/components/content-tabs.md"
-"components/data-tables.md" = "authoring/components/data-tables.md"
-"components/formatting.md" = "authoring/components/formatting.md"
-"components/icons-emojis.md" = "authoring/components/icons-and-emojis.md"
-"components/abbreviations.md" = "authoring/components/abbreviations.md"
-"guides/drafts.md" = "authoring/preview-drafts.md"
-"guides/writing-pages.md" = "authoring/index.md"
-"guides/publishing.md" = "usage/publishing.md"
-"guides/validation.md" = "usage/validation.md"
-"guides/migration.md" = "setup/migration.md"
-"guides/index.md" = "usage/index.md"
-"ai/capabilities.md" = "usage/agent-skill/index.md"
-"ai/cli.md" = "usage/agent-skill/cli.md"
-"ai/troubleshooting.md" = "usage/agent-skill/troubleshooting.md"
-"ai/usage.md" = "usage/agent-skill/index.md"
-"ai/updating.md" = "usage/agent-skill/updates.md"
-"ai/index.md" = "usage/agent-skill/index.md"
-"ai/agents.md" = "setup/agent-skill.md"
-"ai/installation.md" = "setup/agent-skill.md"
-"reference/cli.md" = "usage/cli.md"
-"reference/changelog.md" = "contributing/changelog.md"
-"reference/troubleshooting.md" = "usage/troubleshooting.md"
-"reference/setup.md" = "setup/setup-wizard.md"
-"reference/fonts.md" = "themes/fonts.md"
-"reference/index.md" = "usage/index.md"
-"reference/configuration.md" = "setup/configs.md"
-"reference/compatibility.md" = "usage/compatibility.md"
-"get-started/index.md" = "setup/index.md"
-"get-started/features.md" = "usage/features.md"
-"guides/customization/footer.md" = "themes/footer.md"
-"guides/customization/colors.md" = "themes/colors.md"
-"guides/customization/index.md" = "themes/customization.md"
-"setup/wizard.md" = "setup/setup-wizard.md"
-"setup/configuration.md" = "setup/configs.md"
-"usage/agent-skill/updating.md" = "usage/agent-skill/updates.md"
-"authoring/drafts.md" = "authoring/preview-drafts.md"
-"authoring/components/icons-emojis.md" = "authoring/components/icons-and-emojis.md"
-"themes/material.md" = "themes/material-theme.md"
-"contributing/development.md" = "contributing/development-and-releases.md"
-"contributing/themes.md" = "contributing/adding-themes.md"
-"contributing/agent-skill.md" = "contributing/maintaining-skill.md"
-"contributing/coverage.md" = "contributing/coverage-inventory.md"
-"contributing/palette-audit.md" = "contributing/palette-sources.md"
-
-[plugins.llmstxt.sections]
-Pages = [
-    "index.md",
-]
-Setup = [
-    "setup/*.md",
-]
-Usage = [
-    "usage/*.md",
-    "usage/agent-skill/*.md",
-]
-Authoring = [
-    "authoring/*.md",
-    "authoring/components/*.md",
-]
-Themes = [
-    "themes/*.md",
-]
-Contributing = [
-    "contributing/*.md",
 ]
