@@ -284,6 +284,44 @@ class RepositoryTests(unittest.TestCase):
             obj.publish(self.root, {})
         self.assertEqual(self.runner.git("rev-parse", "v1.2.4"), old)
 
+    def test_missing_preflight_explains_bootstrap_without_creating_release(self):
+        obj = self.coordinator()
+        obj.github.optional.return_value = None
+        with (
+            patch.object(self.runner, "run", return_value="uv 0.13.12"),
+            patch("release.shutil.which", return_value="/tool"),
+        ):
+            with self.assertRaisesRegex(ReleaseError, "git push origin master"):
+                obj.prerequisites()
+        obj.github.optional.assert_called_once_with(
+            "actions/workflows/release-preflight.yml"
+        )
+        obj.github.api.assert_not_called()
+        self.assertFalse((obj.directory / "1.2.4.json").exists())
+        self.assertIsNone(obj.local_tag("v1.2.4"))
+
+    def test_disabled_preflight_requires_enabling_workflow(self):
+        obj = self.coordinator()
+        obj.github.optional.return_value = {"state": "disabled_manually"}
+        with (
+            patch.object(self.runner, "run", return_value="uv 0.13.12"),
+            patch("release.shutil.which", return_value="/tool"),
+        ):
+            with self.assertRaisesRegex(ReleaseError, "enable"):
+                obj.prerequisites()
+        obj.github.api.assert_not_called()
+
+    def test_active_preflight_proceeds_to_access_check(self):
+        obj = self.coordinator()
+        obj.github.optional.return_value = {"state": "active"}
+        obj.github.api.return_value = {"permissions": {"push": True}}
+        with (
+            patch.object(self.runner, "run", return_value="uv 0.13.12"),
+            patch("release.shutil.which", return_value="/tool"),
+        ):
+            obj.prerequisites()
+        obj.github.api.assert_called_once_with("")
+
     def test_existing_remote_release_stops(self):
         obj = self.coordinator()
         obj.branch_ready = Mock(return_value="a" * 40)

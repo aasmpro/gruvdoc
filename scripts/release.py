@@ -231,7 +231,15 @@ class Release:
             "git-cliff",
             "--version",
         )
-        workflow = self.github.api("actions/workflows/release-preflight.yml")
+        workflow = self.github.optional("actions/workflows/release-preflight.yml")
+        if workflow is None:
+            raise ReleaseError(
+                f"GitHub cannot find the release preflight workflow in {self.repository}.\n"
+                f"Push or merge .github/workflows/release-preflight.yml onto {self.branch} first.\n"
+                f"For the direct-push flow, commit all changes and run: git push origin {self.branch}\n"
+                "Then rerun the release command. If the file is already on GitHub, "
+                "check Actions access and that the workflow is enabled."
+            )
         if workflow["state"] != "active":
             raise ReleaseError(
                 "Merge and enable the release preflight workflow on the default branch first."
