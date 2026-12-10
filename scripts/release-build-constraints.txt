@@ -1,0 +1,6 @@
+hatchling==1.33.0
+packaging==26.0
+pathspec==1.0.4
+pluggy==1.6.0
+tomlkit==0.15.3
+trove-classifiers==2026.1.14.14

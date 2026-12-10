@@ -9,7 +9,7 @@ license: MIT
 compatibility: Requires Python 3.11+ for DeltaDocs CLI operations. Bundled for DeltaDocs 2.2.1 with Zensical 0.1.5. No AI service, Node.js, or internet required to read or install this skill.
 metadata:
   author: aasmpro
-  version: "1.1.0"
+  version: "2.2.1"
   deltadocs-version: "2.2.1"
 ---
 

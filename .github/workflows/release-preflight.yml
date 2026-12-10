@@ -1,0 +1,61 @@
+name: Release preflight
+run-name: Release preflight ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Exact default-branch commit to validate
+        required: true
+        type: string
+      request_id:
+        description: Local release request identifier
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-preflight-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - name: Require the dispatched default-branch commit
+        env:
+          EXPECTED_SHA: ${{ inputs.sha }}
+          DISPATCH_SHA: ${{ github.sha }}
+        run: |
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$DISPATCH_SHA"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: '0.13.12'
+          python-version: ${{ matrix.python }}
+          enable-cache: false
+      - name: Verify the release
+        env:
+          MATRIX_PYTHON: ${{ matrix.python }}
+          ARTIFACT_OUTPUT: ${{ runner.temp }}/release-dist
+        run: uv run --no-project python scripts/check_release.py --python "$MATRIX_PYTHON" --output "$ARTIFACT_OUTPUT"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: matrix.python == '3.14'
+        with:
+          name: release-dist
+          path: ${{ runner.temp }}/release-dist/
+          if-no-files-found: error
+          retention-days: 30

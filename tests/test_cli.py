@@ -124,7 +124,9 @@ class ConfigTests(unittest.TestCase):
         self.assertTrue(resolve_diagram_palette(config)['project']['theme']['diagrams']['flowchart']['palette']['inherit'])
 
     def test_resources(self):
-        self.assertEqual(workflow(), (ROOT / '.github/workflows/deltadocs.yml').read_text())
+        self.assertEqual(workflow(), (ROOT / 'src/deltadocs/resources/deltadocs.yml').read_text())
+        self.assertNotIn('release_ci.py', workflow())
+        self.assertNotIn('release-preflight', workflow())
         assets = ROOT / 'src/deltadocs/overrides/assets/stylesheets'
         for color in COLORS:
             self.assertIn(f'"{color}"', (assets / 'primary.css').read_text())

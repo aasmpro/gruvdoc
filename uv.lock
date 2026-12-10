@@ -6,6 +6,16 @@ resolution-markers = [
     "python_full_version < '3.11.5'",
 ]
 
+[manifest]
+build-constraints = [
+    { name = "hatchling", specifier = "==1.33.0" },
+    { name = "packaging", specifier = "==26.0" },
+    { name = "pathspec", specifier = "==1.0.4" },
+    { name = "pluggy", specifier = "==1.6.0" },
+    { name = "tomlkit", specifier = "==0.15.3" },
+    { name = "trove-classifiers", specifier = "==2026.1.14.14" },
+]
+
 [[package]]
 name = "click"
 version = "8.5.1"

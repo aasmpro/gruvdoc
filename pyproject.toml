@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -22,3 +22,6 @@ packages = ["src/deltadocs"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/README.md", "/LICENSE", "/pyproject.toml", "/scripts/bundle_icons.py", "/skills.sh.json"]
+
+[tool.uv]
+build-constraint-dependencies = ["hatchling==1.33.0", "packaging==26.0", "pathspec==1.0.4", "pluggy==1.6.0", "tomlkit==0.15.3", "trove-classifiers==2026.1.14.14"]
