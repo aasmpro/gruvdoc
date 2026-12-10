@@ -46,7 +46,8 @@ class Runner:
             check=False,
             cwd=cwd or self.root,
             env=env,
-            input=input,
+            # Validation commands must never inherit the maintainer's terminal.
+            input="" if input is None else input,
             text=True,
             capture_output=True,
         )
@@ -66,6 +67,7 @@ class Runner:
             list(map(str, args)),
             cwd=cwd or self.root,
             env=env,
+            stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,

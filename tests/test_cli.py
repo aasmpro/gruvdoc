@@ -140,7 +140,7 @@ class CliTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
 
     def command(self, *args):
-        return subprocess.run([sys.executable, '-c', 'from deltadocs import main; main()', *args], cwd=self.directory, text=True, capture_output=True)
+        return subprocess.run([sys.executable, '-c', 'from deltadocs import main; main()', *args], cwd=self.directory, stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=60)
 
     def test_exports(self):
         for mode in ('basic', 'full'):

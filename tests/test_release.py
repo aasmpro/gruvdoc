@@ -1,6 +1,8 @@
 """Repository release safety and recovery, without publishing real releases."""
 
 import json
+import os
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -100,6 +102,40 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn("err", self.runner.log.read_text())
         with self.assertRaisesRegex(ReleaseError, "Command failed"):
             self.runner.run(sys.executable, "-c", "raise SystemExit(2)", live=True)
+
+    def test_commands_cannot_inherit_an_interactive_terminal(self):
+        import pty
+
+        # A non-TTY test runner cannot reproduce the maintainer's terminal.
+        master, slave = pty.openpty()
+        self.addCleanup(os.close, master)
+        self.addCleanup(os.close, slave)
+        for live in (False, True):
+            with self.subTest(live=live):
+                child = 'import sys; assert not sys.stdin.isatty(); assert sys.stdin.read() == ""; print("stdin closed")'
+                parent = (
+                    f"import sys; sys.path.insert(0, {str(ROOT / 'scripts')!r}); "
+                    "from release_support import Runner; "
+                    "assert sys.stdin.isatty(); "
+                    f'Runner({str(self.root)!r}).run(sys.executable, "-c", {child!r}, live={live!r}); '
+                    'print("completed")'
+                )
+                result = subprocess.run(
+                    [sys.executable, "-c", parent],
+                    stdin=slave,
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("completed", result.stdout)
+
+    def test_buffered_commands_can_still_receive_explicit_input(self):
+        value = self.runner.run(
+            sys.executable, "-c", "import sys; print(sys.stdin.read())", input="payload"
+        )
+        self.assertEqual(value, "payload")
 
     def test_clean_staged_and_untracked(self):
         require_clean(self.runner)
