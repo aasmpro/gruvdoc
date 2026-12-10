@@ -1,9 +1,9 @@
 {
-  "deltadocs_version": "2.2.1",
+  "deltadocs_version": "2.3.0",
   "format": 1,
   "hashes": {
     "LICENSE.txt": "5fc5a2d375ec8bbdf9c3400edaeb24227e3974bcf1cc18f365fd801f221829c5",
-    "SKILL.md": "3f102e9a6262e51b22ca44e76c34af924a7268c84155c865be41efd3adf7dd16",
+    "SKILL.md": "7ff799f77ca564c34da7cabd5f095a7def5e232d343811570e92b359f6a82fdb",
     "assets/templates/api.md": "e4c0b57c8b05d7342b42f5cdde74aef2b55e44ccdd152cfe4cdf9afbcd5330a9",
     "assets/templates/changelog.md": "fc5d8da78cab91b50eaa4abcd5daa9cb04a56cda318b46480fb20c55dee76374",
     "assets/templates/configuration.md": "f3e8ab9eed28a4563d192db4d8ca4665993e3dc3bbb26ee36ed68db570987bc1",
@@ -28,6 +28,6 @@
     "references/validation.md": "2635ee1eb867a6d7aa88586dc53c80086c3942bfb64a1e6b6f330ac7df1501ff"
   },
   "name": "deltadocs",
-  "skill_version": "2.2.1",
+  "skill_version": "2.3.0",
   "source": "deltadocs-python"
 }
