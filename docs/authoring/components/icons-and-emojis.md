@@ -202,8 +202,8 @@ A file at `overrides/.icons/acme/rocket.svg` then becomes `:acme-rocket:`.
 Registered local content icons take priority over packaged and remote icons.
 Use the same index and generator when configuring the emoji extension with
 `[project].defaults = false`. DeltaDocs also extends the original
-`zensical.extensions.emoji.twemoji` index during build and serve, so older full
-config exports gain the added sets. Other custom emoji indexes remain unchanged.
+`zensical.extensions.emoji.twemoji` index during build and serve. Other custom
+emoji indexes remain unchanged.
 
 ## Updating the bundled subset
 

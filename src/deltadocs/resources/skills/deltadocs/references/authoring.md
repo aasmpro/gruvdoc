@@ -7,6 +7,11 @@ only when it fits. A small project does not need every document type.
 
 ## Make the page useful immediately
 
+Use familiar words, short sentences, and precise instructions. State the main
+point first. Explain technical terms only when needed. Remove repeated ideas,
+obvious explanations, and unnecessary options or caveats. Keep details that
+readers need to act correctly; link to deeper references for the rest.
+
 Lead with a short explanation of what the reader can accomplish and why it
 matters. Organize guides around reader actions, with headings such as “Get
 started”, “Choose a color scheme”, or “Migrate to DeltaDocs”. Keep the voice
@@ -41,6 +46,22 @@ or “all schemes and palette tables”. Keep enough context for the current tas
 on the page, then link to advanced options and troubleshooting. Avoid vague
 “click here” links, repeated conclusions, generic praise, and unneeded caveats.
 
+## Use authoring features where they help
+
+Use the supported [Markdown components](markdown.md) when they make an explanation
+clearer or reduce repetition:
+
+- Use diagrams to explain flows, relationships, or architecture.
+- Use tables to compare options, settings, or structured data.
+- Use content tabs to group related code examples, languages, or alternatives
+  within a section instead of stacking separate code blocks. Keep sequential
+  steps visible when readers need to follow all of them.
+- Use admonitions for useful warnings or notes and other components when they
+  serve the reader's task.
+
+Keep examples short and labels clear. Verify component syntax against the
+Markdown reference. Use plain prose or a single code block when that is enough.
+
 ## Match the document to the task
 
 For getting started, installation and quickstarts, verify commands in a clean
@@ -61,7 +82,13 @@ from authoritative definitions; document combinations and examples separately.
 For architecture/concepts explain decisions and tradeoffs supported by source.
 For troubleshooting pair an observed symptom with a diagnostic and remedy.
 For migration and changelogs compare actual versions and classify compatibility
-changes. Contribution guides use the repository's existing development commands.
+changes. Generated changelogs describe released changes: read the current version
+from authoritative project metadata and use a `v`-prefixed release heading
+(for example, `v2.2.1`), never
+"Unreleased". Keep previous release sections intact, newest first. If the current
+version already has a section, update it rather than creating a duplicate. Do not
+invent versions or release dates.
+Contribution guides use the repository's existing development commands.
 
 Draft concise prose, add verified examples and descriptive cross-references,
 then update navigation only when needed. Separate implemented, experimental,

@@ -4,9 +4,9 @@ icon: lucide/arrow-right-left
 
 # Configuration compatibility
 
-DeltaDocs accepts native engine settings and the older nested project layout.
+DeltaDocs accepts native Zensical settings, including nested project sections.
 Migration writes the short sections documented in [Configs](configs.md).
-Use [Migration](migration.md) to convert a file and update earlier appearance settings.
+Use [Migration](migration.md) to convert a native engine configuration.
 
 ## Native settings and DeltaDocs sections
 
@@ -52,8 +52,3 @@ Passing a value through does not implement a missing capability. See
 [engine and integration compatibility](../usage/compatibility.md) for runtime
 requirements and integration limits. Full config exports include commented
 optional integrations; they stay disabled until configured.
-
-The earlier shared theme.diagrams.border table remains a fallback. Prefer
-theme.style.diagram_border; see [appearance migration](migration.md#update-appearance-settings).
-The misspelling inherite is still accepted for diagram palette inheritance;
-use inherit in new files.

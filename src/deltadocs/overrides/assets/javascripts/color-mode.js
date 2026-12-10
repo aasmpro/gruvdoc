@@ -6,7 +6,14 @@
   let preference;
   try { if (switchable) preference = localStorage.getItem(key); } catch { /* Storage may be disabled. */ }
   function apply(mode) {
-    document.documentElement.dataset.deltadocsColorMode = mode;
+    const root = document.documentElement;
+    if (root.dataset.deltadocsColorMode !== mode) {
+      root.classList.add("deltadocs-theme-switching");
+      root.dataset.deltadocsColorMode = mode;
+      // Commit the new colors with transitions disabled before restoring them.
+      void root.offsetHeight;
+      root.classList.remove("deltadocs-theme-switching");
+    }
     document.querySelectorAll(".deltadocs-color-toggle").forEach(button => {
       const label = `Switch to ${mode === "dark" ? "light" : "dark"} mode`;
       button.setAttribute("aria-label", label);

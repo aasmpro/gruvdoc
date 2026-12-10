@@ -37,3 +37,11 @@
 .deltadocs-color-toggle__moon { display: none; }
 [data-deltadocs-color-mode="light"] .deltadocs-color-toggle__sun { display: none; }
 [data-deltadocs-color-mode="light"] .deltadocs-color-toggle__moon { display: inline; }
+
+/* Theme changes apply immediately, including content tabs and pseudo-elements. */
+html.deltadocs-theme-switching,
+html.deltadocs-theme-switching *,
+html.deltadocs-theme-switching *::before,
+html.deltadocs-theme-switching *::after {
+  transition: none !important;
+}

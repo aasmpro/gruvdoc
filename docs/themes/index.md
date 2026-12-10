@@ -2,12 +2,6 @@
 icon: lucide/palette
 ---
 
-# Overview
-
-Choose a color scheme with `theme.palette.scheme`. Gruvbox is the default.
-
-## Configuration
-
 ```toml
 [theme.palette]
 scheme = "gruvbox"
@@ -25,72 +19,49 @@ Use dark/light configuration pairs to select colors per display mode.
 and omitted from the family tables. See [color settings](colors.md)
 for background, text, and transparency options.
 
-Use **Apply** beside a scheme below or on its family page to preview it across these
+Use **Apply** beside a scheme on its family page to preview it across these
 docs. Your browser remembers the preview; **Reset** in the activation toast restores the
 configured site palette. The light/dark toggle still works. This does not
 change your `deltadocs.toml`.
 
 Try the [theme playground](playground.md) to preview colors, typography, and icons.
 
-## Available schemes
+## Customize with AI
 
-| Family | Scheme | Good for |
-| --- | --- | --- |
-| [Gruvbox](gruvbox.md) | `gruvbox` | dark, light |
-| [Catppuccin](catppuccin.md) | `catppuccin-mocha` | dark |
-| [Catppuccin](catppuccin.md) | `catppuccin-macchiato` | dark |
-| [Catppuccin](catppuccin.md) | `catppuccin-frappe` | dark |
-| [Catppuccin](catppuccin.md) | `catppuccin-latte` | light |
-| [Tokyo Night](tokyo-night.md) | `tokyo-night` | dark |
-| [Tokyo Night](tokyo-night.md) | `tokyo-night-storm` | dark |
-| [Tokyo Night](tokyo-night.md) | `tokyo-night-moon` | dark |
-| [Tokyo Night](tokyo-night.md) | `tokyo-night-day` | light |
-| [Dracula](dracula.md) | `dracula` | dark |
-| [Nord](nord.md) | `nord-dark` | dark |
-| [Nord](nord.md) | `nord-light` | light |
-| [One Dark](one-dark.md) | `one-dark` | dark |
-| [One Dark](one-dark.md) | `one-light` | light |
-| [Monokai](monokai.md) | `monokai` | dark |
-| [Solarized](solarized.md) | `solarized-dark` | dark |
-| [Solarized](solarized.md) | `solarized-light` | light |
-| [Rosé Pine](rose-pine.md) | `rose-pine-main` | dark |
-| [Rosé Pine](rose-pine.md) | `rose-pine-moon` | dark |
-| [Rosé Pine](rose-pine.md) | `rose-pine-dawn` | light |
-| [Everforest](everforest.md) | `everforest-medium` | dark, light |
-| [Everforest](everforest.md) | `everforest-hard` | dark, light |
-| [Everforest](everforest.md) | `everforest-soft` | dark, light |
-| [Ayu](ayu.md) | `ayu-dark` | dark |
-| [Ayu](ayu.md) | `ayu-mirage` | dark |
-| [Ayu](ayu.md) | `ayu-light` | light |
-| [Kanagawa](kanagawa.md) | `kanagawa-wave` | dark |
-| [Kanagawa](kanagawa.md) | `kanagawa-dragon` | dark |
-| [Kanagawa](kanagawa.md) | `kanagawa-lotus` | light |
-| [GitHub](github.md) | `github-dark` | dark |
-| [GitHub](github.md) | `github-light` | light |
-| [GitHub](github.md) | `github-dimmed` | dark |
-| [Material Theme](material-theme.md) | `material` | dark |
-| [Material Theme](material-theme.md) | `material-darker` | dark |
-| [Material Theme](material-theme.md) | `material-palenight` | dark |
-| [Material Theme](material-theme.md) | `material-lighter` | light |
-| [Material Theme](material-theme.md) | `material-ocean` | dark |
-| [Palenight](palenight.md) | `palenight` | dark |
-| [Horizon](horizon.md) | `horizon-dark` | dark |
-| [Horizon](horizon.md) | `horizon-light` | light |
-| [Tomorrow](tomorrow.md) | `tomorrow-night` | dark |
-| [Tomorrow](tomorrow.md) | `tomorrow-night-eighties` | dark |
-| [Tomorrow](tomorrow.md) | `tomorrow-light` | light |
-| [Tomorrow](tomorrow.md) | `tomorrow-night-blue` | dark |
-| [Tomorrow](tomorrow.md) | `tomorrow-night-bright` | dark |
-| [Nightfox](nightfox.md) | `nightfox` | dark |
-| [Nightfox](nightfox.md) | `duskfox` | dark |
-| [Nightfox](nightfox.md) | `nordfox` | dark |
-| [Nightfox](nightfox.md) | `terafox` | dark |
-| [Nightfox](nightfox.md) | `carbonfox` | dark |
-| [Nightfox](nightfox.md) | `dayfox` | light |
-| [Nightfox](nightfox.md) | `dawnfox` | light |
-| [Doom One](doom-one.md) | `doom-one` | dark, light |
-| [SynthWave ’84](synthwave-84.md) | `synthwave-84` | dark |
-| [Night Owl](night-owl.md) | `night-owl` | dark, light |
+[Install the DeltaDocs agent skill](../setup/agent-skill.md), then give your coding
+assistant one of these prompts. Replace the bracketed details with your own.
+
+=== "Match a design system"
+
+    ```text
+    Use the DeltaDocs skill to style this documentation site from my design system
+    at [file, folder, or URL]. Match its colors, fonts, borders, and logo in light
+    and dark modes. Use DeltaDocs settings first and add CSS only where needed.
+    Check the result on mobile and desktop, then run a strict build. Summarize
+    the changes and any design details that could not be matched.
+    ```
+
+=== "Create a look"
+
+    ```text
+    Use the DeltaDocs skill to create a theme for this documentation site.
+    I want [a calm, minimal look], with [blue accents], [readable sans-serif text],
+    and [subtle borders]. Support light and dark modes. Choose a bundled scheme
+    as a starting point and use DeltaDocs settings first. Check readability on
+    mobile and desktop, then run a strict build.
+    ```
+
+=== "Adjust the current theme"
+
+    ```text
+    Use the DeltaDocs skill to adjust this site's current theme: [make the
+    backgrounds opaque, soften the accent colors, and use rounded borders].
+    Keep the rest of the design. Check light and dark modes on mobile and
+    desktop, then run a strict build and summarize what changed.
+    ```
+
+Include brand assets or a reference screenshot when available. Use the
+[playground](playground.md) to explore preferences before asking for changes.
 
 ## Display modes
 
@@ -117,17 +88,20 @@ loaded and keeps its scroll position; the existing diagram remains visible
 until its replacement is ready.
 
 Each scheme provides both dark and light neutral scales. Source colors
-stay exact; missing neutral levels are interpolated and marked **generated**
-in the palette tables.
+stay exact.
 
-“Good for” lists the source theme’s UI styles. A dark-only source
+On family pages, “Good for” lists the source theme’s UI styles. A dark-only source
 can still supply light neutral colors. See the [source audit](../contributing/palette-sources.md)
 for mappings and generated levels.
 
 ## Palette arrays
 
-Each entry selects its own scheme, using a single name or the dark/light table
-shown above. Media queries and native toggle settings are preserved:
+Use palette arrays when each palette needs its own colors, media query, or
+native toggle label and icon. For different light and dark schemes alone, use
+the simpler [display mode configuration](#display-modes).
+
+Each `[[theme.palette]]` starts a separate palette entry. This example selects
+an entry using the system preference and adds a native toggle between them:
 
 ```toml
 [[theme.palette]]
@@ -141,16 +115,12 @@ media = "(prefers-color-scheme: light)"
 toggle = { icon = "material/weather-night", name = "Switch to Mocha" }
 ```
 
-The native palette selector chooses the scheme; the DeltaDocs light/dark control
-chooses its display mode. Mermaid diagrams refresh in place when either setting
-changes, keeping the page and scroll position intact.
+Each entry accepts the same color and tint settings as a single palette, including
+`scheme = { dark = "catppuccin-mocha", light = "catppuccin-latte" }`.
 
-## Updating existing configs
-
-Replace `scheme = "catppuccin"` plus `variant = "mocha"` with
-`scheme = "catppuccin-mocha"` and remove `variant`. Gruvbox keeps
-`scheme = "gruvbox"` without a contrast-variant setting. Old palette `variant`
-fields produce a config error rather than being ignored.
+The native palette toggle selects an entry. The DeltaDocs light/dark control
+selects the display mode within that entry. Mermaid diagrams refresh when either
+changes without reloading the page.
 
 Pinned source and license metadata ship under `resources/palettes`; builds do not
 download color data. See [customization](customization.md) and

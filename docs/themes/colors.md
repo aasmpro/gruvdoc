@@ -328,8 +328,6 @@ raw `--color-*` values chooses its own mixing; the built-in `color-*` and
 
 Selected text keeps its original foreground color; its selection background
 uses the primary background tint. Diagram overrides leave site UI tints alone.
-See [site borders](customization.md#set-site-borders) for border color inheritance
-and [appearance migration](../setup/migration.md#update-appearance-settings)
-for the final setting names.
+See [site borders](customization.md#set-site-borders) for border color inheritance.
 
 Explicit diagram `themeVariables` retain their precedence over generated tints.

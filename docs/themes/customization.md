@@ -6,7 +6,7 @@ icon: lucide/paintbrush
 
 Choose an [included theme](index.md), then customize its
 [colors](colors.md), [diagrams](../authoring/components/diagrams.md#diagram-configuration), [fonts](fonts.md),
-[footer](footer.md), [icon set](../authoring/components/icons-and-emojis.md#default-icon-set),
+[footer](../authoring/components/footer.md), [icon set](../authoring/components/icons-and-emojis.md#default-icon-set),
 or [admonitions](../authoring/components/admonitions.md).
 These settings do not require copying the theme.
 
@@ -69,11 +69,6 @@ settings such as `[theme.diagrams.flowchart].border`. Diagram radius applies
 to rectangular main shapes; circles and custom path geometry keep their shape.
 Axes, connectors, and structural section boundaries retain their own styling.
 See [diagram settings](../authoring/components/diagrams.md#diagram-settings).
-
-The older `[theme.diagrams].border` is accepted as a compatibility fallback:
-it overrides inherited site fields, while `theme.style.diagram_border` takes
-precedence over it. Move shared diagram settings to `theme.style` for new
-configurations; see [appearance migration](../setup/migration.md#update-appearance-settings).
 
 ## Add CSS and JavaScript
 

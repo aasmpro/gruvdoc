@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 256 256" role="img" aria-labelledby="white-line-title">
-  <title id="white-line-title">White equilateral triangle — line version</title>
-  <path d="M128 32 238.851252 224H17.148748Z M128 67.555556 208.059237 206.222222H47.940763Z" fill="#fff" fill-rule="evenodd" />
+  <title id="white-line-title">DeltaDocs right-pointing mark</title>
+  <path transform="rotate(90 128 128)" d="M128 32 238.851252 224H17.148748Z M128 67.555556 208.059237 206.222222H47.940763Z" fill="#fff" fill-rule="evenodd" />
 </svg>

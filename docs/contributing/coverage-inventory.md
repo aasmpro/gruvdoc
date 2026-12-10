@@ -41,9 +41,9 @@ This inventory tracks the packaged defaults. Linked guides explain configuration
 | `theme.font.text` | [Guide](../setup/configs.md) |
 | `theme.font.code` | [Guide](../setup/configs.md) |
 | `theme.font.diagram` | [Guide](../setup/configs.md) |
-| `theme.diagrams.border.size` | [Guide](../setup/configs.md) |
-| `theme.diagrams.border.color` | [Guide](../setup/configs.md) |
-| `theme.diagrams.border.radius` | [Guide](../setup/configs.md) |
+| `theme.style.diagram_border.size` | [Guide](../setup/configs.md) |
+| `theme.style.diagram_border.color` | [Guide](../setup/configs.md) |
+| `theme.style.diagram_border.radius` | [Guide](../setup/configs.md) |
 | `theme.admonitions.color` | [Guide](../setup/configs.md) |
 | `theme.admonitions.note.color` | [Guide](../setup/configs.md) |
 | `theme.admonitions.note.icon` | [Guide](../setup/configs.md) |

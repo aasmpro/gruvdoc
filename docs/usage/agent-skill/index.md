@@ -29,9 +29,8 @@ DeltaDocs version, read relevant references, make targeted changes and execute
 validation. It does not grant deployment permission. Review the agent's diff and
 reported checks as you would other code changes.
 
-For older versions without `deltadocs --version`, read
-`importlib.metadata.version("deltadocs")` in the project environment. When package
-and skill versions differ, verify implementation before following newer examples.
+Check the installed version with `deltadocs --version`. When package and skill
+versions differ, verify implementation before following examples.
 
 ## Templates and checks
 

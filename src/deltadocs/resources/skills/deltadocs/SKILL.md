@@ -24,8 +24,7 @@ Use its existing capabilities before adding tools or dependencies.
 
 Understand the requested outcome. Inspect project instructions, README,
 package metadata, source APIs, documentation, deltadocs.toml, overrides, and CI.
-Use the project's existing environment; run `deltadocs --version` (or Python's
-`importlib.metadata.version("deltadocs")` for older CLIs) and command help.
+Use the project's existing environment; run `deltadocs --version` and command help.
 This skill describes the package version in frontmatter. If versions differ,
 verify relevant commands, defaults, and implementation before changing files.
 Do not upgrade the package merely to match the skill.
@@ -43,7 +42,7 @@ Read only the references needed for the task:
 | Initialize a repository or use setup | [Setup](references/setup.md) |
 | Edit configuration or discover exact defaults | [Configuration](references/configuration.md) |
 | Organize pages and navigation | [Architecture](references/architecture.md) |
-| Import docs or update earlier appearance settings | [Migration](references/migration.md) |
+| Import docs from another engine | [Migration](references/migration.md) |
 | Brand a site or override templates | [Themes](references/themes.md) |
 | Customize colors or contribute palettes | [Palettes](references/palettes.md) |
 | Use supported Markdown and components | [Markdown](references/markdown.md) |
@@ -58,6 +57,16 @@ Adapt the [document templates](assets/templates/index.md) and its sibling
 files when useful; replace all placeholders and remove irrelevant sections.
 
 ## Writing style
+
+Always use simple, precise wording and get straight to the point. Include only
+what readers need to complete the task or understand the behavior. Remove filler,
+repetition, unnecessary jargon, and detail that adds complexity without helping.
+Keep required steps, exact technical names, and meaningful limitations.
+
+Use supported authoring features when they make content easier to understand or
+scan: diagrams for flows and relationships, tables for comparing options or data,
+and content tabs for related code examples or alternative implementations.
+Choose features for clarity and keep the page simple.
 
 Write practical, task-led pages with a brief purpose, a usable example, and
 nearby explanations of the result. Prefer action headings, short paragraphs,

@@ -43,7 +43,7 @@ Omitted color follows active text without tinting; explicit colors accept
 background, primary, accent, palette names, or hex and follow foreground tint.
 The literal `"foreground"` is rejected. Defaults are size `"0"` and radius
 `"0.2rem"`. `diagram_border` inherits each omitted field; per-type overrides
-win. Legacy shared `theme.diagrams.border` is a fallback below diagram_border.
+win.
 
 Borders apply to colored surfaces plus tab content and table grids. The header
 has only a bottom border and no radius. Tab content has side/bottom borders,

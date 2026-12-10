@@ -2,7 +2,7 @@
 
 ## Read authoritative definitions
 
-DeltaDocs accepts short top-level sections and older nested `[project.*]`
+DeltaDocs accepts short top-level sections and native Zensical `[project.*]`
 sections. Short sections override corresponding nested values. Within project,
 name/url/author/description alias site_name/site_url/site_author/site_description.
 Defaults recursively merge tables; explicit lists and scalars replace defaults.
@@ -106,11 +106,10 @@ primary = { dark = "light-blue", light = "dark-blue" }
 Appearance values use independent roles: base `text` and `background` remain
 unchanged; foreground tint defaults to 100. Both keys are required for tint
 mode tables; finite percentages from 0 to 100, including decimals, are valid.
-Earlier `background_tint`, `colors_tint`, and `color_tint` names are not aliases.
 
-Border field precedence is site border, legacy `theme.diagrams.border`,
-`theme.style.diagram_border`, then per-type border. Omit color to follow active
-text without tinting. Remove explicit `color = "foreground"` from old files.
+Border field precedence is site border, `theme.style.diagram_border`, then
+per-type border. Omit color to follow active text without tinting. The literal
+`color = "foreground"` is invalid.
 
 Quote extension keys containing dots, for example `"pymdownx.tabbed"`.
 TOML tables cannot be declared twice. Unknown repo/nav/footer keys raise errors;

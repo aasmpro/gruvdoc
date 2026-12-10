@@ -91,6 +91,7 @@ Components = [
     { "Content tabs" = "authoring/components/content-tabs.md" },
     { "Data tables" = "authoring/components/data-tables.md" },
     { Diagrams = "authoring/components/diagrams.md" },
+    { Footer = "authoring/components/footer.md" },
     { Footnotes = "authoring/components/footnotes.md" },
     { Formatting = "authoring/components/formatting.md" },
     { Grids = "authoring/components/grids.md" },
@@ -112,7 +113,6 @@ Configuration = [
     { Customization = "themes/customization.md" },
     { Colors = "themes/colors.md" },
     { Fonts = "themes/fonts.md" },
-    { Footer = "themes/footer.md" },
 ]
 
 [[nav.items.Themes]]

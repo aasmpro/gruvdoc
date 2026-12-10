@@ -303,7 +303,7 @@ Start with shared defaults and override what you need in `deltadocs.toml`. The s
 
 ### Customize the theme
 
-Customize [colors and content utilities](themes/colors.md), [fonts](themes/fonts.md), [footer notes and social links](themes/footer.md), your logo, and favicon. Add CSS, JavaScript, or individual template overrides while keeping the packaged theme up to date.
+Customize [colors and content utilities](themes/colors.md), [fonts](themes/fonts.md), [footer notes and social links](authoring/components/footer.md), your logo, and favicon. Add CSS, JavaScript, or individual template overrides while keeping the packaged theme up to date.
 
 [Customization guide :lucide-arrow-right:](themes/customization.md)
 

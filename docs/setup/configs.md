@@ -16,8 +16,8 @@ lists. With defaults = false, the engine supplies its own defaults and requires
 an explicit project name. Paths are relative to the configuration file unless
 stated otherwise. Asset paths are relative to docs_dir.
 
-See [configuration compatibility](compatibility.md) for native names and older
-layouts, and [migration](migration.md) for converting an existing configuration.
+See [configuration compatibility](compatibility.md) for native Zensical names and
+layouts, and [migration](migration.md) for converting a native configuration.
 Plugin, extension, Mermaid option, icon-role, and extra tables have open keys:
 their values depend on the selected integration or template. The open forms are
 listed below alongside DeltaDocs' fixed settings.
@@ -1150,7 +1150,7 @@ options = { sequence = { actorMargin = 60 } }
 
 ## Footer
 
-Use [footer]. Lists can also use repeated [[footer.note]] or [[footer.social]] tables. See [footer](../themes/footer.md).
+Use [footer]. Lists can also use repeated [[footer.note]] or [[footer.social]] tables. See [footer](../authoring/components/footer.md).
 
 <table markdown="1">
 <thead><tr><th>key</th><th>default</th><th>accepts</th><th>example</th></tr></thead>

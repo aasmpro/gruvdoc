@@ -29,7 +29,7 @@ Plugin and extension values can pass through the loader. That does not guarantee
 ## Configuration imports
 
 See [configuration compatibility](../setup/compatibility.md) for native-to-DeltaDocs
-setting mappings and accepted older layouts.
+setting mappings and supported native layouts.
 
 Setup recognizes `zensical.toml` after `deltadocs.toml` and before MkDocs YAML files. This is a compatibility filename; normal DeltaDocs projects use `deltadocs.toml`.
 

@@ -81,7 +81,7 @@ Diagrams are centered when they fit and scroll horizontally when they are wider 
 
 ## Footer
 
-DeltaDocs renders a configurable list of footer text items with optional icons and links, automatic dividers, and a custom layout for social links. See [footer customization](../themes/footer.md) for settings and examples.
+DeltaDocs renders a configurable list of footer text items with optional icons and links, automatic dividers, and a custom layout for social links. See [footer customization](../authoring/components/footer.md) for settings and examples.
 
 ## Authoring and publishing
 
