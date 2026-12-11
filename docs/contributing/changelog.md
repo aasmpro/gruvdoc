@@ -6,7 +6,9 @@ icon: lucide/history
 
 ## v2.3.1
 
-No committed changes since the preceding release.
+### Added
+
+- simplify release script ([0f669c33](https://github.com/aasmpro/gruvdoc/commit/0f669c33b06b0a7c2a9945036d26536996b1fa92))
 
 ## v2.3.0
 
