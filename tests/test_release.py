@@ -1,21 +1,20 @@
-"""Repository release safety and recovery, without publishing real releases."""
+"""Exercise local release modes and Git publication using disposable repositories."""
 
 import json
-import os
-import subprocess
+import shutil
 import sys
-import tarfile
 import tempfile
+import threading
 import unittest
-import zipfile
 from contextlib import redirect_stdout
-from io import BytesIO, StringIO
+from io import StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import release  # noqa: E402 -- repository scripts are deliberately outside the package
+import check_release  # noqa: E402
+import release  # noqa: E402
 import release_ci  # noqa: E402
 from release_support import (  # noqa: E402
     CHANGELOG,
@@ -25,14 +24,9 @@ from release_support import (  # noqa: E402
     ReleaseError,
     Runner,
     check_versions,
-    digest,
     refresh_skill,
     release_lock,
-    require_clean,
     semver,
-    verify_distributions,
-    verify_pypi,
-    write_json,
 )
 
 
@@ -40,13 +34,15 @@ class RepositoryTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        self.base = Path(temporary.name)
+        self.root = self.base / "checkout"
+        self.root.mkdir()
         self.runner = Runner(self.root)
-        self.output = redirect_stdout(StringIO())
-        self.output.__enter__()
-        self.addCleanup(self.output.__exit__, None, None, None)
+        output = redirect_stdout(StringIO())
+        output.__enter__()
+        self.addCleanup(output.__exit__, None, None, None)
         self.runner.git("init", "-b", "master")
-        self.runner.git("config", "user.email", "release-test@example.invalid")
+        self.runner.git("config", "user.email", "test@example.invalid")
         self.runner.git("config", "user.name", "Release Test")
         (self.root / "pyproject.toml").write_text(
             '[project]\nname="deltadocs"\nversion="1.2.3"\n'
@@ -54,621 +50,745 @@ class RepositoryTests(unittest.TestCase):
         (self.root / "uv.lock").write_text(
             '[[package]]\nname="deltadocs"\nversion="1.2.3"\nsource={editable="."}\n'
         )
-        source = self.root / SKILL
-        source.mkdir(parents=True)
-        (source / "SKILL.md").write_text(
+        path = self.root / SKILL / "SKILL.md"
+        path.parent.mkdir(parents=True)
+        path.write_text(
             '---\ncompatibility: Bundled for DeltaDocs 1.2.3 with Zensical.\nmetadata:\n  version: "1.2.3"\n  deltadocs-version: "1.2.3"\n---\n'
         )
-        (self.root / CHANGELOG).parent.mkdir(parents=True)
-        (self.root / CHANGELOG).write_text(
-            "---\nicon: lucide/history\n---\n\n# Changelog\n\n## v1.2.3\n\nOld notes.\n"
-        )
+        path = self.root / CHANGELOG
+        path.parent.mkdir(parents=True)
+        path.write_text("# Changelog\n\n## v1.2.3\n\nOld notes.\n")
         refresh_skill(self.root, "1.2.3")
+        (self.root / ".gitignore").write_text("ignored/\n")
+        (self.root / "tracked").write_text("original")
+        (self.root / "deleted").write_text("delete me")
         self.commit()
         self.runner.git("tag", "v1.2.3")
 
-    def commit(self):
-        self.runner.git("add", ".")
-        self.runner.git("commit", "-m", "test fixture")
+    def commit(self, message="fixture"):
+        self.runner.git("add", "-A")
+        self.runner.git("commit", "-m", message)
         return self.runner.git("rev-parse", "HEAD")
 
-    def coordinator(self):
-        obj = object.__new__(release.Release)
-        obj.runner = self.runner
-        obj.directory = self.root / ".git/deltadocs-release"
-        obj.directory.mkdir(exist_ok=True)
-        obj.repository = "example/deltadocs"
-        obj.branch = "master"
-        obj.github = Mock()
-        obj.state = {
-            "format": 1,
-            "version": "1.2.4",
-            "repository": obj.repository,
-            "branch": "master",
-            "base_tag": "v1.2.3",
-            "base_sha": self.runner.git("rev-parse", "HEAD"),
-        }
-        return obj
+    def remote(self):
+        remote = self.base / "origin.git"
+        self.runner.run("git", "init", "--bare", "--initial-branch=master", remote)
+        self.runner.git("remote", "add", "origin", str(remote))
+        self.runner.git("push", "origin", "master", "--tags")
+        return remote
 
-    def test_streaming_preserves_stdout_and_logs_stderr(self):
-        self.runner.log = self.root / ".git/stream.log"
-        value = self.runner.run(
-            sys.executable,
-            "-c",
-            'import sys; print("out"); print("err", file=sys.stderr)',
-            live=True,
-        )
-        self.assertEqual(value, "out")
-        self.assertIn("err", self.runner.log.read_text())
-        with self.assertRaisesRegex(ReleaseError, "Command failed"):
-            self.runner.run(sys.executable, "-c", "raise SystemExit(2)", live=True)
+    def dirty(self):
+        (self.root / "tracked").write_text("staged")
+        self.runner.git("add", "tracked")
+        (self.root / "tracked").write_text("unstaged")
+        (self.root / "untracked").write_text("new")
+        (self.root / "deleted").unlink()
+        (self.root / "ignored").mkdir()
+        (self.root / "ignored/cache").write_text("ignored")
 
-    def test_commands_cannot_inherit_an_interactive_terminal(self):
-        import pty
-
-        # A non-TTY test runner cannot reproduce the maintainer's terminal.
-        master, slave = pty.openpty()
-        self.addCleanup(os.close, master)
-        self.addCleanup(os.close, slave)
-        for live in (False, True):
-            with self.subTest(live=live):
-                child = 'import sys; assert not sys.stdin.isatty(); assert sys.stdin.read() == ""; print("stdin closed")'
-                parent = (
-                    f"import sys; sys.path.insert(0, {str(ROOT / 'scripts')!r}); "
-                    "from release_support import Runner; "
-                    "assert sys.stdin.isatty(); "
-                    f'Runner({str(self.root)!r}).run(sys.executable, "-c", {child!r}, live={live!r}); '
-                    'print("completed")'
-                )
-                result = subprocess.run(
-                    [sys.executable, "-c", parent],
-                    stdin=slave,
-                    capture_output=True,
-                    text=True,
-                    timeout=10,
-                    check=False,
-                )
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn("completed", result.stdout)
-
-    def test_buffered_commands_can_still_receive_explicit_input(self):
-        value = self.runner.run(
-            sys.executable, "-c", "import sys; print(sys.stdin.read())", input="payload"
-        )
-        self.assertEqual(value, "payload")
-
-    def test_clean_staged_and_untracked(self):
-        require_clean(self.runner)
-        path = self.root / "new.txt"
-        path.write_text("change")
-        with self.assertRaisesRegex(ReleaseError, "not clean"):
-            require_clean(self.runner)
-        self.runner.git("add", "new.txt")
-        with self.assertRaisesRegex(ReleaseError, "not clean"):
-            require_clean(self.runner)
-        self.commit()
-        require_clean(self.runner)
-        path.write_text("edited")
-        with self.assertRaisesRegex(ReleaseError, "not clean"):
-            require_clean(self.runner)
-
-    def test_operation_paths_resolve_against_repository(self):
-        (self.root / ".git/rebase-merge").mkdir()
-        with self.assertRaisesRegex(ReleaseError, "Git operation"):
-            require_clean(self.runner)
-
-    def test_versions_and_managed_copy(self):
-        self.assertEqual(check_versions(self.root), "1.2.3")
-        target = self.root / LOCAL_SKILL / "SKILL.md"
-        target.write_text("stale")
-        with self.assertRaisesRegex(ReleaseError, "differs"):
-            check_versions(self.root)
-        refresh_skill(self.root, "1.2.3")
-        self.assertEqual(check_versions(self.root), "1.2.3")
-        (self.root / SKILL / "SKILL.md").write_text('  version: "9.0.0"')
-        with self.assertRaisesRegex(ReleaseError, "metadata"):
-            check_versions(self.root)
-
-    def test_local_skill_symlinks_are_rejected(self):
-        (self.root / LOCAL_SKILL / "extra").symlink_to(self.root / "pyproject.toml")
-        with self.assertRaisesRegex(ReleaseError, "symlinks"):
-            refresh_skill(self.root, "1.2.3")
-
-    def test_manifest_paths_cannot_delete_external_files(self):
-        marker = self.root / LOCAL_SKILL / ".deltadocs-skill.json"
-        data = json.loads(marker.read_text())
-        data["hashes"]["../../../../pyproject.toml"] = "0" * 64
-        write_json(marker, data)
-        with self.assertRaisesRegex(ReleaseError, "Unsafe"):
-            refresh_skill(self.root, "1.2.3")
-        self.assertTrue((self.root / "pyproject.toml").exists())
-
-    def test_changelog_replacement_preserves_frontmatter_and_history(self):
-        for notes in ("### Fixed\n\n- First.", "### Fixed\n\n- Second."):
-            release.update_changelog(self.root, "1.2.4", notes)
-        text = (self.root / CHANGELOG).read_text()
-        self.assertTrue(text.startswith("---\nicon:"))
-        self.assertEqual(text.count("## v1.2.4"), 1)
-        self.assertIn("## v1.2.3\n\nOld notes.", text)
-        self.assertNotIn("- First.", text)
-        self.assertEqual(
-            release.release_notes(self.root, "1.2.4"), "### Fixed\n\n- Second.\n"
+    def state(self):
+        return (
+            release.files(self.runner),
+            (self.root / ".git/index").read_bytes(),
+            self.runner.git("rev-parse", "HEAD"),
+            self.runner.git("tag"),
         )
 
-    def test_current_or_lower_new_version_stops_before_mutation(self):
-        obj = self.coordinator()
-        obj.branch_ready = Mock(return_value="a" * 40)
-        for version in ("1.2.3", "1.1.9"):
-            with self.assertRaisesRegex(ReleaseError, "higher"):
-                obj.start(version)
-        self.assertEqual(self.runner.git("status", "--porcelain"), "")
+    def fake_prepare(self, runner, version, notes):
+        for name in ("pyproject.toml", "uv.lock"):
+            path = runner.root / name
+            path.write_text(path.read_text().replace("1.2.3", version))
+        path = runner.root / SKILL / "SKILL.md"
+        path.write_text(path.read_text().replace("1.2.3", version))
+        refresh_skill(runner.root, version)
+        release.update_changelog(runner.root, version, notes)
+        check_versions(runner.root)
 
-    def test_wrong_branch_is_rejected(self):
-        obj = self.coordinator()
-        self.runner.git("switch", "-c", "feature")
-        with self.assertRaisesRegex(ReleaseError, "default branch"):
-            obj.branch_ready()
+    def execute(
+        self,
+        version=None,
+        publishing=False,
+        verify=None,
+        github_check=None,
+        release_creation=None,
+    ):
+        real_run = Runner.run
 
-    def test_behind_and_diverged_branches_are_rejected(self):
-        obj = self.coordinator()
-        bare = self.root / ".git/remote.git"
-        self.runner.git("init", "--bare", "-b", "master", str(bare))
-        self.runner.git("remote", "add", "origin", str(bare))
-        self.runner.git("push", "origin", "master")
-        other = self.root / ".git/other-checkout"
-        self.runner.git("clone", str(bare), str(other))
-        remote_runner = Runner(other)
-        remote_runner.git("config", "user.name", "Other")
-        remote_runner.git("config", "user.email", "other@example.invalid")
-        (other / "remote.txt").write_text("remote")
-        remote_runner.git("add", ".")
-        remote_runner.git("commit", "-m", "Remote advance")
-        remote_runner.git("push", "origin", "master")
-        with self.assertRaises(ReleaseError):
-            obj.branch_ready()
-        (self.root / "local.txt").write_text("local")
-        self.commit()
-        with self.assertRaises(ReleaseError):
-            obj.branch_ready()
-
-    def test_cold_resume_recovers_evidence_from_tag_before_release_exists(self):
-        obj = self.coordinator()
-        sha = self.runner.git("rev-parse", "HEAD")
-        self.runner.git(
-            "tag",
-            "-a",
-            "v1.2.4",
-            "-m",
-            "v1.2.4\n\nRelease-Preflight-Run: 123\nRelease-Artifact-ID: 456",
-        )
-        obj.load("1.2.4")
-        self.assertEqual(obj.state["sha"], sha)
-        self.assertEqual(obj.state["run_id"], 123)
-        self.assertEqual(obj.state["artifact_id"], 456)
-
-    def test_resume_rejects_foreign_preparation_record(self):
-        obj = self.coordinator()
-        obj.state["repository"] = "another/repository"
-        obj.save()
-        with self.assertRaisesRegex(ReleaseError, "different release"):
-            obj.load("1.2.4")
-
-    def test_monitor_selects_exact_release_tag_even_when_sha_matches(self):
-        obj = self.coordinator()
-        sha = self.runner.git("rev-parse", "HEAD")
-        wrong = {
-            "id": 1,
-            "head_sha": sha,
-            "event": "release",
-            "display_title": "Publish v9.9.9",
-            "html_url": "https://example.invalid/1",
-            "status": "completed",
-            "conclusion": "success",
-        }
-        right = dict(wrong, id=2, display_title="Publish v1.2.4")
-        obj.github.api.return_value = {"workflow_runs": [wrong, right]}
-        with patch.object(self.runner, "run") as command:
-            obj.watch_publish(sha, "v1.2.4")
-        self.assertIn("2", command.call_args.args)
-        self.assertNotIn("1", command.call_args.args)
-
-    def test_existing_tag_on_different_code_is_never_moved(self):
-        obj = self.coordinator()
-        old = self.runner.git("rev-parse", "HEAD")
-        self.runner.git("tag", "v1.2.4")
-        (self.root / "fix.txt").write_text("fix")
-        sha = self.commit()
-        obj.state.update(sha=sha, run_id=123)
-        obj.remote_tag = Mock(return_value=old)
-        with self.assertRaisesRegex(ReleaseError, "different code"):
-            obj.publish(self.root, {})
-        self.assertEqual(self.runner.git("rev-parse", "v1.2.4"), old)
-
-    def test_missing_preflight_explains_bootstrap_without_creating_release(self):
-        obj = self.coordinator()
-        obj.github.optional.return_value = None
-        with (
-            patch.object(self.runner, "run", return_value="uv 0.13.12"),
-            patch("release.shutil.which", return_value="/tool"),
-        ):
-            with self.assertRaisesRegex(ReleaseError, "git push origin master"):
-                obj.prerequisites()
-        obj.github.optional.assert_called_once_with(
-            "actions/workflows/release-preflight.yml"
-        )
-        obj.github.api.assert_not_called()
-        self.assertFalse((obj.directory / "1.2.4.json").exists())
-        self.assertIsNone(obj.local_tag("v1.2.4"))
-
-    def test_disabled_preflight_requires_enabling_workflow(self):
-        obj = self.coordinator()
-        obj.github.optional.return_value = {"state": "disabled_manually"}
-        with (
-            patch.object(self.runner, "run", return_value="uv 0.13.12"),
-            patch("release.shutil.which", return_value="/tool"),
-        ):
-            with self.assertRaisesRegex(ReleaseError, "enable"):
-                obj.prerequisites()
-        obj.github.api.assert_not_called()
-
-    def test_active_preflight_proceeds_to_access_check(self):
-        obj = self.coordinator()
-        obj.github.optional.return_value = {"state": "active"}
-        obj.github.api.return_value = {"permissions": {"push": True}}
-        with (
-            patch.object(self.runner, "run", return_value="uv 0.13.12"),
-            patch("release.shutil.which", return_value="/tool"),
-        ):
-            obj.prerequisites()
-        obj.github.api.assert_called_once_with("")
-
-    def test_existing_remote_release_stops(self):
-        obj = self.coordinator()
-        obj.branch_ready = Mock(return_value="a" * 40)
-        obj.remote_tag = Mock(return_value="a" * 40)
-        with self.assertRaisesRegex(ReleaseError, "already exists"):
-            obj.start("1.2.4")
-        obj.github.release.assert_not_called()
-
-    def test_unrelated_dependency_change_is_detected(self):
-        obj = self.coordinator()
-        notes = self.root / ".git/notes.md"
-        notes.write_text("### Fixed\n\n- Fixed it.\n")
-
-        def bump(*args, **kwargs):
-            (self.root / "pyproject.toml").write_text(
-                '[project]\nname="deltadocs"\nversion="1.2.4"\n'
-            )
-            (self.root / "uv.lock").write_text(
-                '[[package]]\nname="deltadocs"\nversion="1.2.4"\nsource={editable="."}\n[[package]]\nname="surprise"\nversion="1.0.0"\nsource={registry="https://pypi.org/simple"}\n'
-            )
-
-        with patch.object(self.runner, "run", side_effect=bump):
-            with self.assertRaisesRegex(ReleaseError, "changed dependencies"):
-                release.prepare(self.runner, obj.state, notes)
-
-    def test_failed_checks_never_dispatch_or_tag(self):
-        obj = self.coordinator()
-        obj.prerequisites = Mock()
-        obj.start = Mock()
-        obj.preflight = Mock()
-        obj.publish = Mock()
-        with (
-            patch.object(release, "prepare", return_value="b" * 40),
-            patch.object(release, "verify", side_effect=ReleaseError("bad tests")),
-        ):
-            with self.assertRaisesRegex(ReleaseError, "bad tests"):
-                obj.execute("1.2.4")
-        obj.preflight.assert_not_called()
-        obj.publish.assert_not_called()
-        self.assertIsNone(obj.local_tag("v1.2.4"))
-
-    def test_failed_preflight_never_tags(self):
-        obj = self.coordinator()
-        obj.prerequisites = Mock()
-        obj.start = Mock()
-        obj.preflight = Mock(side_effect=ReleaseError("Ubuntu failure"))
-        obj.publish = Mock()
-        with (
-            patch.object(release, "prepare", return_value="b" * 40),
-            patch.object(release, "verify"),
-        ):
-            with self.assertRaisesRegex(ReleaseError, "Ubuntu failure"):
-                obj.execute("1.2.4")
-        obj.publish.assert_not_called()
-        self.assertIsNone(obj.local_tag("v1.2.4"))
-
-    def test_cancellation_never_creates_tag(self):
-        obj = self.coordinator()
-        release.update_changelog(self.root, "1.2.4", "- Fix.")
-        sha = self.commit()
-        obj.state.update(sha=sha, run_id=123)
-        obj.github.release.return_value = None
-        obj.remote_tag = Mock(return_value=None)
-        with (
-            patch("release.sys.stdin.isatty", return_value=True),
-            patch("builtins.input", return_value="no"),
-        ):
-            with self.assertRaisesRegex(ReleaseError, "cancelled"):
-                obj.publish(self.root, {})
-        self.assertIsNone(obj.local_tag("v1.2.4"))
-
-    def test_partial_draft_asset_upload_resumes_without_overwriting(self):
-        obj = self.coordinator()
-        release.update_changelog(self.root, "1.2.4", "- Fix.")
-        sha = self.commit()
-        obj.state.update(sha=sha, run_id=123, artifact_id=456)
-        directory = self.root / ".git/assets"
-        directory.mkdir()
-        (directory / "release-dist.zip").write_bytes(b"validated archive")
-        write_json(directory / "release-proof.json", {"sha": sha})
-        obj.guard = Mock()
-        obj.watch_publish = Mock()
-        obj.watch_docs = Mock()
-        remote = {"tag": None, "release": None, "fail_upload": True, "uploads": []}
-        obj.remote_tag = Mock(side_effect=lambda tag: remote["tag"])
-        obj.github.release = Mock(side_effect=lambda tag: remote["release"])
-        original = self.runner.run
-
-        def external(*args, **kwargs):
-            if args[:2] == ("git", "push"):
-                remote["tag"] = sha
-                return ""
-            if args[0] != "gh":
-                return original(*args, **kwargs)
-            if args[1:3] == ("release", "create"):
-                remote["release"] = {"draft": True, "assets": []}
-            elif args[1:3] == ("release", "upload"):
-                path = Path(args[4])
-                if path.name == "release-proof.json" and remote["fail_upload"]:
-                    remote["fail_upload"] = False
-                    raise ReleaseError("network interrupted")
-                remote["uploads"].append(path.name)
-                remote["release"]["assets"].append(
-                    {"name": path.name, "digest": "sha256:" + digest(path)}
-                )
-            elif args[1:3] == ("release", "edit"):
-                remote["release"]["draft"] = False
-            return ""
+        def run(runner, *args, **kwargs):
+            if args == ("uv", "--version"):
+                return "uv 0.13.12"
+            return real_run(runner, *args, **kwargs)
 
         with (
-            patch.object(self.runner, "run", side_effect=external),
-            patch("release.sys.stdin.isatty", return_value=True),
-            patch("builtins.input", return_value="v1.2.4"),
-            patch("release.verify_pypi"),
+            patch.object(Runner, "run", run),
+            patch.object(release, "prepare", self.fake_prepare),
+            patch.object(release, "changelog", return_value="New notes."),
+            patch.object(release, "verify", side_effect=verify),
+            patch.object(
+                release,
+                "github_preflight",
+                return_value="example/deltadocs",
+                side_effect=github_check,
+            ) as github,
+            patch.object(
+                release,
+                "create_github_release",
+                return_value="https://github.com/example/deltadocs/releases/tag/v1.2.4",
+                side_effect=release_creation,
+            ) as create,
         ):
-            with self.assertRaisesRegex(ReleaseError, "network interrupted"):
-                obj.publish(directory, {})
-            self.assertTrue(remote["release"]["draft"])
-            obj.watch_publish.assert_not_called()
-            obj.publish(directory, {})
-        self.assertEqual(remote["uploads"], ["release-dist.zip", "release-proof.json"])
-        self.assertFalse(remote["release"]["draft"])
-        self.assertEqual(obj.local_tag("v1.2.4"), sha)
-        self.assertIn(
-            "Release-Artifact-SHA256:",
-            self.runner.git("for-each-ref", "--format=%(contents)", "refs/tags/v1.2.4"),
-        )
+            self.github_check_mock = github
+            self.create_release_mock = create
+            release.execute(self.runner, version, publishing)
 
-    def test_changed_remote_blocks_first_tag(self):
-        obj = self.coordinator()
-        obj.remote_head = Mock(return_value="0" * 40)
-        with self.assertRaisesRegex(ReleaseError, "moved"):
-            obj.guard(self.runner.git("rev-parse", "HEAD"))
+    def test_github_release_is_created_only_after_tag_is_pushed(self):
+        remote = self.remote()
 
-    def test_lock_is_exclusive_and_released(self):
-        path = self.root / ".git/lock-test"
-        with release_lock(path):
-            with self.assertRaisesRegex(ReleaseError, "Another release"):
-                with release_lock(path):
-                    self.fail("acquired overlapping release lock")
-        with release_lock(path):
-            pass
-
-    def test_tagged_resume_uses_detached_tree_after_branch_advances(self):
-        obj = self.coordinator()
-        tagged = self.runner.git("rev-parse", "HEAD")
-        self.runner.git("tag", "-a", "v1.2.4", "-m", "release")
-        (self.root / "later.txt").write_text("later commit")
-        latest = self.commit()
-        obj.state.update(sha=tagged, run_id=1, artifact_id=2)
-        obj.save()
-        obj.prerequisites = Mock()
-        obj.assets = Mock(return_value=(self.root, {}))
-
-        def published(directory, files):
-            self.assertEqual(obj.runner.git("rev-parse", "HEAD"), tagged)
-            self.assertEqual(obj.runner.git("branch", "--show-current"), "")
-
-        obj.publish = Mock(side_effect=published)
-        # Only stub fetch; all worktree operations are real Git.
-        original = self.runner.git
-        with patch.object(
-            self.runner,
-            "git",
-            side_effect=lambda *a: "" if a[0] == "fetch" else original(*a),
-        ):
-            obj.execute("1.2.4", resume=True)
-        self.assertEqual(original("rev-parse", "HEAD"), latest)
-        obj.publish.assert_called_once()
-
-
-class ArtifactTests(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
-        self.version = "1.2.4"
-        self.sha = "b" * 40
-        metadata = b"Metadata-Version: 2.4\nName: deltadocs\nVersion: 1.2.4\n"
-        wheel = self.root / "deltadocs-1.2.4-py3-none-any.whl"
-        with zipfile.ZipFile(wheel, "w") as archive:
-            archive.writestr("deltadocs-1.2.4.dist-info/METADATA", metadata)
-        source = self.root / "deltadocs-1.2.4.tar.gz"
-        with tarfile.open(source, "w:gz") as archive:
-            info = tarfile.TarInfo("deltadocs-1.2.4/PKG-INFO")
-            info.size = len(metadata)
-            archive.addfile(info, BytesIO(metadata))
-        self.files = verify_distributions(self.root, self.version)
-        self.manifest = {
-            "format": 1,
-            "sha": self.sha,
-            "version": self.version,
-            "files": self.files,
-            "repository": "example/deltadocs",
-            "run_id": "123",
-            "run_attempt": "1",
-        }
-        self.proof = {
-            "sha": self.sha,
-            "version": self.version,
-            "repository": "example/deltadocs",
-            "run_id": 123,
-            "artifact_id": 456,
-        }
-        self.archive = self.root / "release-dist.zip"
-        self.make_archive()
-        self.github = Mock()
-        self.github.repository = "example/deltadocs"
-        self.github.api.return_value = {"run_attempt": 1}
-        self.artifact = {
-            "name": "release-dist",
-            "digest": "sha256:" + digest(self.archive),
-            "workflow_run": {"id": 123, "head_sha": self.sha},
-        }
-        self.github.optional.return_value = self.artifact
-
-    def make_archive(self, extra=None):
-        with zipfile.ZipFile(self.archive, "w") as archive:
-            archive.writestr("manifest.json", json.dumps(self.manifest))
-            for name in self.files:
-                archive.write(self.root / name, name)
-            if extra:
-                archive.writestr(extra, "unsafe")
-
-    def validate(self):
-        return release_ci.validate_artifact(
-            self.github, self.proof, self.archive, self.root / "out", "master"
-        )
-
-    def test_validated_bytes_are_preserved(self):
-        self.assertEqual(self.validate(), self.files)
-        for name in self.files:
+        def create(runner, repository, version, notes):
+            self.assertEqual(repository, "example/deltadocs")
+            self.assertEqual(version, "1.2.4")
+            self.assertIn("## v1.2.4\n\nNew notes.", notes)
             self.assertEqual(
-                (self.root / "out" / name).read_bytes(), (self.root / name).read_bytes()
+                runner.run("git", "--git-dir", remote, "rev-parse", "v1.2.4^{}"),
+                runner.git("rev-parse", "HEAD"),
+            )
+            return "https://github.com/example/deltadocs/releases/tag/v1.2.4"
+
+        self.execute("1.2.4", True, release_creation=create)
+        self.create_release_mock.assert_called_once()
+
+    def test_github_auth_failure_leaves_source_index_and_refs_untouched(self):
+        self.remote()
+        self.dirty()
+        before = self.state()
+        with self.assertRaisesRegex(ReleaseError, "authentication"):
+            self.execute(
+                "1.2.4", True, github_check=ReleaseError("authentication failed")
+            )
+        self.assertEqual(self.state(), before)
+        self.create_release_mock.assert_not_called()
+
+    def test_release_creation_failure_preserves_pushed_commit_and_tag(self):
+        remote = self.remote()
+        with self.assertRaisesRegex(ReleaseError, "GitHub unavailable"):
+            self.execute(
+                "1.2.4", True, release_creation=ReleaseError("GitHub unavailable")
+            )
+        commit = self.runner.git("rev-parse", "HEAD")
+        self.assertEqual(self.runner.git("rev-parse", "v1.2.4^{}"), commit)
+        self.assertEqual(
+            self.runner.run("git", "--git-dir", remote, "rev-parse", "v1.2.4^{}"),
+            commit,
+        )
+
+    def test_check_and_prepare_do_not_access_github(self):
+        for version in (None, "1.2.4"):
+            self.execute(version)
+            self.github_check_mock.assert_not_called()
+            self.create_release_mock.assert_not_called()
+
+    def test_check_dirty_feature_branch_does_not_mutate_sources_index_or_refs(self):
+        self.runner.git("switch", "-c", "feature")
+        self.dirty()
+        before = self.state()
+
+        def verify(runner):
+            self.assertFalse((runner.root / ".git").exists())
+            self.assertEqual((runner.root / "tracked").read_text(), "unstaged")
+            self.assertEqual((runner.root / "untracked").read_text(), "new")
+            self.assertFalse((runner.root / "deleted").exists())
+            self.assertFalse((runner.root / "ignored").exists())
+            (runner.root / "site").mkdir()
+            (runner.root / "site/index.html").write_text("output")
+
+        self.execute(verify=verify)
+        self.assertEqual(self.state(), before)
+        self.assertFalse((self.root / "site").exists())
+
+    def test_quiet_mode_reaches_snapshot_checks(self):
+        self.runner.verbose = False
+        output = StringIO()
+        with redirect_stdout(output):
+            self.execute(verify=lambda runner: self.assertFalse(runner.verbose))
+        self.assertIn("Verifying project...", output.getvalue())
+        self.assertIn("Verification passed.", output.getvalue())
+        self.assertNotIn("+ git", output.getvalue())
+
+    def test_failed_checks_leave_dirty_tree_and_index_untouched(self):
+        self.dirty()
+        before = self.state()
+        with self.assertRaisesRegex(ReleaseError, "broken"):
+            self.execute("1.2.4", verify=ReleaseError("broken"))
+        self.assertEqual(self.state(), before)
+        self.create_release_mock.assert_not_called()
+
+    def test_version_prepares_final_candidate_on_feature_branch(self):
+        self.runner.git("switch", "-c", "feature")
+        self.dirty()
+        index = (self.root / ".git/index").read_bytes()
+        head = self.runner.git("rev-parse", "HEAD")
+        self.execute(
+            "v1.2.4", verify=lambda r: self.assertEqual(check_versions(r.root), "1.2.4")
+        )
+        self.assertEqual(check_versions(self.root), "1.2.4")
+        self.assertEqual((self.root / ".git/index").read_bytes(), index)
+        self.assertEqual(self.runner.git("rev-parse", "HEAD"), head)
+        self.assertNotIn("v1.2.4", self.runner.git("tag"))
+        self.assertEqual((self.root / "tracked").read_text(), "unstaged")
+        self.assertFalse((self.root / "deleted").exists())
+
+    def test_equal_unused_version_can_be_reprepared(self):
+        self.execute("1.2.4")
+        self.execute("1.2.4")
+        text = (self.root / CHANGELOG).read_text()
+        self.assertEqual(text.count("## v1.2.4"), 1)
+        self.assertIn("Old notes.", text)
+
+    def test_lower_tagged_and_invalid_versions_fail_before_checks(self):
+        for version in ("1.2.2", "1.2.3", "01.2.4", "1.2.4rc1", "1.2", "1.2.4+abc"):
+            with (
+                self.subTest(version=version),
+                patch.object(release, "verify") as verify,
+            ):
+                with self.assertRaises(ReleaseError):
+                    release.execute(self.runner, version)
+                verify.assert_not_called()
+
+    def test_legacy_tag_collision(self):
+        self.runner.git("tag", "1.2.4")
+        with self.assertRaisesRegex(ReleaseError, "local tag"):
+            release.eligible(self.runner, "1.2.4")
+
+    def test_source_edit_during_checks_blocks_apply(self):
+        def edit(_):
+            (self.root / "tracked").write_text("concurrent")
+
+        with self.assertRaisesRegex(ReleaseError, "changed during"):
+            self.execute("1.2.4", verify=edit)
+        self.assertEqual((self.root / "tracked").read_text(), "concurrent")
+        self.assertEqual(check_versions(self.root), "1.2.3")
+
+    def test_check_mutating_candidate_fails(self):
+        def edit(runner):
+            (runner.root / "tracked").write_text("changed")
+
+        before = self.state()
+        with self.assertRaisesRegex(ReleaseError, "modified candidate"):
+            self.execute("1.2.4", verify=edit)
+        self.assertEqual(self.state(), before)
+
+    def test_snapshot_preserves_executable_and_internal_symlink(self):
+        (self.root / "tracked").chmod(0o755)
+        (self.root / "link").symlink_to("tracked")
+        content = release.files(self.runner)
+        copy = self.base / "copy"
+        copy.mkdir()
+        release.write_files(copy, content)
+        self.assertEqual(release.snapshot_files(copy), content)
+
+    def test_snapshot_rejects_external_symlink(self):
+        (self.root / "link").symlink_to("..")
+        with self.assertRaisesRegex(ReleaseError, "leaves checkout"):
+            release.files(self.runner)
+
+    def test_snapshot_rejects_absolute_internal_symlink(self):
+        (self.root / "link").symlink_to(self.root / "tracked")
+        with self.assertRaisesRegex(ReleaseError, "must be relative"):
+            release.files(self.runner)
+
+    def test_apply_rolls_back_on_partial_write_failure(self):
+        original = release.files(self.runner)
+        candidate = dict(original)
+        candidate["tracked"] = ("file", b"updated", 0o644)
+        candidate["untracked"] = ("file", b"new", 0o644)
+        real_write = release.write_files
+        calls = 0
+
+        def fail_second_write(*args):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("disk write failed")
+            return real_write(*args)
+
+        with patch.object(release, "write_files", side_effect=fail_second_write):
+            with self.assertRaisesRegex(OSError, "disk write failed"):
+                release.apply_changes(self.runner, original, candidate)
+        self.assertEqual(release.files(self.runner), original)
+
+    def test_primary_branch_only(self):
+        self.remote()
+        self.runner.git("switch", "-c", "feature")
+        with self.assertRaisesRegex(ReleaseError, "primary branch"):
+            self.execute("1.2.4", True)
+
+    def test_publish_requires_version(self):
+        with self.assertRaisesRegex(ReleaseError, "requires a version"):
+            self.execute(publishing=True)
+
+    def test_publish_dirty_tree_commits_tags_and_pushes_all_changes(self):
+        remote = self.remote()
+        self.dirty()
+        self.execute("1.2.4", True)
+        self.assertEqual(self.runner.git("log", "-1", "--format=%s"), "version: 1.2.4")
+        self.assertEqual(self.runner.git("cat-file", "-t", "v1.2.4"), "tag")
+        self.assertEqual(self.runner.git("status", "--porcelain"), "")
+        self.assertEqual(
+            self.runner.run("git", "--git-dir", remote, "rev-parse", "master"),
+            self.runner.git("rev-parse", "v1.2.4^{}"),
+        )
+        self.assertEqual(self.runner.git("show", "HEAD:untracked"), "new")
+        self.assertNotIn(
+            "deleted", self.runner.git("ls-tree", "--name-only", "HEAD").splitlines()
+        )
+
+    def test_remote_collision_stops_early(self):
+        remote = self.remote()
+        self.runner.run("git", "--git-dir", remote, "tag", "v1.2.4", "master")
+        with self.assertRaisesRegex(ReleaseError, "remote tag"):
+            self.execute("1.2.4", True)
+        self.assertEqual(check_versions(self.root), "1.2.3")
+
+    def test_publish_already_prepared_committed_candidate(self):
+        self.remote()
+        self.execute("1.2.4")
+        self.commit("version: 1.2.4")
+        self.execute("1.2.4", True)
+        self.assertEqual(self.runner.git("log", "-1", "--format=%s"), "version: 1.2.4")
+        self.assertEqual(
+            self.runner.git("rev-parse", "v1.2.4^{}"),
+            self.runner.git("rev-parse", "HEAD"),
+        )
+
+    def test_diverged_remote_stops_early(self):
+        self.remote()
+        (self.root / "tracked").write_text("remote change")
+        self.commit()
+        self.runner.git("push", "origin", "master")
+        self.runner.git("reset", "--hard", "HEAD^")
+        (self.root / "tracked").write_text("local change")
+        self.commit()
+        with self.assertRaisesRegex(ReleaseError, "behind or diverged"):
+            self.execute("1.2.4", True)
+
+    def test_head_change_during_checks_blocks_apply(self):
+        def commit(_):
+            self.runner.git("commit", "--allow-empty", "-m", "concurrent commit")
+
+        with self.assertRaisesRegex(ReleaseError, "HEAD changed"):
+            self.execute("1.2.4", verify=commit)
+        self.assertEqual(check_versions(self.root), "1.2.3")
+
+    def test_behind_remote_stops_early(self):
+        self.remote()
+        (self.root / "tracked").write_text("ahead")
+        self.commit()
+        self.runner.git("push", "origin", "master")
+        self.runner.git("reset", "--hard", "HEAD^")
+        with self.assertRaises(ReleaseError):
+            self.execute("1.2.4", True)
+        self.assertEqual(check_versions(self.root), "1.2.3")
+
+    def test_unfinished_operation_rejected_for_publish(self):
+        self.remote()
+        (self.root / ".git/MERGE_HEAD").write_text(self.runner.git("rev-parse", "HEAD"))
+        with self.assertRaisesRegex(ReleaseError, "active Git operation"):
+            self.execute("1.2.4", True)
+
+    def test_hook_mutation_blocks_tag(self):
+        self.remote()
+        hook = self.root / ".git/hooks/pre-commit"
+        hook.write_text("#!/bin/sh\necho hook > tracked\ngit add tracked\n")
+        hook.chmod(0o755)
+        with self.assertRaisesRegex(ReleaseError, "hooks or concurrent"):
+            self.execute("1.2.4", True)
+        self.assertNotIn("v1.2.4", self.runner.git("tag"))
+        self.assertEqual(self.runner.git("log", "-1", "--format=%s"), "version: 1.2.4")
+
+    def test_commit_message_hook_mutation_blocks_tag(self):
+        self.remote()
+        hook = self.root / ".git/hooks/commit-msg"
+        hook.write_text('#!/bin/sh\necho altered > "$1"\n')
+        hook.chmod(0o755)
+        with self.assertRaisesRegex(ReleaseError, "hooks or concurrent"):
+            self.execute("1.2.4", True)
+        self.assertNotIn("v1.2.4", self.runner.git("tag"))
+
+    def test_git_clean_filter_cannot_change_validated_content(self):
+        self.remote()
+        self.runner.git("config", "filter.alter.clean", "sed s/original/filtered/g")
+        (self.root / ".gitattributes").write_text("tracked filter=alter\n")
+        (self.root / "tracked").write_text("original change requiring a fresh Git blob")
+        head = self.runner.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(ReleaseError, "Staged tree differs"):
+            self.execute("1.2.4", True)
+        self.assertEqual(self.runner.git("rev-parse", "HEAD"), head)
+        self.assertNotIn("v1.2.4", self.runner.git("tag"))
+
+    def test_failed_atomic_push_preserves_local_commit_tag_and_remote_branch(self):
+        remote = self.remote()
+        old = self.runner.git("rev-parse", "HEAD")
+        hook = remote / "hooks/pre-receive"
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        with self.assertRaisesRegex(ReleaseError, "git push --atomic origin"):
+            self.execute("1.2.4", True)
+        self.create_release_mock.assert_not_called()
+        self.assertEqual(
+            self.runner.git("rev-parse", "v1.2.4^{}"),
+            self.runner.git("rev-parse", "HEAD"),
+        )
+        self.assertEqual(
+            self.runner.run("git", "--git-dir", remote, "rev-parse", "master"), old
+        )
+        self.assertEqual(
+            self.runner.run("git", "--git-dir", remote, "tag", "--list", "v1.2.4"), ""
+        )
+
+    def test_changelog_replacement_preserves_history(self):
+        release.update_changelog(self.root, "1.2.4", "First")
+        release.update_changelog(self.root, "1.2.4", "Replacement")
+        text = (self.root / CHANGELOG).read_text()
+        self.assertNotIn("First", text)
+        self.assertEqual(text.count("## v1.2.4"), 1)
+        self.assertTrue(text.endswith("## v1.2.3\n\nOld notes.\n"))
+
+    def test_changelog_uses_committed_range_not_dirty_files(self):
+        (self.root / "tracked").write_text("committed")
+        self.commit("fix: committed repair")
+        (self.root / "tracked").write_text("uncommitted")
+        real = self.runner.run
+        calls = []
+
+        def run(*args, **kwargs):
+            if args[0] == "uv":
+                calls.append(args)
+                return "### Fixed\n\n- committed repair"
+            return real(*args, **kwargs)
+
+        with patch.object(self.runner, "run", side_effect=run):
+            notes = release.changelog(self.runner, "1.2.4")
+        self.assertIn("committed repair", notes)
+        self.assertEqual(calls[0][-1], "v1.2.3..HEAD")
+        self.assertIn("--no-exec", calls[0])
+        self.assertIn("--offline", calls[0])
+
+    def test_empty_committed_range_is_not_a_failure(self):
+        self.assertIn("No committed changes", release.changelog(self.runner, "1.2.4"))
+
+    def test_prepare_syncs_skill_and_preserves_dependency_versions(self):
+        real = self.runner.run
+
+        def run(*args, **kwargs):
+            if args[:2] == ("uv", "version"):
+                for name in ("pyproject.toml", "uv.lock"):
+                    p = self.root / name
+                    p.write_text(p.read_text().replace("1.2.3", "1.2.4"))
+                return ""
+            if args[:2] == ("uv", "lock"):
+                return ""
+            return real(*args, **kwargs)
+
+        with patch.object(self.runner, "run", side_effect=run):
+            release.prepare(self.runner, "1.2.4", "Notes")
+        self.assertEqual(check_versions(self.root), "1.2.4")
+        manifest = json.loads(
+            (self.root / LOCAL_SKILL / ".deltadocs-skill.json").read_text()
+        )
+        self.assertEqual(manifest["skill_version"], manifest["deltadocs_version"])
+
+    def test_check_versions_rejects_generated_drift(self):
+        (self.root / LOCAL_SKILL / "SKILL.md").write_text("stale")
+        with self.assertRaises(ReleaseError):
+            check_versions(self.root)
+
+    def test_refresh_rejects_symlink_destination(self):
+        shutil.rmtree(self.root / LOCAL_SKILL)
+        (self.root / LOCAL_SKILL).symlink_to(self.base)
+        with self.assertRaisesRegex(ReleaseError, "symlink"):
+            refresh_skill(self.root, "1.2.3")
+
+    def test_release_lock_prevents_parallel_execution(self):
+        with release_lock(self.base / "locks"):
+            with self.assertRaises(ReleaseError):
+                with release_lock(self.base / "locks"):
+                    pass
+
+    def test_pages_gate_retains_published_version_policy(self):
+        github = Mock()
+        for draft, prerelease, allowed in (
+            (True, False, False),
+            (False, True, False),
+            (False, False, True),
+        ):
+            github.release.return_value = {"draft": draft, "prerelease": prerelease}
+            self.assertEqual(release_ci.pages_allowed(github, self.root), allowed)
+        with self.assertRaisesRegex(ReleaseError, "Pages release tag"):
+            release_ci.pages_allowed(github, self.root, "v1.2.4")
+
+
+class GitHubReleaseTests(unittest.TestCase):
+    def test_preflight_resolves_push_destination_and_rejects_existing_releases(self):
+        for existing in (None, {"draft": True}, {"draft": False}):
+            with self.subTest(existing=existing):
+                runner = Mock()
+                runner.git.return_value = "git@github.com:example/old-name.git"
+                runner.run.side_effect = [
+                    "",
+                    json.dumps(
+                        {
+                            "nameWithOwner": "example/canonical",
+                            "viewerPermission": "WRITE",
+                        }
+                    ),
+                ]
+                with patch.object(release, "GitHub") as github:
+                    github.return_value.release.return_value = existing
+                    if existing is None:
+                        self.assertEqual(
+                            release.github_preflight(runner, "1.2.4"),
+                            "example/canonical",
+                        )
+                    else:
+                        with self.assertRaisesRegex(ReleaseError, "already exists"):
+                            release.github_preflight(runner, "1.2.4")
+                    github.assert_called_once_with(runner, "example/canonical")
+                    github.return_value.release.assert_called_once_with("v1.2.4")
+                    self.assertEqual(
+                        runner.run.call_args_list[0].args,
+                        ("gh", "auth", "status", "--hostname", "github.com"),
+                    )
+
+    def test_preflight_rejects_read_only_access(self):
+        runner = Mock()
+        runner.git.return_value = "https://github.com/example/repo.git"
+        runner.run.side_effect = [
+            "",
+            json.dumps({"nameWithOwner": "example/repo", "viewerPermission": "READ"}),
+        ]
+        with self.assertRaisesRegex(ReleaseError, "write access"):
+            release.github_preflight(runner, "1.2.4")
+
+    def test_preflight_rejects_ambiguous_or_non_github_push_destinations(self):
+        for url in (
+            "/tmp/local.git",
+            "git@gitlab.com:example/repo.git",
+            "git@github.com:example/one.git\ngit@github.com:example/two.git",
+        ):
+            with self.subTest(url=url):
+                runner = Mock()
+                runner.git.return_value = url
+                with self.assertRaisesRegex(ReleaseError, "one origin push URL"):
+                    release.github_preflight(runner, "1.2.4")
+                runner.run.assert_not_called()
+
+    def test_creation_uses_only_target_notes_and_publishes_existing_stable_tag(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runner = Runner(temporary, Path(temporary) / "release.log", verbose=False)
+            notes = "# Changelog\n\n## v1.2.4\n\n### Fixed\n\n- New repair.\n\n## v1.2.3\n\nOld notes.\n"
+
+            def create(*args):
+                self.assertEqual(args[:4], ("gh", "release", "create", "v1.2.4"))
+                for flag in ("--verify-tag", "--draft=false", "--prerelease=false"):
+                    self.assertIn(flag, args)
+                self.assertEqual(args[args.index("--repo") + 1], "example/repo")
+                path = Path(args[args.index("--notes-file") + 1])
+                self.assertEqual(path.read_text(), "### Fixed\n\n- New repair.\n")
+                return "https://github.com/example/repo/releases/tag/v1.2.4"
+
+            with patch.object(runner, "run", side_effect=create):
+                url = release.create_github_release(
+                    runner, "example/repo", "1.2.4", notes
+                )
+            self.assertTrue(url.endswith("v1.2.4"))
+
+    def test_creation_failure_keeps_notes_and_prints_safe_recovery(self):
+        with tempfile.TemporaryDirectory(prefix="release notes ") as temporary:
+            runner = Runner(temporary, Path(temporary) / "release.log", verbose=False)
+            with patch.object(
+                runner, "run", side_effect=ReleaseError("network failure")
+            ):
+                with self.assertRaises(ReleaseError) as raised:
+                    release.create_github_release(
+                        runner, "example/repo", "1.2.4", "## v1.2.4\n\nNew notes.\n"
+                    )
+            self.assertIn(
+                "Branch and tag were pushed and are preserved", str(raised.exception)
+            )
+            self.assertIn(
+                "gh release view v1.2.4 --repo example/repo", str(raised.exception)
+            )
+            self.assertIn("gh release create v1.2.4", str(raised.exception))
+            self.assertEqual(
+                (Path(temporary) / "notes-v1.2.4.md").read_text(), "New notes.\n"
             )
 
-    def test_wrong_digest_origin_or_commit_stops(self):
-        for field in ("digest", "name"):
-            with self.subTest(field=field):
-                original = self.artifact[field]
-                self.artifact[field] = "wrong"
-                with self.assertRaisesRegex(ReleaseError, "trusted"):
-                    self.validate()
-                self.artifact[field] = original
-        self.artifact["workflow_run"]["head_sha"] = "a" * 40
-        with self.assertRaisesRegex(ReleaseError, "trusted"):
-            self.validate()
 
-    def test_unsafe_archive_paths_are_rejected(self):
-        self.make_archive("../escaped")
-        self.artifact["digest"] = "sha256:" + digest(self.archive)
-        with self.assertRaisesRegex(ReleaseError, "unsafe paths"):
-            self.validate()
-        self.assertFalse((self.root.parent / "escaped").exists())
+class ParallelChecksTests(unittest.TestCase):
+    def test_interpreters_overlap_with_separate_sources_outputs_and_logs(self):
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
+            root = Path(temporary) / "candidate"
+            root.mkdir()
+            (root / "source").write_text("candidate")
+            (root / "source").chmod(0o755)
+            (root / "link").symlink_to("source")
+            log = Path(temporary) / "release.log"
+            runner = Runner(root, log, verbose=False)
+            barrier = threading.Barrier(2, timeout=5)
+            roots = {}
 
-    def test_wrong_manifest_or_checksum_is_rejected(self):
-        self.manifest["files"][next(iter(self.files))] = "0" * 64
-        self.make_archive()
-        self.artifact["digest"] = "sha256:" + digest(self.archive)
-        with self.assertRaisesRegex(ReleaseError, "checksums"):
-            self.validate()
+            def check(worker, pythons):
+                (python,) = pythons
+                roots[python] = worker.root
+                self.assertFalse(worker.verbose)
+                self.assertEqual((worker.root / "link").read_text(), "candidate")
+                self.assertTrue((worker.root / "source").stat().st_mode & 0o100)
+                (worker.root / "site").mkdir()
+                (worker.root / "site/index.html").write_text(python)
+                barrier.wait()
+                self.assertEqual((worker.root / "site/index.html").read_text(), python)
+                worker.run(sys.executable, "-c", f"print('worker {python}')", live=True)
 
-    def test_expired_artifact_uses_digest_bound_to_annotated_tag(self):
-        self.github.optional.return_value = None
-        self.github.runner.git.return_value = (
-            f"Release-Artifact-SHA256: {digest(self.archive)}\n"
-            "Release-Preflight-Run: 123\nRelease-Artifact-ID: 456"
-        )
-        self.assertEqual(self.validate(), self.files)
+            with patch.object(release, "verify_python", side_effect=check):
+                release.verify(runner)
+            self.assertEqual(set(roots), {"3.11", "3.14"})
+            self.assertEqual(len(set(roots.values())), 2)
+            self.assertFalse((root / "site").exists())
+            for python in roots:
+                text = (log.parent / f"release-python-{python}.log").read_text()
+                self.assertIn(f"worker {python}", text)
+                other = "3.14" if python == "3.11" else "3.11"
+                self.assertNotIn(f"worker {other}", text)
+                self.assertFalse(roots[python].exists())
 
-    def test_expired_artifact_without_tag_evidence_stops(self):
-        self.github.optional.return_value = None
-        self.github.runner.git.return_value = "v1.2.4"
-        with self.assertRaisesRegex(ReleaseError, "Expired artifact"):
-            self.validate()
+    def test_both_failures_are_reported_after_both_finish(self):
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
+            runner = Runner(temporary, Path(temporary) / "release.log", verbose=False)
+            barrier = threading.Barrier(2, timeout=5)
+            finished = set()
 
-    def test_stale_rerun_attempt_is_rejected(self):
-        self.github.api.return_value = {"run_attempt": 2}
-        with self.assertRaisesRegex(ReleaseError, "manifest"):
-            self.validate()
+            def fail(worker, pythons):
+                (python,) = pythons
+                barrier.wait()
+                finished.add(python)
+                raise ReleaseError(f"broken {python}")
 
-    def test_conflicting_pypi_bytes_are_rejected(self):
-        with patch("release_support.pypi_release", return_value={"urls": []}):
-            with self.assertRaisesRegex(ReleaseError, "checksums"):
-                verify_pypi(self.version, self.files)
+            with patch.object(release, "verify_python", side_effect=fail):
+                with self.assertRaises(ReleaseError) as raised:
+                    release.verify(runner)
+            self.assertEqual(finished, {"3.11", "3.14"})
+            for python in finished:
+                self.assertIn(f"broken {python}", str(raised.exception))
+                self.assertIn(f"release-python-{python}.log", str(raised.exception))
 
-    def test_distribution_metadata_must_match_version(self):
-        with self.assertRaisesRegex(ReleaseError, "mismatch"):
-            verify_distributions(self.root, "1.2.5")
+    def test_mutated_worker_source_blocks_success(self):
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
+            root = Path(temporary)
+            (root / "source").write_text("candidate")
+
+            def mutate(worker, pythons):
+                if pythons == ("3.11",):
+                    (worker.root / "source").write_text("modified")
+
+            with patch.object(release, "verify_python", side_effect=mutate):
+                with self.assertRaisesRegex(ReleaseError, "modified candidate source"):
+                    release.verify(Runner(root, verbose=False))
+            self.assertEqual((root / "source").read_text(), "candidate")
 
 
-class PolicyTests(unittest.TestCase):
-    def test_semver_is_strict_and_numeric(self):
-        self.assertGreater(semver("v2.10.0"), semver("2.9.9"))
-        for value in ("2.3", "02.3.0", "2.3.0rc1", "2.3.0+build", "../x", "-1.0.0"):
-            with self.subTest(value=value), self.assertRaises(ReleaseError):
-                semver(value)
-
-    def test_untrusted_or_failed_run_is_rejected(self):
-        github = GitHub(Mock(), "example/deltadocs")
-        good = {
-            "head_sha": "a" * 40,
-            "head_branch": "master",
-            "event": "workflow_dispatch",
-            "path": ".github/workflows/release-preflight.yml",
-            "conclusion": "success",
-            "repository": {"full_name": "example/deltadocs"},
-        }
-        with patch.object(github, "api", return_value=good):
-            github.check_run(1, "a" * 40, "master")
-            for key, wrong in [
-                ("head_sha", "b" * 40),
-                ("head_branch", "other"),
-                ("event", "pull_request"),
-                ("path", "unrelated.yml"),
-                ("conclusion", "failure"),
-            ]:
-                bad = dict(good, **{key: wrong})
+class PrimitiveTests(unittest.TestCase):
+    def test_quiet_commands_keep_full_logs_for_success_and_failure(self):
+        for live in (False, True):
+            for code in (0, 1):
                 with (
-                    patch.object(github, "api", return_value=bad),
-                    self.assertRaises(ReleaseError),
+                    self.subTest(live=live, code=code),
+                    tempfile.TemporaryDirectory() as temporary,
                 ):
-                    github.check_run(1, "a" * 40, "master")
+                    log = Path(temporary) / "release.log"
+                    runner = Runner(temporary, log, verbose=False)
+                    output = StringIO()
+                    command = (
+                        sys.executable,
+                        "-c",
+                        f"import sys; print('output details'); print('error details', file=sys.stderr); sys.exit({code})",
+                    )
+                    with redirect_stdout(output):
+                        if code:
+                            with self.assertRaises(ReleaseError) as raised:
+                                runner.run(*command, live=live)
+                            self.assertNotIn("\noutput details", str(raised.exception))
+                            self.assertNotIn("\nerror details", str(raised.exception))
+                        else:
+                            self.assertEqual(
+                                runner.run(*command, live=live), "output details"
+                            )
+                    self.assertEqual(output.getvalue(), "")
+                    text = log.read_text()
+                    self.assertIn("+ " + sys.executable, text)
+                    self.assertIn("output details\n", text)
+                    self.assertIn("error details\n", text)
 
-    def test_pages_waits_for_published_release(self):
-        github = Mock()
-        with patch("release_ci.project_version", return_value="1.2.4"):
-            for value in (
-                None,
-                {"draft": True, "prerelease": False},
-                {"draft": False, "prerelease": True},
-            ):
-                github.release.return_value = value
-                self.assertFalse(release_ci.pages_allowed(github, ROOT))
-            github.release.return_value = {"draft": False, "prerelease": False}
-            self.assertTrue(release_ci.pages_allowed(github, ROOT, "v1.2.4"))
-            with self.assertRaisesRegex(ReleaseError, "tag"):
-                release_ci.pages_allowed(github, ROOT, "v1.2.3")
+    def test_verbose_commands_show_commands_and_both_output_streams(self):
+        for live in (False, True):
+            with self.subTest(live=live), tempfile.TemporaryDirectory() as temporary:
+                output = StringIO()
+                with redirect_stdout(output):
+                    Runner(temporary, verbose=True).run(
+                        sys.executable,
+                        "-c",
+                        "import sys; print('output details'); print('error details', file=sys.stderr)",
+                        live=live,
+                    )
+                self.assertIn("+ " + sys.executable, output.getvalue())
+                self.assertIn("output details\n", output.getvalue())
+                self.assertIn("error details\n", output.getvalue())
 
-    def test_workflow_publish_has_no_source_build_or_oidc_in_verification(self):
-        import yaml
+    def test_semver(self):
+        self.assertEqual(semver("v2.3.4"), (2, 3, 4))
+        with self.assertRaises(ReleaseError):
+            semver("2.03.4")
 
-        workflow = yaml.safe_load((ROOT / ".github/workflows/publish.yml").read_text())
-        self.assertNotIn("id-token", workflow["jobs"]["verify"]["permissions"])
-        steps = workflow["jobs"]["publish"]["steps"]
-        self.assertFalse(any("checkout@" in s.get("uses", "") for s in steps))
-        self.assertEqual(workflow["jobs"]["publish"]["needs"], "verify")
+    def test_buffered_and_streamed_commands_have_closed_stdin(self):
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
+            runner = Runner(temporary)
+            command = (
+                sys.executable,
+                "-c",
+                "import sys; print(repr(sys.stdin.read()))",
+            )
+            self.assertEqual(runner.run(*command), "''")
+            self.assertEqual(runner.run(*command, live=True), "''")
+
+    def test_workflows_share_checks_without_preflight_dependency(self):
+        self.assertFalse((ROOT / ".github/workflows/release-preflight.yml").exists())
+        for filename in ("deltadocs.yml", "publish.yml"):
+            text = (ROOT / ".github/workflows" / filename).read_text()
+            self.assertIn("uses: ./.github/workflows/tests.yml", text)
+            self.assertNotIn("verify-assets", text)
+            self.assertNotIn(
+                "workflow_dispatch:", text if filename == "publish.yml" else ""
+            )
+        shared = (ROOT / ".github/workflows/tests.yml").read_text()
+        self.assertIn("if: always()", shared)
+        self.assertIn('test "$RESULT" = success', shared)
+        self.assertIn("['3.11', '3.14']", shared)
+        self.assertIn("scripts/check_release.py", shared)
+
+    def test_tag_mismatch_fails_before_verification(self):
+        with (
+            patch.object(sys, "argv", ["check_release.py", "--release-tag", "v0.0.0"]),
+            patch.object(check_release, "verify") as verify,
+            patch("sys.stderr", StringIO()),
+        ):
+            self.assertEqual(check_release.main(), 1)
+            verify.assert_not_called()
+
+    def test_draft_lookup_falls_back_to_list(self):
+        github = GitHub(Mock(), "example/repo")
+        github.optional = Mock(return_value=None)
+        draft = {"tag_name": "v1.2.3", "draft": True}
+        github.api = Mock(return_value=[draft])
+        self.assertEqual(github.release("v1.2.3"), draft)
 
 
 if __name__ == "__main__":

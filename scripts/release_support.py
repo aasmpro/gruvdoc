@@ -11,14 +11,11 @@ from contextlib import contextmanager
 from email.parser import BytesParser
 from hashlib import sha256
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
 
 UV = "0.13.12"
 CLIFF = "2.14.2"
 TWINE = "7.0.0"
 PYTHONS = ("3.11", "3.14")
-WORKFLOW = ".github/workflows/release-preflight.yml"
 SKILL = Path("src/deltadocs/resources/skills/deltadocs")
 LOCAL_SKILL = Path(".agents/skills/deltadocs")
 CHANGELOG = Path("docs/contributing/changelog.md")
@@ -30,12 +27,15 @@ class ReleaseError(RuntimeError):
 
 
 class Runner:
-    def __init__(self, root, log=None):
+    def __init__(self, root, log=None, *, verbose=True, label=None):
         self.root = Path(root)
         self.log = log
+        self.verbose = verbose
+        self.prefix = f"[{label}] " if label else ""
 
     def run(self, *args, cwd=None, env=None, input=None, live=False):
-        print("+ " + " ".join(map(str, args)), flush=True)
+        if self.verbose:
+            print(self.prefix + "+ " + " ".join(map(str, args)), flush=True)
         if live:
             if self.log:
                 with Path(self.log).open("a") as log:
@@ -55,10 +55,11 @@ class Runner:
         if self.log:
             with Path(self.log).open("a") as log:
                 log.write("+ " + " ".join(map(str, args)) + "\n" + output + "\n")
+        if self.verbose and output:
+            for line in output.splitlines():
+                print(self.prefix + line, flush=True)
         if result.returncode:
-            raise ReleaseError(
-                f"Command failed ({result.returncode}): {' '.join(map(str, args))}\n{output}"
-            )
+            raise self.failure(args, result.returncode, output)
         return result.stdout.strip()
 
     def stream(self, args, *, cwd=None, env=None):
@@ -76,7 +77,8 @@ class Runner:
             def read(stream, index):
                 for line in stream:
                     output[index].append(line)
-                    print(line, end="", flush=True)
+                    if self.verbose:
+                        print(self.prefix + line, end="", flush=True)
                     if self.log:
                         with Path(self.log).open("a") as log:
                             log.write(line)
@@ -92,10 +94,14 @@ class Runner:
                 thread.join()
             code = process.wait()
         if code:
-            raise ReleaseError(
-                f"Command failed ({code}): {' '.join(map(str, args))}\n{''.join(output[1])}"
-            )
+            raise self.failure(args, code, "".join(output[0] + output[1]))
         return "".join(output[0]).strip()
+
+    def failure(self, args, code, output):
+        message = f"Command failed ({code}): {' '.join(map(str, args))}"
+        if self.verbose or not self.log:
+            message += "\n" + output
+        return ReleaseError(message)
 
     def git(self, *args):
         return self.run("git", *args)
@@ -103,7 +109,7 @@ class Runner:
 
 def semver(value):
     value = value.removeprefix("v")
-    if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", value):
+    if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", value):
         raise ReleaseError("Use stable MAJOR.MINOR.PATCH, optionally prefixed with v.")
     return tuple(map(int, value.split(".")))
 
@@ -198,22 +204,6 @@ def check_versions(root):
     return version
 
 
-def require_clean(runner):
-    if runner.git("status", "--porcelain=v1", "--untracked-files=all"):
-        raise ReleaseError(
-            "Working tree is not clean. Commit or stash all changes first."
-        )
-    for operation in (
-        "MERGE_HEAD",
-        "rebase-merge",
-        "rebase-apply",
-        "CHERRY_PICK_HEAD",
-        "REVERT_HEAD",
-    ):
-        if (runner.root / runner.git("rev-parse", "--git-path", operation)).exists():
-            raise ReleaseError(f"Finish the active Git operation first: {operation}")
-
-
 @contextmanager
 def release_lock(directory):
     """An advisory OS lock is released even after an interrupted process."""
@@ -232,33 +222,6 @@ def release_lock(directory):
             yield
         finally:
             fcntl.flock(stream, fcntl.LOCK_UN)
-
-
-def pypi_release(version):
-    try:
-        with urlopen(
-            f"https://pypi.org/pypi/deltadocs/{version}/json", timeout=30
-        ) as response:
-            return json.load(response)
-    except HTTPError as error:
-        if error.code == 404:
-            return None
-        raise ReleaseError(f"PyPI check failed: HTTP {error.code}") from error
-    except (URLError, TimeoutError) as error:
-        raise ReleaseError(f"PyPI check failed: {error}") from error
-
-
-def verify_pypi(version, files):
-    release = pypi_release(version)
-    if release is None:
-        raise ReleaseError(
-            "PyPI version is not visible yet; resume to verify it again."
-        )
-    remote = {item["filename"]: item["digests"]["sha256"] for item in release["urls"]}
-    if remote != files:
-        raise ReleaseError(
-            "PyPI filenames/checksums do not match the validated distributions."
-        )
 
 
 def verify_distributions(directory, version):
@@ -341,19 +304,21 @@ class GitHub:
         return json.loads(body)
 
     def release(self, tag):
-        return self.optional(f"releases/tags/{tag}")
-
-    def check_run(self, run_id, sha, branch):
-        run = self.api(f"actions/runs/{int(run_id)}")
-        expected = (
-            run["head_sha"] == sha
-            and run["head_branch"] == branch
-            and run["event"] == "workflow_dispatch"
-            and run["path"] == WORKFLOW
-            and run["repository"]["full_name"].lower() == self.repository.lower()
-        )
-        if not expected or run["conclusion"] != "success":
-            raise ReleaseError(
-                "Preflight must be a successful trusted workflow on the exact default-branch commit."
-            )
-        return run
+        release = self.optional(f"releases/tags/{tag}")
+        if release is not None:
+            return release
+        # GitHub's by-tag endpoint only exposes published releases. The list
+        # endpoint also exposes drafts to the authenticated maintainer.
+        page = 1
+        while True:
+            releases = self.api(f"releases?per_page=100&page={page}")
+            matches = [item for item in releases if item["tag_name"] == tag]
+            if len(matches) > 1:
+                raise ReleaseError(
+                    f"Multiple releases match {tag}; inspect them before continuing."
+                )
+            if matches:
+                return matches[0]
+            if len(releases) < 100:
+                return None
+            page += 1

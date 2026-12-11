@@ -14,41 +14,9 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
-        with:
-          version: '0.13.12'
-          python-version: '3.14'
-          enable-cache: false
-      - name: Download the durable release assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/release-assets"
-      - name: Verify preflight origin, tagged commit, and distribution checksums
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_REPOSITORY: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: >-
-          uv run --no-project python scripts/release_ci.py verify-assets
-          --repository "$RELEASE_REPOSITORY" --tag "$RELEASE_TAG"
-          --assets "$RUNNER_TEMP/release-assets" --output "$RUNNER_TEMP/verified-dist"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: dist
-          path: ${{ runner.temp }}/verified-dist/
-          if-no-files-found: error
+    uses: ./.github/workflows/tests.yml
+    with:
+      release-tag: ${{ github.event.release.tag_name }}
 
   publish:
     needs: verify

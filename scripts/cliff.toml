@@ -15,6 +15,7 @@ conventional_commits = true
 filter_unconventional = false
 filter_commits = false
 commit_parsers = [
+  { message = '^version: ', skip = true },
   { message = '^chore\(release\):', skip = true },
   { message = '^Merge ', skip = true },
   { message = '^feat', group = 'Added' },

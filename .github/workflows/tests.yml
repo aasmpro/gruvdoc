@@ -1,0 +1,62 @@
+name: Tests
+
+on:
+  workflow_call:
+    inputs:
+      release-tag:
+        type: string
+        default: ''
+      upload-pages-artifact:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release-tag || github.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: '0.13.12'
+          python-version: ${{ matrix.python }}
+          enable-cache: false
+      - name: Tests, strict docs, distributions and installed-wheel smoke checks
+        env:
+          MATRIX_PYTHON: ${{ matrix.python }}
+          RELEASE_TAG: ${{ inputs.release-tag }}
+          ARTIFACT_OUTPUT: ${{ runner.temp }}/release-dist
+        run: |
+          args=()
+          if [[ -n "$RELEASE_TAG" ]]; then args+=(--release-tag "$RELEASE_TAG"); fi
+          uv run --no-project python scripts/check_release.py --python "$MATRIX_PYTHON" --output "$ARTIFACT_OUTPUT" "${args[@]}"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: matrix.python == '3.14'
+        with:
+          name: dist
+          path: ${{ runner.temp }}/release-dist/
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: inputs.upload-pages-artifact && matrix.python == '3.14'
+        with:
+          path: site
+
+  all-checks-passed:
+    if: always()
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every verification job to succeed
+        env:
+          RESULT: ${{ needs.verify.result }}
+        run: test "$RESULT" = success

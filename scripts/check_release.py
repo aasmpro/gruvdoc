@@ -1,4 +1,4 @@
-"""Run the same build and packaging checks locally and in GitHub preflight."""
+"""Run the same build and packaging checks locally and in GitHub workflows."""
 
 import argparse
 import os
@@ -14,17 +14,12 @@ from release_support import (
     ReleaseError,
     Runner,
     check_versions,
-    require_clean,
     verify_distributions,
-    write_json,
 )
 
 
-def verify(runner, pythons=PYTHONS, output=None, *, clean=True):
+def verify(runner, pythons=PYTHONS, output=None):
     root = runner.root
-    if clean:
-        require_clean(runner)
-    head = runner.git("rev-parse", "HEAD")
     version = check_versions(root)
     if runner.run("uv", "--version").split()[1] != UV:
         raise ReleaseError(f"Release checks require uv {UV}.")
@@ -32,7 +27,7 @@ def verify(runner, pythons=PYTHONS, output=None, *, clean=True):
     with tempfile.TemporaryDirectory(prefix="deltadocs-check-") as temporary:
         work = Path(temporary)
         for python in pythons:
-            print(f"Checking Python {python}", flush=True)
+            print(f"Python {python}: dependencies and tests", flush=True)
             environment = work / f"env-{python}"
             env = dict(
                 os.environ,
@@ -60,6 +55,7 @@ def verify(runner, pythons=PYTHONS, output=None, *, clean=True):
                 env=env,
                 live=True,
             )
+            print(f"Python {python}: strict documentation build", flush=True)
             runner.run(
                 "uv",
                 "run",
@@ -73,6 +69,7 @@ def verify(runner, pythons=PYTHONS, output=None, *, clean=True):
                 live=True,
             )
             distributions = work / f"dist-{python}"
+            print(f"Python {python}: package builds and metadata", flush=True)
             runner.run(
                 "uv",
                 "build",
@@ -118,6 +115,7 @@ def verify(runner, pythons=PYTHONS, output=None, *, clean=True):
                 rebuilt,
                 env=env,
             )
+            print(f"Python {python}: installed-package smoke checks", flush=True)
             for label, wheel in (
                 ("wheel", next(distributions.glob("*.whl"))),
                 ("sdist", next(rebuilt.glob("*.whl"))),
@@ -164,32 +162,19 @@ def verify(runner, pythons=PYTHONS, output=None, *, clean=True):
                 output.mkdir(parents=True, exist_ok=True)
                 for name in hashes:
                     shutil.copy2(distributions / name, output / name)
-                write_json(
-                    output / "manifest.json",
-                    {
-                        "format": 1,
-                        "version": version,
-                        "sha": head,
-                        "files": hashes,
-                        "repository": os.environ.get("GITHUB_REPOSITORY"),
-                        "run_id": os.environ.get("GITHUB_RUN_ID"),
-                        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
-                    },
-                )
-    if runner.git("rev-parse", "HEAD") != head:
-        raise ReleaseError("HEAD changed while checks were running.")
-    if clean:
-        require_clean(runner)
-    print(f"All release checks passed for {version} at {head}.", flush=True)
+    print(f"All release checks passed for {version}.", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--python", choices=PYTHONS, action="append")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--release-tag")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     try:
+        if args.release_tag and args.release_tag != f"v{check_versions(root)}":
+            raise ReleaseError("Release tag and project version disagree.")
         verify(Runner(root), tuple(args.python or PYTHONS), args.output)
     except (ReleaseError, OSError, ValueError) as error:
         print(f"Release checks stopped: {error}", file=sys.stderr)
